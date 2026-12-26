@@ -91,8 +91,11 @@ def parse_trials(body):
 
 def parse_feed(body,code="dive"):
     for x in ET.fromstring(body).findall('./channel/item'):
+        link=x.findtext('link').split('?')[0]
+        if code=='press' and link.startswith('http://www.fda.gov/'):
+            link='https://'+link[7:]
         yield dict(title=x.findtext('title'),date=parsedate_to_datetime(x.findtext('pubDate')).date().isoformat(),
-                   status='媒体报道 · 待核原始公告' if code=='dive' else '企业公告 · 待核监管披露',url=x.findtext('link').split('?')[0])
+                   status={'press':'监管新闻','dive':'媒体报道 · 待核原始公告'}.get(code,'企业公告 · 待核监管披露'),url=link)
 
 def pubdate(el):
     if el is None: return ''
@@ -152,7 +155,7 @@ def fetch(code,url):
     if code=='pm': return pubmed()
     body=get(CT if code=='ct' else url)
     if code=='ct': return list(parse_trials(body))
-    if code in ('dive','lilly','biogen'):
+    if code in ('press','dive','lilly','biogen'):
         return [x for x in parse_feed(body,code) if not re.search('human resources|personnel|dividend|to (participate|present) (in|at) .{0,60}conference',x['title'],re.I)]
     if code in ('fda','nice'): return list(parse_tables(body,url,code))[:24]
     return list(parse_nhsa(body,url,code))

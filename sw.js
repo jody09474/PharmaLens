@@ -1,5 +1,5 @@
 const prefix='pharma-'+self.registration.scope+'-'
-const version=prefix+'20261226-1'
+const version=prefix+'20261226-2'
 const files=['./','./index.html','./style.css','./icon.svg','./cover.svg','./icon-180.png','./icon-192.png','./icon-512.png','./manifest.webmanifest','./course.js','./evidence.js','./math.js','./labs.js','./store.js','./app.js']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version)

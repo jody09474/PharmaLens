@@ -1,6 +1,5 @@
 """GitHub Pages 发布后检查网站和当前构建的时间戳。"""
 import json,sys,time
-from pathlib import Path
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 

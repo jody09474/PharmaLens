@@ -3,7 +3,7 @@ const cnDay=(offset=0)=>new Date(Date.now()+8*3600000+offset*86400000).toISOStri
 const initial=()=>({schema:2,marks:[],notes:{},log:[],quiz:{},plan:[10,15,30,60],links:{},journals:null,theme:'auto'})
 let me=initial()
 const plain=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
-const validId=x=>typeof x==='string'&&/^(?:[0-9]{1,12}|(?:nh|lilly|biogen|fda|ukTA|dive|NCT|ct|l|t)[a-zA-Z0-9_-]{1,68})$/.test(x)
+const validId=x=>typeof x==='string'&&/^(?:[0-9]{1,12}|(?:nh|press|lilly|biogen|fda|ukTA|dive|NCT|ct|l|t)[a-zA-Z0-9_-]{1,68})$/.test(x)
 const validDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const validList=(x,check)=>Array.isArray(x)&&x.length<20000&&x.every(check)
 const dictOK=(x,check)=>plain(x)&&Object.entries(x).every(([k,v])=>validId(k)&&check(v))
@@ -90,7 +90,7 @@ let pending=false
 async function refresh(manual=false){
  if(pending)return
  if(!navigator.onLine){notice();if(manual)toast('离线中，联网后将自动刷新');return}
- if(location.protocol==='file:'){networkError='本地快照模式';notice();return}
+ if(window.snapshot||location.protocol==='file:'){networkError='本地快照模式';notice();return}
  pending=true
  let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000)
  try{

@@ -8,6 +8,8 @@ def single(out):
     safe=json.dumps(src,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     html=re.sub('<link rel="(apple-touch-icon|manifest|icon)"[^>]*>','',html)
     html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+(root/'style.css').read_text('utf8')+'</style>')
+    html=re.sub(r'<script type="application/json" id="fallback">.*?</script>','',html,flags=re.S)
+    html=html.replace('<body>','<link rel="icon" href="data:,"><body>')
     html=html.replace("script-src 'self';","script-src 'self' 'unsafe-inline';")
     def embed(m):
         js=(root/m[1]).read_text('utf8')

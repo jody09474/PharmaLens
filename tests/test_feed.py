@@ -50,6 +50,13 @@ class TestFeed(unittest.TestCase):
         self.assertNotEqual(ALIASES['jama'],ALIASES['jama intern med'])
         xml='<set><PubmedArticle><MedlineCitation><PMID>123</PMID><Article><Journal><ISSN>0098-7484</ISSN><ISOAbbreviation>JAMA Intern Med</ISOAbbreviation></Journal></Article></MedlineCitation></PubmedArticle></set>'
         self.assertFalse(list(parse_pm(xml)))
+    def test_press(self):
+        body='<rss><channel><item><title>Official notice</title><link>http://www.fda.gov/news-events/x</link><pubDate>Fri, 18 Dec 2026 17:34:36 EST</pubDate></item></channel></rss>'
+        x=next(parse_feed(body,'press'))
+        self.assertEqual((x['url'],x['date']),('https://www.fda.gov/news-events/x','2026-12-18'))
+    def test_disabled_source(self):
+        self.assertEqual(refresh(self.db,['政策'],lambda *_:self.fail('disabled source'),self.time,[[*self.src[:4],False]]),[])
+        self.assertFalse(self.db['sources']['nhsa']['enabled'])
     def test_data(self):
         d=json.loads((ROOT/'data/feed.json').read_text())
         self.assertEqual(set(x['kind'] for x in d['items']),{'政策','行业','论文'})

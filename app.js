@@ -50,11 +50,11 @@ const names={'政策':['bank',''],'行业':['ind','ind'],'论文':['paper','pape
 function tag(kind){let [ico,c]=names[kind];return `<span class="tag ${c}">${icon(ico)}${kind}</span>`}
 const heading=x=>(guide[x.id]||readings[x.id])?.[0]||x.title
 const sourceName=x=>x.journal||data.sources[x.source]?.name||x.en||x.words||''
-const explain=x=>x.kind==='政策'?'结合原文核对执行时间与适用对象':x.kind==='行业'?'追踪研发和准入进展，区分登记与获批':x.kind==='论文'?'研读研究设计与数据可及性':''
+const explain=x=>x.kind==='政策'?'结合原文核对执行时间与适用对象':x.kind==='行业'?(x.source==='ct'?'对照入组标准和随访计划，登记不代表获批':'核对公告中的研究人群、适应症和证据范围'):x.kind==='论文'?'研读研究设计与数据可及性':''
 const markButton=x=>ib('save',me.marks.includes(x.id)?'取消收藏':'收藏','save',x.id,me.marks.includes(x.id))
 function card(x,rec=false){
  const custom=heading(x)!==x.title
- return `<article class="card"><div class="meta">${tag(x.kind)}<span>${esc(sourceName(x).split(' · ')[0])}</span>${x.date?' · '+esc(x.date):''}${x.study&&!rec?' · '+esc(x.study):''}</div>${markButton(x)}
+ return `<article class="card"><div class="meta">${tag(x.kind)}<span>${esc(sourceName(x).split(' · ')[0])}</span>${x.date?' · '+esc(x.date):''}${x.source&&data.sources[x.source]?.enabled===false?'<span>历史快照</span>':''}${x.study&&!rec?' · '+esc(x.study):''}</div>${markButton(x)}
  <h3><a href="#item/${x.id}">${esc(heading(x))}</a></h3>${custom?'<p>'+esc(x.title)+'</p>':x.authors?'<p>'+esc(x.authors)+'</p>':''}
  ${rec?'<div class="tip">'+icon('bulb')+'<span>'+esc((x.tags[0]?x.tags[0]+' · ':'')+explain(x))+'</span></div>':''}
  ${x.kind==='论文'&&!rec?'<div class="line"><small>'+esc(x.doi||'未提供 DOI')+'</small>'+ext(x.url,'PubMed')+'</div>':''}</article>`
@@ -88,7 +88,7 @@ function summary(){
  let count=data.items.filter(x=>x.added?.startsWith(cnDay())).length
  let stale=!data.checked_at||Date.now()-Date.parse(data.checked_at)>36*3600000
  return panel(`<div class="line"><h2>数据更新</h2>${btn('refresh','刷新快照','link','reload')}</div>
- <p class="status">${a.length-err} / ${a.length} 个来源正常 · ${data.items.length} 条记录<br>${count?'今日入库 '+count+' 条':err?'部分来源失败，其余暂无新增':stale?'快照可能过期':'今日暂无新增'}<br>快照 ${when(data.updated_at)}（北京时间）</p>
+ <p class="status">${a.length-err} / ${a.length} 个启用来源正常 · ${data.items.length} 条记录<br>${Object.values(data.sources).filter(s=>!s.enabled).length||0} 个来源暂停，详见记录<br>${count?'今日入库 '+count+' 条':err?'部分来源失败，其余暂无新增':stale?'快照可能过期':'今日暂无新增'}<br>快照 ${when(data.updated_at)}（北京时间）</p>
  ${err||stale?'<p class="warning">'+(stale?'请检查云端任务，快照未及时更新。':err+' 个来源采集失败，保留原内容。')+'</p>':''}${row('sources','查看来源与更新记录')}`)
 }
 function home(){
@@ -108,7 +108,7 @@ function home(){
 function sources(){
  return title('来源与更新',btn('refresh','刷新快照','', 'reload'))+
  '<p class="muted">北京时间。手机只读取已发布快照。云端采集由 GitHub Actions 定时运行，维护者可在 Actions 中手动运行。</p><div class="stack gap">'+
- Object.entries(data.sources).map(([k,s])=>panel(`<div class="line"><h3>${ext(s.url,s.name)}</h3>${tag(s.kind)}</div><p>${!s.enabled?'已停用':s.error?'失败 · '+esc(s.error)+'，保留上次结果':s.success?(s.new?'新增 '+Number(s.new)+' 条':'无新增')+' · 修订 '+Number(s.revised)+' 条':'尚未采集'} · 共 ${data.items.filter(x=>x.source===k).length} 条</p><small>上次尝试 ${when(s.attempt)}　上次成功 ${when(s.success)}</small>`)).join('')+
+ Object.entries(data.sources).map(([k,s])=>panel(`<div class="line"><h3>${ext(s.url,s.name)}</h3>${tag(s.kind)}</div><p>${!s.enabled?'已暂停 · '+esc(s.error||'手动停用')+'，仅保留历史记录':s.error?'失败 · '+esc(s.error)+'，保留上次结果':s.success?(s.new?'新增 '+Number(s.new)+' 条':'无新增')+' · 修订 '+Number(s.revised)+' 条':'尚未采集'} · 共 ${data.items.filter(x=>x.source===k).length} 条</p><small>上次尝试 ${when(s.attempt)}　上次成功 ${when(s.success)}</small>`)).join('')+
  panel('<h2>更多原始来源</h2><p>下列站点仅提供查询链接。</p>'+portals.map(([n,url,t])=>'<div class="row">'+ext('https://'+url,n)+'<small>'+esc(t||'仅链接')+'</small></div>').join(''))+'</div>'
 }
 function archives(){
@@ -116,9 +116,9 @@ function archives(){
  return title('简报归档',actionLink('mine/week','学习周报','list'))+`<div class="grid"><section class="stack">${v?'<p class="muted">'+when(v.at)+' · 当日入库 '+Number(v.new)+' 条'+(v.weekly?' · 周日汇总':'')+'</p>'+list(byIds(v.ids),true)+(v.week?.length?'<h2>一周精选</h2>'+linked(v.week):''):empty('还没有简报')}</section><aside class="stack">${panel('<h2>按日期查阅</h2>'+dates.map(k=>row('archive/'+k,k,data.archive[k].weekly?'周日汇总':'')).join(''))}${hot()}</aside></div>`
 }
 const topicLabels=['新颖性假设','政策价值','数据可及性','方法可行性','硕士工作量','局限','发表潜力','下一步验证']
-const access=x=>x.id==='35017145'?'公开材料':x.id==='26994063'?'需申请（个体数据）':'未知'
+const access=x=>x.id==='35017145'?'公开材料':'未知'
 const range=x=>x.kind==='论文'?(readings[x.id]?(x.id==='35017145'?'已核指南页面':'仅基于摘要分析'):'仅题录'):(guide[x.id]?'原文要点与教学注释':x.kind==='课程'?'教学案例':x.kind==='选题'?'未经系统检索的假设':'标题与公开元数据')
-const searchable=x=>[x.title,heading(x),x.journal,x.authors,x.doi,x.alias,x.issn,x.id,x.kind,x.words,x.en,x.def,x.plain,x.number,x.status,x.condition,x.sponsor,x.date,...x.tags,...(guide[x.id]||[]),...(readings[x.id]||[])].join(' ').toLowerCase()
+const searchable=x=>[...(data.journals.find(r=>r[0]===x.journal)||[]),x.title,heading(x),x.journal,x.authors,x.doi,x.alias,x.issn,x.id,x.kind,x.words,x.en,x.def,x.plain,x.number,x.status,x.condition,x.sponsor,x.date,...x.tags,...(guide[x.id]||[]),...(readings[x.id]||[])].join(' ').toLowerCase()
 const searchInput=placeholder=>`<input type="search" id="query" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(filters.query||'')}">`
 const select=(key,label,arr)=>`<label>${label}<select id="${key}" data-filter><option value="">不限</option>${opts(arr,filters[key])}</select></label>`
 function browse(){
@@ -132,7 +132,7 @@ function browse(){
  const rows=data.items.filter(x=>x.kind===(academic?'论文':tabs[tab]))
  return head+searchInput(academic?'搜索英文题名、作者、期刊、PMID 或 DOI':'搜索标题、文号或主题')+
  `<details class="gap" ${Object.keys(filters).some(k=>k!=='query'&&filters[k])?'open':''}><summary>筛选与排序</summary><div class="controls">${select('period','发布时间',['近 7 天','近 30 天','近 365 天'])}
- ${academic?select('journal','期刊',unique(rows.map(x=>x.journal)).sort())+select('disease','疾病',['肿瘤','糖尿病','心血管','感染','罕见病'])+select('method','研究方法',['经济评价','模型','队列研究','回归分析','随机试验','真实世界','因果推断','综述'])+select('access','数据可及性',['公开材料','需申请（个体数据）','受限','未知'])+select('full','证据入口',['仅题录','有摘要','有 PMC 入口']):select('source','来源',unique(rows.map(x=>x.source)).map(k=>data.sources[k].name))}
+ ${academic?select('journal','期刊',unique(rows.map(x=>x.journal)).sort())+select('disease','疾病',['肿瘤','糖尿病','心血管','感染','罕见病'])+select('method','研究方法',['经济评价','模型','队列研究','回归分析','随机试验','真实世界','因果推断','综述'])+select('access','数据可及性',['公开材料','需申请','受限','未知'])+select('full','证据入口',['仅题录','有摘要','有 PMC 入口']):select('source','来源',unique(rows.map(x=>x.source)).map(k=>data.sources[k].name))}
  ${select('tag','主题',unique(rows.flatMap(x=>x.tags)))}${select('order','排序',['最早优先','最新优先'])}</div>${btn('reset','清除筛选')}</details>
  <p class="muted">${academic?'优先用电子发表日，缺失时用刊期，可能含预排日期。研究类型由规则初筛，数据许可须另核。':'按发布日期排序。生效、修订及审批范围请核对原文。'}</p><div id="results"></div>`
 }
@@ -197,10 +197,11 @@ function newsBody(x){
  let state=x.status
  if(policy&&g?.[2])state=cnDay()<g[2]?'正式发布 · 尚未执行':'已到原文规定的执行日，现行效力待核'
  if(x.id==='nh18970')state=cnDay()>='2027-01-01'?'已废止 · 见新版通知及过渡条款':'将于 2027-01-01 废止'
- return paras([['来源',data.sources[x.source].name],['文号 / 编号',x.number||(x.source==='ct'?x.id:'')],[policy?'发布日':x.source==='ct'?'首次公开日':'报道 / 公告日',x.date],
+ const stateInfo=data.sources[x.source]
+ return (stateInfo.enabled&&!stateInfo.error?'':'<p class="warning">该来源'+(stateInfo.enabled?'更新失败':'采集已暂停')+'，最后成功时间为 '+when(stateInfo.success)+'，最新情况请查原文。</p>')+paras([['来源',stateInfo.name],['文号 / 编号',x.number||(x.source==='ct'?x.id:'')],[policy?'发布日':x.source==='ct'?'首次公开日':'报道 / 公告日',x.date],
  [policy?'生效 / 执行日':x.source==='ct'?'登记的研究开始日（可能为预计）':'事件日',policy?(g?.[2]||'未核实或不适用'):(x.event||'待核实')],['状态',state],['登记申办方',x.sponsor],['分期',x.phase],['疾病',x.condition],['指南更新',x.updated]])+ext(x.url,'查阅原文')+
  (g?section('原文事实',g[1])+section('依据与边界',g[3])+section('教学解读 · 潜在影响',g[4])+linked(g[5]):
- section('阅读提示',policy?'以上状态取自栏目或标题，未核对全文和现行效力。查阅原文时请分别记录执行主体、适用范围、过渡期和旧条文。':x.source==='ct'?'登记包含研究方案与现阶段状态，不能据此推断疗效、安全性或获批。请核对分组、终点和结果上传情况。':x.source==='fda'?'请核对获批适应症、治疗线次和批准路径。美国监管决定不能外推为中国上市或医保准入。':'报道仅作线索，交易、试验、融资与商业化结论请回到企业公告或监管披露核实。'))
+ section('阅读提示',policy?'以上状态取自栏目或标题，未核对全文和现行效力。查阅原文时请分别记录执行主体、适用范围、过渡期和旧条文。':x.source==='ct'?'登记包含研究方案与现阶段状态，不能据此推断疗效、安全性或获批。请核对分组、终点和结果上传情况。':['fda','press'].includes(x.source)?'请核对获批适应症、治疗线次和批准路径。美国监管决定不能外推为中国上市或医保准入。':'报道仅作线索，交易、试验、融资与商业化结论请回到企业公告或监管披露核实。'))
 }
 function topicBody(x){
  const all=unique([...x.related,...(me.links[x.id]||[])])
@@ -393,7 +394,7 @@ async function start(){
   clearTimeout(loading)
   if(!main.querySelector('#note,#labForm')||!location.hash)draw()
  }else draw()
- if(location.protocol!=='file:'&&'serviceWorker' in navigator){
+ if(!window.snapshot&&location.protocol!=='file:'&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(()=>toast('未能启用离线缓存，请检查网络'))
  }
  if(cached)refresh()

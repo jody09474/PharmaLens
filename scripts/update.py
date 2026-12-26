@@ -76,7 +76,7 @@ def merge(old, batch, stamp):
 def top(items,day,limit=3):
     def value(x):
         age=(day-date.fromisoformat((x['date']+'-01-01')[:10])).days
-        return (5 if '经济评价' in x['tags'] or '首发价格' in x['tags'] else 0) + min(4,len(x['tags']))*3 + (10 if x['source'] in ['nhsa','fda'] or x.get('study')=='原创候选' else 0) - max(age,0)*0.75
+        return (5 if '经济评价' in x['tags'] or '首发价格' in x['tags'] else 0) + min(4,len(x['tags']))*3 + (10 if x['source'] in ['nhsa','fda','press'] or x.get('study')=='原创候选' else 0) - max(age,0)*0.75
     selected=[]
     for kind in ('政策','行业','论文'):
         choices=(x for x in items if x['kind']==kind and x['date']<=day.isoformat() and x.get('study') not in ('其他','待核类型'))
@@ -109,23 +109,24 @@ def refresh(db,groups,loader=fetch,now=None,sources=SOURCES):
             errors.append(code)
             print('::warning::',code,reason,type(e).__name__)
     # Keep the newest records, plus cited records that anchor teaching and archive entries.
-    fixed={'nh23718','nh23732','nh23720','nh23384','nh18970','nh21975','26994063','35017145','43217963','42816954','NCT08007818'}
+    fixed={'nh23718','nh23732','nh23720','nh23384','nh18970','nh21975','26994063','35017145','43217963','42816954','NCT08007818','43044617'}
     for x in items:
         if 'anitocabtagene-autoleucel' in x['url']:fixed.add(x['id'])
     items.sort(key=lambda x:x['date'],reverse=True)
     keep={r['id'] for src in status for r in [i for i in items if i['source']==src][:1500 if src=='pm' else 300]}
     archive=db.setdefault('archive',{})
+    current=[x for x in items if status[x['source']].get('enabled')]
     if '归档' in groups or today not in archive:
-        archive[today]={'at':stamp,'ids':top(items,now.date()),'weekly':now.weekday()==6,
+        archive[today]={'at':stamp,'ids':top(current,now.date()),'weekly':now.weekday()==6,
                         'new':sum(1 for x in items if x['added'].startswith(today))}
     db['archive']={k:archive[k] for k in sorted(archive)[-180:]}
     if now.weekday()==6 and '归档' in groups:
         start=(now.date()-timedelta(days=6)).isoformat()
-        week=[x for x in items if start<=x['date']<=today]
+        week=[x for x in current if start<=x['date']<=today]
         db['archive'][today]['week']=top(week,now.date(),5)
     for v in db['archive'].values(): keep.update(v['ids']+v.get('week',[]))
     db['items']=[x for x in items if x['id'] in keep|fixed]
-    db['today']=top(db['items'],now.date())
+    db['today']=top(current,now.date())
     db['updated_at']=max([x.get('success','') for x in status.values()],default='')
     return errors
 

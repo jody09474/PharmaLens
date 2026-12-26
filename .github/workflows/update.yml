@@ -9,6 +9,8 @@ on:
         default: all
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
   schedule:
     - cron: '30 22 * * *'
     - cron: '0 23 * * *'
@@ -38,7 +40,8 @@ jobs:
       - name: Test
         run: |
           python3 -m unittest discover -s tests
-          if [ -f tests/lab.test.js ]; then node --test tests/lab.test.js; fi
+          node --test tests/lab.test.js
+          for file in *.js; do node --check "$file"; done
       - name: Update and validate
         id: data
         env:
@@ -68,9 +71,8 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site/data
-          cp index.html data/feed.json _site/
-          mv _site/feed.json _site/data/
-          cp data/pubmed.json _site/data/
+          cp index.html _site/
+          cp data/feed.json data/pubmed.json _site/data/
           for file in *.css *.js *.svg *.png *.webmanifest icons; do
             if [ -e "$file" ]; then cp -r "$file" _site/; fi
           done

@@ -89,10 +89,10 @@ def parse_trials(body):
                    condition=' / '.join(p.get('conditionsModule',{}).get('conditions',[]))[:400],
                    url='https://clinicaltrials.gov/study/'+n['nctId'])
 
-def parse_feed(body):
+def parse_feed(body,code="dive"):
     for x in ET.fromstring(body).findall('./channel/item'):
         yield dict(title=x.findtext('title'),date=parsedate_to_datetime(x.findtext('pubDate')).date().isoformat(),
-                   status='媒体报道 · 待核原始公告',url=x.findtext('link').split('?')[0])
+                   status='媒体报道 · 待核原始公告' if code=='dive' else '企业公告 · 待核监管披露',url=x.findtext('link').split('?')[0])
 
 def pubdate(el):
     if el is None: return ''
@@ -136,11 +136,15 @@ def pubmed(extra=()):
     q={'db':'pubmed','term':f'({journals}) AND ({topic})','sort':'pub date','retmode':'json','retmax':90,'tool':'pharmalens'}
     result=json.loads(get(NCBI+'esearch.fcgi?'+urlencode(q)))['esearchresult']
     uids=result['idlist']
-    if not uids: raise ValueError('无检索结果')
+    if not uids or not all(re.fullmatch(r'[0-9]+',u) for u in uids) or result.get('errorlist',{}).get('fieldsnotfound'): raise ValueError('无有效检索结果')
     all_ids=list(dict.fromkeys([*uids,*ANCHORS,*extra]))
     rows=[]
     for i in range(0,len(all_ids),60):
-        rows+=list(parse_pm(get(NCBI+'efetch.fcgi?db=pubmed&retmode=xml&tool=pharmalens&id='+','.join(all_ids[i:i+60]))))
+        wanted=all_ids[i:i+60]
+        body=get(NCBI+'efetch.fcgi?db=pubmed&retmode=xml&tool=pharmalens&id='+','.join(wanted))
+        returned={e.text for e in ET.fromstring(body).findall('PubmedArticle/MedlineCitation/PMID')}
+        if set(wanted)!=returned: raise ValueError('返回题录不完整或编号不匹配')
+        rows+=list(parse_pm(body))
     if len(set(uids)&{r['id'] for r in rows}) < min(10,len(uids)): raise ValueError('期刊匹配异常')
     return rows
 
@@ -148,6 +152,7 @@ def fetch(code,url):
     if code=='pm': return pubmed()
     body=get(CT if code=='ct' else url)
     if code=='ct': return list(parse_trials(body))
-    if code=='dive': return list(parse_feed(body))
+    if code in ('dive','lilly','biogen'):
+        return [x for x in parse_feed(body,code) if not re.search('human resources|personnel|dividend|to (participate|present) (in|at) .{0,60}conference',x['title'],re.I)]
     if code in ('fda','nice'): return list(parse_tables(body,url,code))[:24]
     return list(parse_nhsa(body,url,code))

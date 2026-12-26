@@ -14,15 +14,15 @@ ROOT=Path(__file__).resolve().parents[1]
 CN=timezone(timedelta(hours=8))
 TAGS={
 '首发价格':'首发|挂网|定价|drug pric', '医保准入':'目录|医保谈判|准入|reimbursement|access to',
-'支付改革':'DRG|DIP|病组|支付|按病种','集采':'集采|带量采购|集中采购','药品监管':'药品监管|GMP|GSP|网络销售|药品经营|审评|注册',
+'支付改革':r'\b(?:DRG|DIP)s?\b|病组|支付|按病种','集采':'集采|带量采购|集中采购','药品监管':'药品监管|GMP|GSP|网络销售|药品经营|审评|注册',
 '儿童用药':'儿童|儿科|pediatric|paediatric|child|adolescent','罕见病':'罕见|rare disease|orphan|fabry|gaucher|duchenne|hemophilia',
-'经济评价':'cost.effect|economic evaluat|cost.util|pharmacoecon|qaly|budget impact|ICER|药物经济',
-'真实世界':'real.world|observational|claims data|真实世界|target trial','临床试验':'trial|phase [1-4i]|临床试验',
+'经济评价':r'cost.effect|economic evaluat|cost.util|pharmacoecon|qaly|budget impact|\bICERs?\b|药物经济',
+'真实世界':'real.world|observational|claims data|真实世界|target trial','临床试验':'trial|phase [1-4i]|临床试验','企业披露':'announces|portfolio|earnings|financial results|conference|innovation day',
 '肿瘤':'cancer|carcinoma|tumor|leukemia|lymphoma|myeloma|oncology|sarcoma|肿瘤|癌',
 '糖尿病':'diabet','心血管':'cardio|stroke|heart failure|hypertension','感染':'infection|vaccine|hiv|influenza|covid',
 '靶点与疗法':r'\b(BCMA|CAR.T|GLP.1|ADC|PD.L1|PD.1|EGFR|HER2|CD[0-9]+)\b|bispecific|gene therapy',
-'并购与授权':'licens|acqui|merger|deal|partner|buyout|buy|financ|raise|invest|funding|million|billion|IPO',
-'商业化':'commercial|sales|market|revenue|launch|competit|biosimilar|patent','模型':'markov|model|simulation|survival',
+'并购与授权':r'\blicens(?:ing|e[ds]?)\b|acquisi|acquire|merger|\bdeal\b|partnership|buyout|\bbuys?\b|financing|raises|investment|funding|\bIPO\b',
+'商业化':'commercial|sales|market|revenue|launch|competit|biosimilar|patent|financial results','模型':'markov|model|simulation|survival',
 '综述':'review|meta.analysis','因果推断':'causal|emulat|difference.in.differences|propensity',
 '队列研究':'cohort','回归分析':'regression','随机试验':'randomi[sz]ed',
 }
@@ -41,7 +41,7 @@ def normalize(raw, source):
     row.setdefault('id',code+hashlib.sha256(row['url'].encode()).hexdigest()[:16])
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,72}',row['id']): raise ValueError('编号异常')
     text=' '.join(row.get(k,'') for k in ['title','condition','phase','study'])
-    row.update(kind=kind,source=code,tags=FIXED.get(code,[])+[label for label,r in TAGS.items() if re.search(r,text,re.I)])
+    row.update(kind=kind,source=code,tags=list(dict.fromkeys(FIXED.get(code,[])+[label for label,r in TAGS.items() if re.search(r,text,re.I) and not (kind=='论文' and label in ('并购与授权','商业化'))])))
     return row
 
 def keys(r):
@@ -62,7 +62,7 @@ def merge(old, batch, stamp):
             if r['source']=='pm' and found!=r['id']: continue
             r={**r,'id':found,'added':prev['added']}
             versions=prev.get('versions',[])
-            if r!={k:v for k,v in prev.items() if k!='versions'}:
+            if {k:v for k,v in r.items() if k!='tags'}!={k:v for k,v in prev.items() if k not in ('versions','tags')}:
                 changes+=1
                 versions=[{'at':stamp,**{k:v for k,v in prev.items() if k not in ('versions','added','tags') and r.get(k)!=v}},*versions][:6]
             if versions:r['versions']=versions
@@ -76,7 +76,7 @@ def merge(old, batch, stamp):
 def top(items,day,limit=3):
     def value(x):
         age=(day-date.fromisoformat((x['date']+'-01-01')[:10])).days
-        return min(4,len(x['tags']))*3 + (10 if x['source'] in ['nhsa','fda'] or x.get('study')=='原创候选' else 0) - max(age,0)*0.75
+        return (5 if '经济评价' in x['tags'] or '首发价格' in x['tags'] else 0) + min(4,len(x['tags']))*3 + (10 if x['source'] in ['nhsa','fda'] or x.get('study')=='原创候选' else 0) - max(age,0)*0.75
     selected=[]
     for kind in ('政策','行业','论文'):
         choices=(x for x in items if x['kind']==kind and x['date']<=day.isoformat() and x.get('study') not in ('其他','待核类型'))
@@ -119,7 +119,11 @@ def refresh(db,groups,loader=fetch,now=None,sources=SOURCES):
         archive[today]={'at':stamp,'ids':top(items,now.date()),'weekly':now.weekday()==6,
                         'new':sum(1 for x in items if x['added'].startswith(today))}
     db['archive']={k:archive[k] for k in sorted(archive)[-180:]}
-    for v in db['archive'].values(): keep.update(v['ids'])
+    if now.weekday()==6 and '归档' in groups:
+        start=(now.date()-timedelta(days=6)).isoformat()
+        week=[x for x in items if start<=x['date']<=today]
+        db['archive'][today]['week']=top(week,now.date(),5)
+    for v in db['archive'].values(): keep.update(v['ids']+v.get('week',[]))
     db['items']=[x for x in items if x['id'] in keep|fixed]
     db['today']=top(db['items'],now.date())
     db['updated_at']=max([x.get('success','') for x in status.values()],default='')

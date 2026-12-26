@@ -12,7 +12,8 @@ def verify(base,stamp,attempts=8):
             key='?v='+str(int(time.time()))
             with urlopen(base+key,timeout=12) as f: html=f.read().decode()
             with urlopen(base+'data/feed.json'+key,timeout=12) as f: data=json.load(f)
-            if 'PharmaLens' in html and stamp==data['checked_at'] and data['items']:
+            with urlopen(base+'app.js'+key,timeout=12) as f: app=f.read().decode()
+            if 'PharmaLens' in html and 'app.js' in html and 'function draw(' in app and stamp==data['checked_at'] and data['items']:
                 print('Verified',stamp,len(data['items']));return
         except (ValueError,OSError,KeyError) as e: print(type(e).__name__)
         if i+1<attempts:time.sleep(12)

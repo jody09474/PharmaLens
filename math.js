@@ -1,0 +1,61 @@
+'use strict'
+const Econ=(()=>{
+ const check=(b,message='请检查输入范围')=>{if(!b)throw Error(message)}
+ function qaly(parts){
+   return parts.reduce((sum,[u,t])=>{check(Number.isFinite(u)&&u<=1&&Number.isFinite(t)&&t>=0,'效用不能超过 1，时长不能小于 0');return sum+u*t},0)
+ }
+ function pv(value,r,t){check(r>=0&&t>=0);return value/(1+r)**t}
+ function compare(a,b,c,d,w){
+   check([a,b,c,d,w].every(Number.isFinite)&&w>=0)
+   let m=b-a,q=d-c
+   let note=q===0?'两组效果相同，ICER 无定义。'+(m===0?'成本也相同。':m>0?'原方案更省钱。':'新方案更省钱。'):
+     q>0?(m<=0?'新方案效果更好，成本未增加，具有优势。':'新方案更贵且更有效，需权衡增量。'):
+     m>=0?'新方案效果更低，成本未降，处于劣势。':'新方案节约成本但也损失健康收益。'
+   return {m,q,note,ratio:q===0?null:m/q,nmb:w*q-m}
+ }
+ function tree(p,a,b){check(p>=0&&p<=1);return p*a+(1-p)*b}
+ function partition(os,pfs){check(pfs>=0&&os>=pfs&&os<=1,'须满足 0 ≤ PFS ≤ OS ≤ 1');return [pfs,os-pfs,1-os]}
+ function markov(p,n){
+   check(p.length===3&&p.every(row=>row.length===3&&row.every(x=>x>=0&&x<=1)&&Math.abs(row.reduce((s,x)=>s+x,0)-1)<1e-9),'转移概率必须介于 0 和 1 之间，矩阵各行和应为 1')
+   check(Number.isInteger(n)&&n>0&&n<=100)
+   let state=[1,0,0],out=[state]
+   for(let i=0;i<n;i++){state=state.map((_,j)=>state.reduce((s,v,k)=>s+v*p[k][j],0));out.push(state)}
+   return out
+ }
+ function rng(seed){check(Number.isSafeInteger(seed)&&seed>=0&&seed<=4294967295,'随机种子应为 0 至 4294967295 的整数');return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ function psa(cost,effect,sdC,sdE,w,seed,n=1000){
+   check(sdE>=0&&sdC>=0&&w>=0)
+   const rand=rng(seed),z=()=>Math.sqrt(-2*Math.log(1-rand()))*Math.cos(2*Math.PI*rand())
+   let samples=Array.from({length:n},()=>[effect+sdE*z(),cost+sdC*z()])
+   const prob=k=>samples.filter(([q,c])=>k*q-c>0).length/n
+   return {samples,prob:prob(w),curve:Array.from({length:31},(_,i)=>prob(Math.max(w*2,60000)*i/30))}
+ }
+ function tornado(c,e,w,range){
+   check(range>=0&&range<=1&&w>=0)
+   const base=w*e-c
+   return ['增量成本','增量效果','阈值'].map((k,i)=>{
+     const v=[c,e,w],a=v.slice(),b=v.slice()
+     a[i]*=1-range;b[i]*=1+range
+     return [k,a[1]*a[2]-a[0]-base,b[1]*b[2]-b[0]-base]
+   }).sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]))
+ }
+ function budget(n,s,c,d){check(s>=0&&s<=1&&Number.isInteger(n)&&n>=0);return n*s*(d-c)}
+ function micro(n,p,cycles,seed){
+   check(Number.isInteger(n)&&n>=1&&n<=10000&&p>=0&&p<=1&&Number.isInteger(cycles)&&cycles>0&&cycles<=100)
+   let r=rng(seed),out=[n]
+   for(let t=1;t<=cycles;t++){let count=0;for(let i=0;i<out[t-1];i++)if(r()>=p)count++;out.push(count)}
+   return out
+ }
+ function des(n,arrival,service,seed){
+   check(Number.isInteger(n)&&n>0&&n<=1000&&arrival>0&&service>0)
+   let r=rng(seed),end=0,time=0,waits=[]
+   for(let i=0;i<n;i++){
+     time+=-Math.log(1-r())*arrival
+     let start=Math.max(time,end)
+     waits.push(start-time);end=start+service
+   }
+   return waits
+ }
+ return {qaly,pv,compare,tree,partition,markov,psa,tornado,budget,micro,des}
+})()
+if(typeof module!=='undefined')module.exports=Econ

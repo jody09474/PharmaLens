@@ -1,0 +1,547 @@
+{
+  "updated_at": "2026-12-26T22:07:59+08:00",
+  "checked_at": "2026-12-26T22:07:59+08:00",
+  "error": null,
+  "items": [
+    {
+      "id": "42816954",
+      "title": "Nonparametric Regression for Cost-Effectiveness Analyses With Observational Data-A Tutorial.",
+      "doi": "10.1002/hec.70153",
+      "authors": "Esser J, Maia M, Bosmans JE",
+      "date": "2027 Jan",
+      "journal": "Health economics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42816954/"
+    },
+    {
+      "id": "42799631",
+      "title": "Social Diffusion and Peer Influence on Guideline-Adherent Tonsillectomy Prescribing in German Otolaryngologists: A Cross-Sectional Study.",
+      "doi": "10.1177/0272989X261487110",
+      "authors": "Giese H, Heintze C, Krüger K",
+      "date": "2027 Jan",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42799631/"
+    },
+    {
+      "id": "43217963",
+      "title": "Does Fine Tuning Matter? Adverse Drug Events in a Cost-Effectiveness Analysis Comparing Dexamethasone Implants and Triamcinolone Injections in the Treatment of Diabetic Macular Edema.",
+      "doi": "10.1016/j.jval.2026.11.016",
+      "authors": "Pesonen M, Rissanen E, Vottonen P",
+      "date": "2026 Dec 20",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217963/"
+    },
+    {
+      "id": "43212354",
+      "title": "Cost Effectiveness of Recombinant Human C1 Esterase Inhibitor Versus Sebetralstat for Hereditary Angioedema Attacks.",
+      "doi": "10.1007/s41669-026-00710-6",
+      "authors": "Bernstein JA, Narsipur N, Manning ME",
+      "date": "2026 Dec 18",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43212354/"
+    },
+    {
+      "id": "43200847",
+      "title": "Initial Development of a Microsimulation Model for Health Impact Assessment in the Netherlands: Validation for BMI and Type 2 Diabetes.",
+      "doi": "10.1177/0272989X261504838",
+      "authors": "Ten Dam J, Bogaardt L, Hoekstra J",
+      "date": "2026 Dec 17",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43200847/"
+    },
+    {
+      "id": "43198584",
+      "title": "Atlas for Health-learning from the nation's health on the eve of the COVID-19 pandemic in England: the nation as a cohort study.",
+      "doi": "10.1016/S0140-6736(26)01478-9",
+      "authors": "Denaxas S, Torralbo A, Fitzpatrick NK",
+      "date": "2026 Dec 16",
+      "journal": "Lancet (London, England)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198584/"
+    },
+    {
+      "id": "43197397",
+      "title": "Cost-Effectiveness Analysis of Novel Add-on Cardiorenal-Protective Therapies in Type 2 Diabetes and Chronic Kidney Disease with Albuminuria: A US Payer Perspective.",
+      "doi": "10.1007/s40273-026-01696-z",
+      "authors": "Alharbi H, Popovici I, Perez A",
+      "date": "2026 Dec 16",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197397/"
+    },
+    {
+      "id": "43194746",
+      "title": "PRE-CISE: A PRE-calibration Coverage, Identifiability, and SEnsitivity Analysis Workflow to Streamline Model Calibration.",
+      "doi": "10.1177/0272989X261505910",
+      "authors": "Gracia V, Goldhaber-Fiebert JD, Alarid-Escudero F",
+      "date": "2026 Dec 16",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43194746/"
+    },
+    {
+      "id": "43193755",
+      "title": "The development of a capability wellbeing measure for children and young people (CYP) aged 6 to 11 years: the ICECAP-CYP:6-11.",
+      "doi": "10.1007/s10198-026-02037-9",
+      "authors": "Husbands S, Mitchell PM, Kinghorn P",
+      "date": "2026 Dec 16",
+      "journal": "The European journal of health economics : HEPAC : health economics in prevention and care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193755/"
+    },
+    {
+      "id": "43193753",
+      "title": "Assessment of productivity costs in economic evaluation of interventions against viral pandemics: methodological concerns and suggestions for practice.",
+      "doi": "10.1007/s10198-026-02026-y",
+      "authors": "Poulsen MK, Kronborg C, Fischer TK",
+      "date": "2026 Dec 16",
+      "journal": "The European journal of health economics : HEPAC : health economics in prevention and care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193753/"
+    },
+    {
+      "id": "43193774",
+      "title": "Cost-Effectiveness Analysis of Semaglutide 2.4 mg in Treatment of People Living with Heart Failure with Preserved Ejection Fraction and Obesity in the United Kingdom: An Adaptation of the Core Obesity Model.",
+      "doi": "10.1007/s41669-026-00706-2",
+      "authors": "Lamotte M, Olivieri AV, Fusco F",
+      "date": "2026 Dec 15",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43193774/"
+    },
+    {
+      "id": "43192592",
+      "title": "Economic evaluation of whole-genome sequencing guided treatment for rifampicin-resistant tuberculosis: a within-trial analysis of the SMARTT trial.",
+      "doi": "10.1016/j.langlo.2026.104119",
+      "authors": "Wang Z, Willem L, Ndebele F",
+      "date": "2026 Dec 15",
+      "journal": "The Lancet. Global health",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43192592/"
+    },
+    {
+      "id": "43187939",
+      "title": "Budget Impact Model for Lung Cancer Screening in Lithuania.",
+      "doi": "10.1007/s41669-026-00705-3",
+      "authors": "Sloof AC, Bocharova E, Austrotienė R",
+      "date": "2026 Dec 14",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43187939/"
+    },
+    {
+      "id": "43181679",
+      "title": "A Review of Health Technology Assessment Timelines in Ireland: From Regulatory Approval to Assessment Completion.",
+      "doi": "10.1007/s41669-026-00704-4",
+      "authors": "Looby A, McConnell D, Rennicks C",
+      "date": "2026 Dec 13",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43181679/"
+    },
+    {
+      "id": "43179429",
+      "title": "An Economic Evaluation Alongside a Randomised Trial Evaluating Nasal Sprays and Behavioural Intervention Approaches to Reduce Respiratory Infections in Primary Care.",
+      "doi": "10.1007/s40273-026-01693-2",
+      "authors": "Takahashi M, Sach TH, Raftery J",
+      "date": "2026 Dec 12",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43179429/"
+    },
+    {
+      "id": "42982076",
+      "title": "Preparing for responsive management versus renal dialysis in older people living with kidney failure and frailty or multimorbidity in the UK (Prepare for Kidney Care): a two-arm, superiority, parallel-group, open-label, pragmatic, phase 3, individually randomised controlled trial.",
+      "doi": "10.1016/S0140-6736(26)01818-0",
+      "authors": "Caskey FJ, Worthington J, Liu Y",
+      "date": "2026 Dec 12",
+      "journal": "Lancet (London, England)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42982076/"
+    },
+    {
+      "id": "43198483",
+      "title": "From suspicious to acceptable: The matching framework of knowledge negotiation for expert patients with rare diseases.",
+      "doi": "10.1016/j.socscimed.2026.120141",
+      "authors": "Liu Y, Zhang D, Fan Y",
+      "date": "2026 Dec 11",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198483/"
+    },
+    {
+      "id": "43165062",
+      "title": "Development of an Excel-Based Budget Impact Analysis Tool for Health Technologies.",
+      "doi": "10.1007/s40273-026-01695-0",
+      "authors": "Oliveira LA, Gargano LP, Fachi MM",
+      "date": "2026 Dec 10",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43165062/"
+    },
+    {
+      "id": "43143108",
+      "title": "Home-based care models for older adults in low- and middle-income countries: a scoping review of hospital utilization, health system efficiency, and implementation.",
+      "doi": "10.1093/heapol/czag131",
+      "authors": "Chavarro Melo SH, Sierra Bohorquez JP, Parra Laverde MLÁ",
+      "date": "2026 Dec 6",
+      "journal": "Health policy and planning",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43143108/"
+    },
+    {
+      "id": "43142732",
+      "title": "Health Inequality Aversion and Rank-Dependent Income Weights: Evidence From the Netherlands.",
+      "doi": "10.1002/hec.70193",
+      "authors": "Robson M, Harlass M, Brück CC",
+      "date": "2026 Dec 5",
+      "journal": "Health economics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43142732/"
+    },
+    {
+      "id": "43166278",
+      "title": "Developing expert consensus on guidance for realist economic evaluation: A modified Delphi study.",
+      "doi": "10.1016/j.socscimed.2026.120095",
+      "authors": "Oh TM, Fletcher A, Anderson R",
+      "date": "2026 Dec 4",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43166278/"
+    },
+    {
+      "id": "43139047",
+      "title": "Behavioural activation versus optimised usual care for depression in people with type 2 diabetes: an open-label, multicentre, parallel group, randomised controlled trial.",
+      "doi": "10.1016/j.langlo.2026.104107",
+      "authors": "Arsh A, Ahmed N, Afsheen N",
+      "date": "2026 Dec 4",
+      "journal": "The Lancet. Global health",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43139047/"
+    },
+    {
+      "id": "43137922",
+      "title": "The Impact of Perspective and Sample on EQ-5D-Y-5L Valuation: A Discrete Choice Experiment with Duration (DCE(TTO)) Study.",
+      "doi": "10.1007/s40273-026-01699-w",
+      "authors": "Luo Y, Mulhern B, Norman R",
+      "date": "2026 Dec 4",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137922/"
+    },
+    {
+      "id": "43133087",
+      "title": "Modelling the Cost-Effectiveness and Impact of Expanding PrEP Choices to Include Long-Acting Injectable Cabotegravir or Daily Oral PrEP for Women Engaged in Sex Work in Kampala, Uganda.",
+      "doi": "10.1007/s41669-026-00708-0",
+      "authors": "Katumba KR, Mayanja Y, Ruzagira E",
+      "date": "2026 Dec 3",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43133087/"
+    },
+    {
+      "id": "43210546",
+      "title": "What Loss of Exclusivity Reveals About the 340B Drug Pricing Program-Funding the Safety Net Through Drug Prices.",
+      "doi": "10.1001/jamanetworkopen.2026.49905",
+      "authors": "Nikpay S",
+      "date": "2026 Dec 1",
+      "journal": "JAMA network open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210546/"
+    },
+    {
+      "id": "43210539",
+      "title": "The 340B Drug Pricing Program and Loss of Exclusivity for Prescription Drugs at Federally Qualified Health Centers.",
+      "doi": "10.1001/jamanetworkopen.2026.49897",
+      "authors": "Kotb S, Su A, Ye Z",
+      "date": "2026 Dec 1",
+      "journal": "JAMA network open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210539/"
+    },
+    {
+      "id": "43171092",
+      "title": "Cost-Effectiveness of Semaglutide and Tirzepatide for Weight Loss.",
+      "doi": "10.1001/jamanetworkopen.2026.48659",
+      "authors": "Neuman T, Mellers M, Corrado R",
+      "date": "2026 Dec 1",
+      "journal": "JAMA network open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171092/"
+    },
+    {
+      "id": "43171091",
+      "title": "Cost-Effectiveness of Treatment Regimens for First Episodes of Clostridioides difficile Infection.",
+      "doi": "10.1001/jamanetworkopen.2026.48789",
+      "authors": "Prosty C, Ong SWX, Ogundipe O",
+      "date": "2026 Dec 1",
+      "journal": "JAMA network open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43171091/"
+    },
+    {
+      "id": "43148088",
+      "title": "The Effects Of H.R. 1 And The State Budget On Insurance Coverage And The Remaining Uninsured In California, 2030.",
+      "doi": "10.1377/hlthaff.2026.00948",
+      "authors": "Kadiyala S, Dietz M, Ho SY",
+      "date": "2026 Dec",
+      "journal": "Health affairs (Project Hope)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43148088/"
+    },
+    {
+      "id": "43009380",
+      "title": "Cost-effectiveness of a digital parenting intervention for reducing violence and related health burden among adolescents in Tanzania.",
+      "doi": "10.1016/j.socscimed.2026.119814",
+      "authors": "Ornellas A, Klapwijk JM, Nyalali K",
+      "date": "2026 Dec",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43009380/"
+    },
+    {
+      "id": "42933224",
+      "title": "Dutch policymakers' views on what justifies involving children in health state valuation: A Q-methodology study.",
+      "doi": "10.1016/j.socscimed.2026.119956",
+      "authors": "Hoogenboom AFH, Mos PPM, Reckers-Droog VT",
+      "date": "2026 Dec",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42933224/"
+    },
+    {
+      "id": "42914627",
+      "title": "The impact of diabetes on formal and informal care.",
+      "doi": "10.1016/j.socscimed.2026.119955",
+      "authors": "Gousia K, Nizalova O, Malisauskaite G",
+      "date": "2026 Dec",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42914627/"
+    },
+    {
+      "id": "42895735",
+      "title": "Cost-Effectiveness of HCV Screening in Emergency Departments Using DETECT Hep C Trial Results.",
+      "doi": "10.1001/jamainternmed.2026.5163",
+      "authors": "Czoty LMW, Munroe S, Stewart E",
+      "date": "2026 Dec 1",
+      "journal": "JAMA internal medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42895735/"
+    },
+    {
+      "id": "42887396",
+      "title": "Patient sorting and downstream spending: evidence from an information disclosure program.",
+      "doi": "10.1016/j.jhealeco.2026.103187",
+      "authors": "Holz N",
+      "date": "2026 Dec",
+      "journal": "Journal of health economics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887396/"
+    },
+    {
+      "id": "42887375",
+      "title": "Small area estimates of co-occurring health risk factors: A test of two synthetic population methodologies to estimate small-area prevalence of smoking, harmful alcohol consumption and obesity in England.",
+      "doi": "10.1016/j.socscimed.2026.119896",
+      "authors": "Head C, Chanakira E, Hanini M",
+      "date": "2026 Dec",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42887375/"
+    },
+    {
+      "id": "42874143",
+      "title": "Ecological resilience and psychosocial utility among adolescents during societal instability: A utility-based economic evaluation.",
+      "doi": "10.1016/j.socscimed.2026.119894",
+      "authors": "Gonen LD, Romach L, Harel Fisch Y",
+      "date": "2026 Dec",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42874143/"
+    },
+    {
+      "id": "42862940",
+      "title": "A language model framework for sequence modeling of audit logs to characterize clinician-electronic health record interactions.",
+      "doi": "10.1093/jamia/ocag163",
+      "authors": "Kim S, Lou SS, Cobb A",
+      "date": "2026 Dec 1",
+      "journal": "Journal of the American Medical Informatics Association : JAMIA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42862940/"
+    },
+    {
+      "id": "42854705",
+      "title": "Informing an mpox stockpile investment case: epidemiological modelling and cost-benefit analysis.",
+      "doi": "10.1016/j.langlo.2026.104069",
+      "authors": "Mitcham D, Bruns R, Goodtree H",
+      "date": "2026 Dec",
+      "journal": "The Lancet. Global health",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42854705/"
+    },
+    {
+      "id": "42822832",
+      "title": "Evaluating the Cost-Effectiveness of a Conservative Approach to Oxygen Therapy for Invasively Ventilated Adults in Intensive Care: The UK-ROX Trial.",
+      "doi": "10.1016/j.jval.2026.03.2267",
+      "authors": "Zhu Z, Martin D, Cowden A",
+      "date": "2026 Dec",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42822832/"
+    },
+    {
+      "id": "42804201",
+      "title": "Policy and Design Considerations for Most-Favored-Nation Drug Pricing.",
+      "doi": "10.1001/jamainternmed.2026.4520",
+      "authors": "Vogel M, Wouters OJ",
+      "date": "2026 Dec 1",
+      "journal": "JAMA internal medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42804201/"
+    },
+    {
+      "id": "43112977",
+      "title": "Commercial Prices, Use, and Revenue for Biologics vs. Biosimilars at Large US Hospitals Participating in the Federal 340B Drug Discount Program.",
+      "doi": "10.1016/j.jval.2026.11.011",
+      "authors": "Egilman AC, Sarpatwari A, Martin R",
+      "date": "2026 Nov 30",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43112977/"
+    },
+    {
+      "id": "43110165",
+      "title": "Externally anchored covariate completion for target-population indirect comparison: a case study of PCSK9 inhibitors in US patients with atherosclerotic cardiovascular disease.",
+      "doi": "10.1016/j.jval.2026.11.010",
+      "authors": "Sun L, Zhou D, Hu H",
+      "date": "2026 Nov 30",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43110165/"
+    },
+    {
+      "id": "43106413",
+      "title": "Consensus-Based Quality Assurance Framework for NICE Technology Appraisal Models: InterTASC Quality Assurance Checklist for External Assessment Groups (IQ-Check).",
+      "doi": "10.1007/s40273-026-01671-8",
+      "authors": "Lee D, Al M, Welton NJ",
+      "date": "2026 Nov 28",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106413/"
+    },
+    {
+      "id": "43106277",
+      "title": "Early-stage melanoma, triple-negative breast cancer and renal cancer health outcomes and budget impact projection (HOBIP) in Poland.",
+      "doi": "10.1007/s10198-026-02017-z",
+      "authors": "Macioch T, Niewada M, Staniszewska A",
+      "date": "2026 Nov 28",
+      "journal": "The European journal of health economics : HEPAC : health economics in prevention and care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106277/"
+    },
+    {
+      "id": "43103464",
+      "title": "Treatment Effect Waning in Oncology Randomized Trials: Frequency, Correlates, and Implications for Health Technology Assessment.",
+      "doi": "10.1016/j.jval.2026.11.006",
+      "authors": "Zhao M, Shao H, Shao T",
+      "date": "2026 Nov 27",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43103464/"
+    },
+    {
+      "id": "43099312",
+      "title": "IMPACT-AT: Development of an Attribute Inventory for Multistakeholder and Evidence-Informed Value Assessment of Advanced Therapies.",
+      "doi": "10.1177/0272989X261504819",
+      "authors": "Ferizović N, Clarke CS, Hunter RM",
+      "date": "2026 Nov 26",
+      "journal": "Medical decision making : an international journal of the Society for Medical Decision Making",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43099312/"
+    },
+    {
+      "id": "43077163",
+      "title": "Cost Effectiveness of Sublingual Edaravone Dexborneol versus Human Urinary Kallidinogenase in Treating Acute Ischemic Stroke in China.",
+      "doi": "10.1007/s41669-026-00700-8",
+      "authors": "Zhou L, Huang R, Jia L",
+      "date": "2026 Nov 24",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43077163/"
+    },
+    {
+      "id": "43072694",
+      "title": "Methods for Assessing Treatment Sequences in Economic Evaluation and Health Technology Assessment: A Comparison of Approaches.",
+      "doi": "10.1016/j.jval.2026.11.003",
+      "authors": "Dakin HA, McElwee F, Lee K",
+      "date": "2026 Nov 23",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43072694/"
+    },
+    {
+      "id": "43071339",
+      "title": "Cost-Effectiveness of Lebrikizumab Compared with Other Systemic Biologics for Moderate to Severe Atopic Dermatitis in the UK.",
+      "doi": "10.1007/s41669-026-00701-7",
+      "authors": "Tahir W, Buchanan V, Wang Y",
+      "date": "2026 Nov 23",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071339/"
+    },
+    {
+      "id": "43071264",
+      "title": "Recommendations for the Economic Evaluation of Digital Health Technologies: A Modified Nominal Group Technique.",
+      "doi": "10.1007/s40273-026-01689-y",
+      "authors": "Santos AR, Perelman J, Londral A",
+      "date": "2026 Nov 23",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43071264/"
+    },
+    {
+      "id": "43064903",
+      "title": "Health economic evaluation of the 'DELIVER-CARE' study: a randomized controlled trial on delegation for chronic inflammatory diseases.",
+      "doi": "10.1007/s10198-026-02015-1",
+      "authors": "Licker LV, Schikowski T, Schiller J",
+      "date": "2026 Nov 21",
+      "journal": "The European journal of health economics : HEPAC : health economics in prevention and care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43064903/"
+    },
+    {
+      "id": "43064149",
+      "title": "A model-based economic evaluation of PillCam COLON 2 for the detection of colorectal polyps and cancer in symptomatic and surveillance patients.",
+      "doi": "10.1016/j.jval.2026.10.017",
+      "authors": "Mon-Yee M, Tappenden P, Biz AN",
+      "date": "2026 Nov 20",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43064149/"
+    },
+    {
+      "id": "43062790",
+      "title": "Distributional Cost-Effectiveness Analysis of Blood-Based Noninvasive Screening for MASLD among US Veterans: Assessing Health Equity Impact in the Era of Emerging Therapies.",
+      "doi": "10.1007/s40273-026-01677-2",
+      "authors": "Chen W, Chang ST, Cheung RC",
+      "date": "2026 Nov 20",
+      "journal": "PharmacoEconomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43062790/"
+    },
+    {
+      "id": "43062749",
+      "title": "Assessment of Carbon Emissions in a Study of Medical Drones Versus Standard Delivery Methods for Antiretroviral Therapy Delivery in Uganda: A Protocol.",
+      "doi": "10.1007/s41669-026-00694-3",
+      "authors": "Mariaria PK, King R, Nuwamanya E",
+      "date": "2026 Nov 20",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43062749/"
+    },
+    {
+      "id": "43057675",
+      "title": "Interpreting the \"Scientifically Appropriate and Statistically Sound\" Evidence Standard for Real-World Evidence Promotion: Results of a Modified Delphi Study.",
+      "doi": "10.1016/j.jval.2026.09.3130",
+      "authors": "Malone D, Brown J, Duh MS",
+      "date": "2026 Nov 19",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43057675/"
+    },
+    {
+      "id": "43043554",
+      "title": "A Cost-Effectiveness Analysis of a Community-Based Wheelchair Skills Training Intervention for Individuals with Neuro-physical Disabilities in Ireland.",
+      "doi": "10.1007/s41669-026-00697-0",
+      "authors": "Gorman ÁJ, Kirby A, O'Connor M",
+      "date": "2026 Nov 17",
+      "journal": "PharmacoEconomics - open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43043554/"
+    },
+    {
+      "id": "43025635",
+      "title": "Does Health Technology Assessment and Regulatory Real-World Evidence Guidance Support Advanced Causal Analytics? A Policy Review.",
+      "doi": "10.1016/j.jval.2026.10.014",
+      "authors": "Duffield S, Koeser L, Beentjes S",
+      "date": "2026 Nov 13",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43025635/"
+    },
+    {
+      "id": "43025634",
+      "title": "Assessing the Feasibility of Discrete Choice Experiment and Best-Worst Scaling Tasks in Children and Young People of Different Ages: A Think-Aloud Study Using Pediatric Quality of Life Inventory.",
+      "doi": "10.1016/j.jval.2026.10.013",
+      "authors": "Sellars M, Huynh E, Raghunandan R",
+      "date": "2026 Nov 13",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43025634/"
+    },
+    {
+      "id": "43138880",
+      "title": "Eliciting equity weights for QALYs: a comparison between discrete choice experiment and person trade-off approaches.",
+      "doi": "10.1016/j.socscimed.2026.120047",
+      "authors": "Li J, Lancsar E, Gu Y",
+      "date": "2026 Nov 12",
+      "journal": "Social science & medicine (1982)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138880/"
+    },
+    {
+      "id": "42982172",
+      "title": "Responsiveness, Test-Retest Reliability, and Minimal Important Change of QLU-C10D, PROPr, and EQ-5D-5L in Patients With Cancer.",
+      "doi": "10.1016/j.jval.2026.10.008",
+      "authors": "Förster A, Obbarius A, Fischer F",
+      "date": "2026 Nov 4",
+      "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42982172/"
+    }
+  ]
+}

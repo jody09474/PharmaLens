@@ -1,0 +1,23 @@
+Value in Health|Value Health|1098-3015 1524-4733
+PharmacoEconomics|Pharmacoeconomics|1170-7690 1179-2027
+PharmacoEconomics - Open|Pharmacoecon Open|2509-4246 2509-4254
+Health Economics|Health Econ|1057-9230 1099-1050
+Journal of Health Economics|J Health Econ|0167-6296 1879-1646
+The European Journal of Health Economics|Eur J Health Econ|1618-7598 1618-7601
+American Journal of Health Economics|Am J Health Econ|2332-3493 2332-3507
+Medical Decision Making|Med Decis Making|0272-989X 1552-681X
+Health Affairs|Health Aff (Millwood)|0278-2715 1544-5208 2694-233X
+Health Policy and Planning|Health Policy Plan|0268-1080 1460-2237
+Health Services Research|Health Serv Res|0017-9124 1475-6773
+Social Science & Medicine|Soc Sci Med|0277-9536 1873-5347
+International Journal of Health Policy and Management|Int J Health Policy Manag|2322-5939
+Journal of the American Medical Informatics Association|J Am Med Inform Assoc;JAMIA|1067-5027 1527-974X
+The New England Journal of Medicine|N Engl J Med;NEJM|0028-4793 1533-4406
+The Lancet|Lancet|0140-6736 1474-547X
+JAMA|JAMA|0098-7484 1538-3598
+The BMJ|BMJ|0959-8138 1756-1833
+JAMA Network Open|JAMA Netw Open|2574-3805
+JAMA Internal Medicine|JAMA Intern Med|2168-6106 2168-6114
+The Lancet Public Health|Lancet Public Health|2468-2667
+The Lancet Global Health|Lancet Glob Health|2214-109X
+The Lancet Planetary Health|Lancet Planet Health|2542-5196

@@ -1,0 +1,102 @@
+name: Update PharmaLens
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: 更新内容
+        options: [all, policy, industry, papers, news, archive]
+        default: all
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 22 * * *'
+    - cron: '0 23 * * *'
+    - cron: '30 23 * * *'
+    - cron: '0 0 * * *'
+    - cron: '30 4,10 * * *'
+    - cron: '0 14 * * *'
+    # 如需每小时补充资讯，取消下一行注释。不要同时增加文献请求频率。
+    # - cron: '17 * * * *'
+concurrency:
+  group: pharmalens-pages
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  refresh:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      stamp: ${{ steps.data.outputs.stamp }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test
+        run: |
+          python3 -m unittest discover -s tests
+          if [ -f tests/lab.test.js ]; then node --test tests/lab.test.js; fi
+      - name: Update and validate
+        id: data
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          case "$SCHEDULE" in
+            '30 22 * * *') mode=policy ;;
+            '0 23 * * *') mode=industry ;;
+            '30 23 * * *') mode=papers ;;
+            '0 0 * * *'|'0 14 * * *') mode=archive ;;
+            '30 4,10 * * *'|'17 * * * *') mode=news ;;
+            *) mode="${MODE:-all}" ;;
+          esac
+          python3 scripts/update.py "$mode"
+          python3 -m unittest discover -s tests
+          python3 -c 'import json;print("stamp="+json.load(open("data/feed.json"))["checked_at"])' >> "$GITHUB_OUTPUT"
+      - name: Save public data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/feed.json data/pubmed.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public metadata'
+            git push origin HEAD:main
+          fi
+      - name: Prepare public files
+        run: |
+          mkdir -p _site/data
+          cp index.html data/feed.json _site/
+          mv _site/feed.json _site/data/
+          cp data/pubmed.json _site/data/
+          for file in *.css *.js *.svg *.png *.webmanifest icons; do
+            if [ -e "$file" ]; then cp -r "$file" _site/; fi
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify published snapshot
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          STAMP: ${{ needs.refresh.outputs.stamp }}
+        run: python3 scripts/verify.py "$SITE" "$STAMP"

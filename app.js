@@ -196,6 +196,7 @@ function newsBody(x){
  const g=guide[x.id],policy=x.kind==='政策'
  let state=x.status
  if(policy&&g?.[2])state=cnDay()<g[2]?'正式发布 · 尚未执行':'已到原文规定的执行日，现行效力待核'
+ if(x.source==='usapp')return paras([['依据','openFDA · Drugs@FDA 原始申请状态 AP'],['申请号',x.number],['批准日期',x.event],['申报方（当前数据库）',x.sponsor],['数据库更新',x.updated],['报道日期','数据库记录，无单独报道日']])+ext(x.url,'查阅 Drugs@FDA 申请档案')+section('记录边界','在最近变动的申请中筛出原始申请批准日期，未覆盖全部获批品种。这里的日期不能推断实际开售时间、适应症变更或目前在售状态。一个申请若含多个产品，仅列首个商品名。请以监管原始档案为准。')
  if(x.id==='nh18970')state=cnDay()>='2027-01-01'?'已废止 · 见新版通知及过渡条款':'将于 2027-01-01 废止'
  const stateInfo=data.sources[x.source]
  return (stateInfo.enabled&&!stateInfo.error?'':'<p class="warning">该来源'+(stateInfo.enabled?'更新失败':'采集已暂停')+'，最后成功时间为 '+when(stateInfo.success)+'，最新情况请查原文。</p>')+paras([['来源',stateInfo.name],['文号 / 编号',x.number||(x.source==='ct'?x.id:'')],[policy?'发布日':x.source==='ct'?'首次公开日':'报道 / 公告日',x.date],

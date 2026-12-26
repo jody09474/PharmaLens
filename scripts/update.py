@@ -26,14 +26,18 @@ TAGS={
 '综述':'review|meta.analysis','因果推断':'causal|emulat|difference.in.differences|propensity',
 '队列研究':'cohort','回归分析':'regression','随机试验':'randomi[sz]ed',
 }
-FIXED={'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
+FIXED={'usapp':['上市与适应症'],'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
 def normalize(raw, source):
     code,kind,_,home,_=source
     row={k:' '.join(v.split()) if isinstance(v,str) else v for k,v in raw.items()}
     if any(not isinstance(v,(str,bool)) or len(str(v))>2200 for v in row.values()): raise ValueError('字段异常')
     url=urlsplit(row['url'])
     if url.scheme!='https' or url.netloc!=urlsplit(home).netloc or re.search(r'[\s<>"\\]',row['url']): raise ValueError('链接异常')
-    row['url']=urlunsplit((url.scheme,url.netloc,url.path,'',''))
+    if code=='usapp':
+        if not re.fullmatch(r'event=overview.process&ApplNo=[0-9]{6}',url.query) or not row['number'].endswith(url.query[-6:]):
+            raise ValueError('申请号不匹配')
+    else:
+        row['url']=urlunsplit((url.scheme,url.netloc,url.path,'',''))
     if not 2<=len(row['title'])<=1200: raise ValueError('标题异常')
     if not re.fullmatch(r'\d{4}(-\d\d(-\d\d)?)?',row['date']): raise ValueError('日期异常')
     date.fromisoformat((row['date']+'-01-01')[:10])

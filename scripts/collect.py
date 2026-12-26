@@ -89,6 +89,25 @@ def parse_trials(body):
                    condition=' / '.join(p.get('conditionsModule',{}).get('conditions',[]))[:400],
                    url='https://clinicaltrials.gov/study/'+n['nctId'])
 
+US_API='https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_type:ORIG+AND+submissions.submission_status:AP&sort=submissions.submission_status_date:desc&limit=100'
+def parse_approvals(body):
+    """The API sorts by any submission. Check status and type on the same original submission."""
+    doc=json.loads(body)
+    for x in doc['results']:
+        app=x['application_number']
+        match=re.fullmatch(r'(ANDA|NDA|BLA)([0-9]{6})',app)
+        if not match or not x.get('products'):continue
+        dates=sorted(s['submission_status_date'] for s in x['submissions']
+                     if s.get('submission_type')=='ORIG' and s.get('submission_status')=='AP' and s.get('submission_status_date'))
+        if not dates:continue
+        event=datetime.strptime(dates[0],'%Y%m%d').date().isoformat()
+        brand=x['products'][0].get('brand_name')
+        if not brand:continue
+        kind={'ANDA':'简略新药申请','NDA':'新药申请','BLA':'生物制品许可申请'}[match[1]]
+        yield dict(id='usapp'+app,title=f'{brand} · 美国{kind}批准记录（{app}）',date=event,event=event,
+                   url='https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo='+match[2],
+                   sponsor=x.get('sponsor_name',''),number=app,status='原始申请获批记录',updated=doc['meta']['last_updated'])
+
 def parse_feed(body,code="dive"):
     for x in ET.fromstring(body).findall('./channel/item'):
         link=x.findtext('link').split('?')[0]
@@ -153,6 +172,7 @@ def pubmed(extra=()):
 
 def fetch(code,url):
     if code=='pm': return pubmed()
+    if code=='usapp': return sorted(parse_approvals(get(US_API)),key=lambda r:r['event'],reverse=True)[:18]
     body=get(CT if code=='ct' else url)
     if code=='ct': return list(parse_trials(body))
     if code in ('press','dive','lilly','biogen'):

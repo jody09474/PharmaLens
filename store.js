@@ -3,7 +3,7 @@ const cnDay=(offset=0)=>new Date(Date.now()+8*3600000+offset*86400000).toISOStri
 const initial=()=>({schema:2,marks:[],notes:{},log:[],quiz:{},plan:[10,15,30,60],links:{},journals:null,theme:'auto'})
 let me=initial()
 const plain=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
-const validId=x=>typeof x==='string'&&/^(?:[0-9]{1,12}|(?:nh|press|lilly|biogen|fda|ukTA|dive|NCT|ct|l|t)[a-zA-Z0-9_-]{1,68})$/.test(x)
+const validId=x=>typeof x==='string'&&/^(?:[0-9]{1,12}|(?:nh|usapp|press|lilly|biogen|fda|ukTA|dive|NCT|ct|l|t)[a-zA-Z0-9_-]{1,68})$/.test(x)
 const validDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
 const validList=(x,check)=>Array.isArray(x)&&x.length<20000&&x.every(check)
 const dictOK=(x,check)=>plain(x)&&Object.entries(x).every(([k,v])=>validId(k)&&check(v))
@@ -76,7 +76,7 @@ async function replaceUser(file){
   await write('user',next,true);me=next;draw();toast(file?'已恢复备份':'已清除个人记录')
  }catch(e){toast(e instanceof SyntaxError?'无法解析备份，原记录未更改':e.message)}
 }
-const hosts=['investor.lilly.com','investors.biogen.com','www.nhsa.gov.cn','clinicaltrials.gov','www.fda.gov','pubmed.ncbi.nlm.nih.gov','www.nice.org.uk','www.biopharmadive.com']
+const hosts=['www.accessdata.fda.gov','investor.lilly.com','investors.biogen.com','www.nhsa.gov.cn','clinicaltrials.gov','www.fda.gov','pubmed.ncbi.nlm.nih.gov','www.nice.org.uk','www.biopharmadive.com']
 function trusted(u){try{let x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password&&hosts.includes(x.host)}catch{return false}}
 function checkFeed(d){
  const timestamp=t=>typeof t==='string'&&Number.isFinite(Date.parse(t))

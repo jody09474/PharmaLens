@@ -50,6 +50,18 @@ class TestFeed(unittest.TestCase):
         self.assertNotEqual(ALIASES['jama'],ALIASES['jama intern med'])
         xml='<set><PubmedArticle><MedlineCitation><PMID>123</PMID><Article><Journal><ISSN>0098-7484</ISSN><ISOAbbreviation>JAMA Intern Med</ISOAbbreviation></Journal></Article></MedlineCitation></PubmedArticle></set>'
         self.assertFalse(list(parse_pm(xml)))
+    def test_approval_dates(self):
+        from scripts.collect import parse_approvals
+        record={'products':[{'brand_name':'TEST'}],'application_number':'NDA000001','submissions':[
+          {'submission_type':'ORIG','submission_status':'AP','submission_status_date':'20210205'},
+          {'submission_type':'SUPPL','submission_status':'AP','submission_status_date':'20261213'}]}
+        source=next(x for x in SOURCES if x[0]=='usapp')
+        d={'results':[record],'meta':{'last_updated':'2026-12-22'}}
+        a=normalize(next(parse_approvals(json.dumps(d))),source)
+        self.assertEqual(a['event'],'2021-02-05')
+        self.assertTrue(a['url'].endswith('ApplNo=000001'))
+        record['submissions'][0]['submission_status']='TA'
+        self.assertEqual(list(parse_approvals(json.dumps(d))),[])
     def test_press(self):
         body='<rss><channel><item><title>Official notice</title><link>http://www.fda.gov/news-events/x</link><pubDate>Fri, 18 Dec 2026 17:34:36 EST</pubDate></item></channel></rss>'
         x=next(parse_feed(body,'press'))

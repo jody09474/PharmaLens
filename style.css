@@ -86,3 +86,35 @@ progress{width:100%;display:block;height:10px;margin:10px 0;accent-color:var(--a
 @media(max-width:780px){.hero img{width:46%;right:0}.hero .meta{max-width:61%}}
 @media(max-width:430px){.brand span{display:block}.title .date{display:block;font-size:.76rem;letter-spacing:-.5px}.hero img{width:46%;right:-.4%}.hero .meta{max-width:61%}}
 @media(max-width:370px){.title .date,.brand span{display:none}.hero img{width:43%}.hero .meta{max-width:66%}}
+nav{gap:clamp(6px,1vw,16px);white-space:nowrap}
+nav a{padding:0 2px;font-size:.92rem}
+.shortcuts{margin:18px 0;flex-wrap:wrap}
+.wrapline{flex-wrap:wrap}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:14px}
+.labgrid .row{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px}
+.flash{text-align:center;padding:32px 4px 10px}
+.flash h2{font-size:1.62rem;margin:18px auto}
+.problem{border-top:1px solid var(--line);padding:14px 0;margin-top:12px}
+.answer.active,button.active,.calendar .lit{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.problem .answer:disabled{opacity:.85}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendar a{background:var(--base);color:var(--muted);text-align:center;font-size:clamp(.68rem,2.6vw,.87rem);border-radius:7px;padding:8px 0}
+pre{overflow:auto;border:1px solid var(--line);background:var(--base);border-radius:12px;padding:14px}
+#workspace select{max-width:100%;text-overflow:ellipsis}
+#coachText{min-height:16rem;margin-top:16px}
+#mentor button{font-size:.91rem}
+#mentor .actions{flex-wrap:wrap}
+.sheet .problem p{line-height:1.75}
+[hidden]{display:none!important}
+@media(min-width:781px) and (max-width:1220px){nav .ico,.brand span{display:none}nav{gap:1.2vw}}
+@media(min-width:781px) and (max-width:930px){header .wrap{gap:6px}.brand{font-size:1.05rem}.brand img{width:28px}nav a{font-size:.82rem;padding:0}}
+@media(max-width:780px){
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:2px}
+ nav a{padding:3px 0;min-height:44px;font-size:.75rem;justify-content:center}
+ nav .ico{width:19px;height:19px}
+ nav a.active{border-radius:9px;background:var(--soft)}
+ main{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ #toast{bottom:calc(111px + env(safe-area-inset-bottom))}
+ .shortcuts{gap:6px;margin:12px 0}.shortcuts .btn{font-size:.83rem;padding:8px}
+}

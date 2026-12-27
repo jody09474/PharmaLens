@@ -1,5 +1,5 @@
 'use strict'
-const main=document.querySelector('main'),nav=document.querySelector('nav'),tabs=['首页','发现','学术','学习','我的']
+const main=document.querySelector('main'),nav=document.querySelector('nav')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 
 const $=q=>document.querySelector(q)
@@ -29,7 +29,7 @@ const title=(s,extra='')=>`<div class="title"><h1>${esc(s)}</h1>${extra}</div>`
 const panel=(s,cl='')=>`<section class="panel ${cl}">${s}</section>`
 const empty=s=>`<div class="empty">${s||'暂无条目'}</div>`
 const when=s=>s?esc(s.slice(0,16).replace('T',' ')):'暂无'
-const routes=['home','find','paper','study','mine']
+const routes=[['home','首页','home'],['academy','系统课程','study'],['daily','每日研习','news'],['experiments','实验室','lab'],['research','科研训练','paper'],['practice','题库','check'],['study/terms','专业词典','find'],['mine','我的学习','mine']]
 const tabsHTML=(links,active)=>'<div class="tabs">'+links.map(([path,label])=>`<a href="#${esc(path)}" class="btn ${path===active?'active':''}">${esc(label)}</a>`).join('')+'</div>'
 const actionLink=(url,name,i='',cl='')=>`<a class="btn ${cl}" href="#${esc(url)}">${i?icon(i):''}${esc(name)}</a>`
 const chips=arr=>`<div class="chips">${arr.join('')}</div>`
@@ -38,7 +38,7 @@ const tile=(ico,cl='')=>`<span class="tile ${cl}">${icon(ico)}</span>`
 const opts=(arr,sel)=>arr.map(x=>`<option ${sel===x?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')
 const unique=a=>[...new Set(a.filter(Boolean))]
 let index=new Map(),route='',id='',timer,filters={},shown=16
-function reindex(){index=new Map([...data.items,...lessons,...topics].map(x=>[x.id,x]))}
+function reindex(){index=new Map([...data.items,...editions,...lessons,...topics].map(x=>[x.id,x]))}
 function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function notice(){
  const messages=[]
@@ -50,7 +50,7 @@ const names={'政策':['bank',''],'行业':['ind','ind'],'论文':['paper','pape
 function tag(kind){let [ico,c]=names[kind];return `<span class="tag ${c}">${icon(ico)}${kind}</span>`}
 const heading=x=>(guide[x.id]||readings[x.id])?.[0]||x.title
 const sourceName=x=>x.journal||data.sources[x.source]?.name||x.en||x.words||''
-const explain=x=>x.kind==='政策'?'结合原文核对执行时间与适用对象':x.kind==='行业'?(x.source==='ct'?'对照入组标准和随访计划，登记不代表获批':'核对公告中的研究人群、适应症和证据范围'):x.kind==='论文'?'研读研究设计与数据可及性':''
+const explain=x=>x.kind==='政策'?'结合原文核对执行时间与适用对象':x.kind==='行业'?(x.source==='epar'?'审评意见和上市授权须分别核对':x.source==='ct'?'对照入组标准和随访计划，登记不代表获批':'核对公告中的研究人群、适应症和证据范围'):x.kind==='论文'?'研读研究设计与数据可及性':''
 const markButton=x=>ib('save',me.marks.includes(x.id)?'取消收藏':'收藏','save',x.id,me.marks.includes(x.id))
 function card(x,rec=false){
  const custom=heading(x)!==x.title
@@ -68,11 +68,11 @@ const daily=()=>me.log.filter(x=>x[0]===cnDay())
 const nextLesson=()=>lessons.find(x=>!me.quiz[x.id]?.right)||due()[0]||lessons[0]
 const current=()=>index.get(id)
 function agenda(){
- const log=daily(),done=[log.some(x=>['政策','行业'].includes(index.get(x[1])?.kind)),log.some(x=>index.get(x[1])?.kind==='论文'),log.some(x=>x[2]==='答对')]
+ const log=daily(),done=[log.some(x=>['政策','行业'].includes(index.get(x[1])?.kind)),log.some(x=>index.get(x[1])?.kind==='论文'),log.some(x=>x[2]==='答对'&&byQuestion[x[1]])]
  const papers=byIds(data.today).find(x=>x.kind==='论文')
  const progress=done.filter(Boolean).length
  return panel(`<div class="line"><div><h2>今日计划</h2><small>已完成 ${progress} / 3 项</small></div><a href="#mine/plan" aria-label="调整每日计划" class="ring" style="--progress:${progress/3*100}%"><strong>${Math.round(progress/3*100)}%</strong></a></div>`+
- [['阅读早报','sun','sun','find'],['研读论文','paper','paper',papers?'item/'+papers.id:'paper'],['课程练习','study','','item/'+nextLesson().id]].map(([n,i,c,u],j)=>`<a class="task ${done[j]?'done':''}" href="#${u}">${tile(done[j]?'check':i,c)}${n}<small>${done[j]?'已完成':me.plan[j]+' 分钟'}</small>${icon(done[j]?'check':'next')}</a>`).join(''),'plan')
+ [['阅读早报','sun','sun','find'],['研读论文','paper','paper',papers?'item/'+papers.id:'paper'],['课程练习','study','','item/'+recommend().id]].map(([n,i,c,u],j)=>`<a class="task ${done[j]?'done':''}" href="#${u}">${tile(done[j]?'check':i,c)}${n}<small>${done[j]?'已完成':me.plan[j]+' 分钟'}</small>${icon(done[j]?'check':'next')}</a>`).join(''),'plan')
 }
 function weekTags(){
  const m=new Map()
@@ -92,18 +92,18 @@ function summary(){
  ${err||stale?'<p class="warning">'+(stale?'请检查云端任务，快照未及时更新。':err+' 个来源采集失败，保留原内容。')+'</p>':''}${row('sources','查看来源与更新记录')}`)
 }
 function home(){
- let x=nextLesson(),day=new Date(cnDay()+'T12:00:00'),dayStr=(day.getMonth()+1)+' 月 '+day.getDate()+' 日　星期'+'日一二三四五六'[day.getDay()]
+ let x=recommend(),day=new Date(cnDay()+'T12:00:00'),dayStr=(day.getMonth()+1)+' 月 '+day.getDate()+' 日　星期'+'日一二三四五六'[day.getDay()]
  const selected=byIds(data.today),kinds=['政策','行业','论文'],k=Number(id)||0
  const picks=[0,1,2].flatMap(i=>kinds.map(t=>selected.filter(x=>x.kind===t)[i])).filter(Boolean)
  return `<div class="title"><div class="flex"><h1>今日简报</h1><span class="date">${dayStr}</span></div><div class="actions">${actionLink('archive','简报归档','archive')}</div></div>
  <div class="grid"><section class="hero"><img src="cover.svg" alt=""><span class="tag">${icon('study')}今日课程</span>
  <h2>${x.i===0?'药品挂网后，<br>医保就能报销吗？':esc(x.title)}</h2>
- <div class="meta">${esc(x.i===0?'定价、挂网、采购与医保准入':stages[x.stage-1]+' · 第 '+(x.i+1)+' 课')}</div>${actionLink('item/'+x.id,x.i?'继续学习':'开始学习','play')}</section>${agenda()}</div>
- <div class="grid lower"><div><div class="line sectionhead"><h2>重点速览</h2>${tabsHTML(['精选',...kinds].map((n,i)=>['home/'+i,n]),'home/'+k)}</div>
+ <div class="meta">${esc(x.questions?levels[x.stage]+' · '+curricula[x.m-1].name:x.i===0?'定价、挂网、采购与医保准入':stages[x.stage-1]+' · 第 '+(x.i+1)+' 课')}</div>${actionLink('item/'+x.id,previousLesson()?.id===x.id?'继续学习':'开始学习','play')}</section>${agenda()}</div>
+ ${agendaPlus()}<div class="grid lower"><div><div class="line sectionhead"><h2>重点速览</h2>${tabsHTML(['精选',...kinds].map((n,i)=>['home/'+i,n]),'home/'+k)}</div>
  ${list(k?picks.filter(z=>z.kind===kinds[k-1]):picks.slice(0,3),true)}
  ${!data.items.length?btn('refresh','重新加载','primary','reload'):''}
  ${linked(due().slice(0,1).map(z=>z.id))}</div>
- <aside class="stack">${hot()}${summary()}${panel(row('study/labs','药物经济学实验室','10 个可交互实验',tile('lab','sky'))+row('study/terms','双语术语库','课程和证据关联',tile('paper')))}</aside></div>`
+ <aside class="stack">${panel('<h2>长课学习进度</h2><progress value="'+editions.filter(x=>grade(x).mastered).length+'" max="'+editions.length+'"></progress>'+row('progress','掌握 '+editions.filter(x=>grade(x).mastered).length+' / '+editions.length+' 节','查看学习日历与模块进度'))}${weakPanel()}${panel('<h2>科研专题 · 待验证</h2>'+linked(['t'+(Math.floor(Date.parse(cnDay())/86400000)%topics.length)])+row('research','我的科研训练'))}${hot()}${summary()}${panel(row('experiments','交互实验室',labs.length+' 组可交互实验',tile('lab','sky'))+row('study/terms','双语术语库','课程和证据关联',tile('paper')))}</aside></div>`
 }
 function sources(){
  return title('来源与更新',btn('refresh','刷新快照','', 'reload'))+
@@ -118,7 +118,7 @@ function archives(){
 const topicLabels=['新颖性假设','政策价值','数据可及性','方法可行性','硕士工作量','局限','发表潜力','下一步验证']
 const access=x=>x.id==='35017145'?'公开材料':'未知'
 const range=x=>x.kind==='论文'?(readings[x.id]?(x.id==='35017145'?'已核指南页面':'仅基于摘要分析'):'仅题录'):(guide[x.id]?'原文要点与教学注释':x.kind==='课程'?'教学案例':x.kind==='选题'?'未经系统检索的假设':'标题与公开元数据')
-const searchable=x=>[...(data.journals.find(r=>r[0]===x.journal)||[]),x.title,heading(x),x.journal,x.authors,x.doi,x.alias,x.issn,x.id,x.kind,x.words,x.en,x.def,x.plain,x.number,x.status,x.condition,x.sponsor,x.date,...x.tags,...(guide[x.id]||[]),...(readings[x.id]||[])].join(' ').toLowerCase()
+const searchable=x=>[...(data.journals.find(r=>r[0]===x.journal)||[]),x.title,heading(x),x.journal,x.authors,x.doi,x.alias,x.issn,x.id,x.kind,x.words,x.en,x.body,x.goal,x.def,x.plain,x.example,x.pit,x.number,x.status,x.condition,x.sponsor,x.date,...x.tags,...(guide[x.id]||[]),...(readings[x.id]||[])].join(' ').toLowerCase()
 const searchInput=placeholder=>`<input type="search" id="query" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(filters.query||'')}">`
 const select=(key,label,arr)=>`<label>${label}<select id="${key}" data-filter><option value="">不限</option>${opts(arr,filters[key])}</select></label>`
 function browse(){
@@ -196,6 +196,10 @@ function newsBody(x){
  const g=guide[x.id],policy=x.kind==='政策'
  let state=x.status
  if(policy&&g?.[2])state=cnDay()<g[2]?'正式发布 · 尚未执行':'已到原文规定的执行日，现行效力待核'
+ if(x.source==='epar'||x.source==='ema'){
+  const s=data.sources[x.source]
+  return paras([['来源',s.name],['订阅发布日期',x.date],['资料类型',x.status],['最近成功采集',when(s.success)],['采集异常',s.error]])+ext(x.url,'查阅 EMA 原文')+section('阅读边界','Opinion 代表审评意见。欧盟集中程序的上市授权由欧盟委员会决定，须另核决定日期及适应症。不能把订阅发布日期当作获批、开售或医保支付时间。')
+ }
  if(x.source==='usapp')return paras([['依据','openFDA · Drugs@FDA 原始申请状态 AP'],['申请号',x.number],['批准日期',x.event],['申报方（当前数据库）',x.sponsor],['数据库更新',x.updated],['报道日期','数据库记录，无单独报道日']])+ext(x.url,'查阅 Drugs@FDA 申请档案')+section('记录边界','在最近变动的申请中筛出原始申请批准日期，未覆盖全部获批品种。这里的日期不能推断实际开售时间、适应症变更或目前在售状态。一个申请若含多个产品，仅列首个商品名。请以监管原始档案为准。')
  if(x.id==='nh18970')state=cnDay()>='2027-01-01'?'已废止 · 见新版通知及过渡条款':'将于 2027-01-01 废止'
  const stateInfo=data.sources[x.source]
@@ -223,19 +227,20 @@ function detail(x){
  if(!x)return empty('该条目暂未出现在当前快照中。')+actionLink('search','检索历史')
  record(x.id,'阅读')
  return `<div class="narrow line">${btn('back','返回','link','back')}${btn('save',me.marks.includes(x.id)?'已收藏':'收藏','link','save',x.id)}</div>
- <article class="sheet gap"><div class="meta">${tag(x.kind)} ${x.stage?esc(stages[x.stage-1]):esc(range(x))}</div><h1>${esc(heading(x))}</h1>
+ <article class="sheet gap"><div class="meta">${tag(x.kind)} ${x.questions?esc(levels[x.stage]):x.stage?esc(stages[x.stage-1]):esc(range(x))}</div><h1>${esc(heading(x))}</h1>
  ${x.en?'<p class="muted">'+esc(x.en)+'</p>':''}${heading(x)!==x.title?'<p>'+esc(x.title)+'</p>':''}
- ${x.kind==='课程'?lessonBody(x):x.kind==='论文'?paperBody(x):x.kind==='选题'?topicBody(x):newsBody(x)}
+ <div class="actions">${x.source?actionLink('daily/'+x.id,'本条研习框架','study'):''}${x.kind==='论文'?actionLink('research/'+x.id,'用这篇论文建档','lab'):''}</div>
+ ${x.questions?longLesson(x):x.kind==='课程'?mentor(x)+lessonBody(x):x.kind==='论文'?paperBody(x):x.kind==='选题'?topicBody(x):newsBody(x)}
  ${x.versions?.length?'<details><summary>记录变更</summary>'+x.versions.map(v=>'<p>'+when(v.at)+' · 之前的字段<br>'+esc(JSON.stringify(v))+'</p>').join('')+'</details>':''}
  <div class="rule"></div>${connections(x)}${toolsFor(x)}
  <p class="muted gap">本站教学内容由 AI 辅助整理，原文和适用范围以来源机构为准。仅供学习。</p></article>`
 }
 function study(){
  const done=lessonsDone().length
- const head=title('学习中心',actionLink('mine/review','复习 '+due().length,'check'))+
- tabsHTML([['study','系统课程'],['study/labs','实验室'],['study/terms','术语图谱']],id?'study/'+id:'study')
+ const head=title('旧版学习中心',actionLink('mine/review','复习 '+due().length,'check'))+
+ tabsHTML([['academy','系统课程'],['study','短课'],['study/labs','实验室'],['study/terms','术语图谱']],id?'study/'+id:'study')
  if(id==='labs')return head+panel('<p class="muted">教学数据 · 输入即时计算。结果不代表临床或支付建议。</p>'+labs.map(([n,i],j)=>row('lab/'+j,n,lessons[i].title,tile('lab',j%2?'sky':''))).join(''))
- if(id==='terms')return head+searchInput('搜索术语、缩写或英文全称')+'<div id="terms" class="stack gap"></div>'
+ if(id==='terms')return head+actionLink('deck','练习术语卡','study')+searchInput('搜索术语、缩写或英文全称')+'<div id="terms" class="stack gap"></div>'
  let x=nextLesson()
  return head+`<div class="grid study"><div class="stack">${stages.map((s,i)=>panel(`<details ${i===x.stage-1?'open':''}><summary>第 ${i+1} 阶段　${s}</summary>${lessons.filter(l=>l.stage===i+1).map(l=>row('item/'+l.id,l.title,l.en,me.quiz[l.id]?.right?tile('check'):tile('paper','sky'))).join('')}</details>`)).join('')}</div>
  ${panel(`<h2>我的进度</h2><p>${done} / ${lessons.length} 课已答对</p><progress value="${done}" max="${lessons.length}"></progress>${row('item/'+x.id,x.title,'下次学习')+row('lab/0','ICER 计算器','增量成本效果比 · 互动实验',tile('lab'))}`)}</div>`
@@ -247,30 +252,30 @@ function terms(){
 }
 function lab(){
  const [name,lesson,names,values,,note]=labs[id]||labs[0]
- return title(name,actionLink('study/labs','全部实验','lab'))+`<div class="grid study"><article class="panel"><p class="inset">教学数据 · ${esc(note)}</p>
+ return title(name,actionLink('experiments','全部实验','lab'))+`<div class="grid study"><article class="panel"><p class="inset">教学数据 · ${esc(note)}</p>
  <div id="labForm" class="inputs">${names.split('|').map((n,j)=>`<label>${esc(n)}<input type="number" step="any" value="${values[j]}"></label>`).join('')}</div>
- ${btn('reset','恢复示例')} ${actionLink('item/l'+lesson,'回到课程','paper')}</article><div class="panel"><h2>计算结果</h2><div class="gap" id="output" aria-live="polite"></div></div></div>`
+ ${btn('reset','恢复示例')} ${actionLink('item/l'+lesson,'关联短课','paper')}${linked(editions.filter(x=>x.lab===+id).map(x=>x.id))}</article><div class="panel"><h2>计算结果</h2><div class="gap" id="output" aria-live="polite"></div></div></div>`
 }
 function calc(){
  let values=Array.from(main.querySelectorAll('#labForm input'),x=>x.valueAsNumber)
  try{
   if(!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e12))throw Error('请填写有效数字')
-  const output=(labs[id]||labs[0])[4](...values)
+  const output=(labs[id]||labs[0])[4](...values)+labExtras(+id,values)
   if(/Infinity|NaN/.test(output))throw Error('参数超出计算范围')
   $('#output').innerHTML=output
  }catch(e){$('#output').textContent=e.message}
 }
 function report(){
- let log=me.log.filter(x=>x[0]>=cnDay(-6)&&x[0]<=cnDay()),total=log.filter(x=>x[2]!=='阅读').length,ok=log.filter(x=>x[2]==='答对').length
+ let log=me.log.filter(x=>x[0]>=cnDay(-6)&&x[0]<=cnDay()),total=log.filter(x=>x[2]!=='阅读'&&byQuestion[x[1]]).length,ok=log.filter(x=>x[2]==='答对'&&byQuestion[x[1]]).length
  return panel(`<h2>近 7 天学习周报</h2><p>活跃 ${unique(log.map(x=>x[0])).length} 天 · 打开 ${unique(log.filter(x=>x[2]==='阅读').map(x=>x[1])).length} 条内容</p>
  <p>答题 ${total} 次 · 答对 ${ok} 次 · 正确率 ${total?percent(ok/total):'暂无'}</p>
- <p>周末留出 ${me.plan[3]} 分钟，${due().length?'先复习 '+due().length+' 道到期练习。':'整理一篇论文的研究设计与证据局限。'}</p>
+ <p>周末留出 ${me.plan[3]} 分钟，${scheduled().length?'先复习 '+scheduled().length+' 道到期练习。':'整理一篇论文的研究设计与证据局限。'}</p>
  <small>阅读按打开详情计，同日同条去重。答题按提交次数计。计划时长由你设置。</small>`)
 }
 function mine(){
- const head=title('我的学习',actionLink('mine/backup','备份与恢复','archive'))+tabsHTML([['mine','收藏'],['mine/notes','笔记'],['mine/history','历史'],['mine/review','复习'],['mine/week','周报'],['mine/plan','计划']],id?'mine/'+id:'mine')
+ const head=title('我的学习',actionLink('mine/backup','备份与恢复','archive'))+tabsHTML([['mine','收藏'],['mine/notes','笔记'],['mine/history','历史'],['progress','日历与进度'],['practice','题库与复习'],['mine/review','旧版复习'],['mine/week','周报'],['mine/plan','计划']],id?'mine/'+id:'mine')
  if(id==='backup')return head+panel(`<h2>设备与隐私</h2><p>只有此浏览器的 IndexedDB 保存个人记录。换机、切换网址、退出无痕浏览或清除网站数据都可能丢失记录。备份为明文 JSON，请私下保管，不要上传到公开仓库。</p>
- <div class="actions">${btn('export','导出个人备份','primary')}${btn('import','选择文件恢复')}<input id="backup" type="file" accept=".json,application/json" style="display:none">${btn('clear','清除个人记录')}</div><div class="rule"></div><h2>添加至手机桌面</h2><p>iPhone 用 Safari 打开网址，点分享，再选“添加到主屏幕”。安卓用 Chrome 打开网址，点右上角菜单，选“安装应用”或“添加到主屏幕”。安装后先联网打开一次。</p>`)
+ <div class="actions">${btn('export','导出个人备份','primary')+(hasPrevious?btn('original','导出升级前备份'):'')+btn('previmport','找回导入前备份')}${btn('import','选择文件恢复')}<input id="backup" type="file" accept=".json,application/json" style="display:none">${btn('clear','清除个人记录')}</div><div class="rule"></div><h2>添加至手机桌面</h2><p>iPhone 用 Safari 打开网址，点分享，再选“添加到主屏幕”。安卓用 Chrome 打开网址，点右上角菜单，选“安装应用”或“添加到主屏幕”。安装后先联网打开一次。</p>`)
  if(id==='plan')return head+panel('<h2>计划时长（分钟）</h2><div class="inputs" id="plan">'+['早晨 · 简报','午间 · 论文','晚间 · 课程','周末 · 复盘'].map((v,i)=>'<label>'+v+'<input type="number" min="1" max="240" value="'+me.plan[i]+'"></label>').join('')+'</div>'+btn('plan','保存计划','primary')+'<p>打开政策或行业详情、研读一篇论文、答对课程练习，分别完成当日三项计划。</p>')
  if(id==='week')return head+'<div class="grid">'+report()+hot()+'</div>'
  if(id==='review'){
@@ -280,7 +285,7 @@ function mine(){
  const ids=id==='notes'?Object.keys(me.notes):id==='history'?unique(me.log.slice().reverse().filter(x=>x[2]==='阅读').map(x=>x[1])):me.marks
  const items=ids.map(k=>{const x=index.get(k);return (x?card(x):panel('历史条目 '+esc(k)+' 暂未收录于当前快照 '+btn('save','移除收藏','link','',k)))+(id==='notes'?panel('<p style="white-space:pre-wrap">'+esc(me.notes[k])+'</p>'):'')})
  return head+'<div class="grid"><div class="stack">'+(items.join('')||panel('<h3>'+(id?'还没有记录':'我的收藏')+'</h3><p>点击条目的书签即可收藏，在详情页写下笔记。</p>'+actionLink('find','去发现','find')))+
- '</div><aside class="stack">'+panel('<h2>课程进度</h2><progress max="'+lessons.length+'" value="'+lessonsDone().length+'"></progress><p>已答对 '+lessonsDone().length+' / '+lessons.length+' 课</p>'+row('mine/review','到期复习 '+due().length+' 道')+row('mine/plan','每日计划')+row('mine/backup','导出、恢复与安装'))+report()+summary()+'</aside></div>'
+ '</div><aside class="stack">'+mastery()+panel('<h2>旧版短课进度</h2><progress max="'+lessons.length+'" value="'+lessonsDone().length+'"></progress><p>已答对 '+lessonsDone().length+' / '+lessons.length+' 课</p>'+row('mine/review','到期复习 '+due().length+' 道')+row('mine/plan','每日计划')+row('mine/backup','导出、恢复与安装'))+report()+summary()+'</aside></div>'
 }
 function theme(){
  let dark=me.theme==='dark'||me.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches
@@ -294,20 +299,20 @@ function draw(top=true){
  if(!Object.hasOwn(views,route)){route='home';id=''}
  if(route==='lab'&&(!/^\d+$/.test(id)||!labs[id]))id='0'
  if(route==='search'&&id&&filters.query==null)try{filters.query=decodeURIComponent(id)}catch{}
- let tab=routes.indexOf(route)
- if(route==='item')tab=({'政策':1,'行业':1,'论文':2,'课程':3,'选题':2})[current()?.kind]
- if(route==='lab')tab=3
- if(route==='sources')tab=1
- if(route==='journals')tab=2
- nav.innerHTML=tabs.map((n,j)=>`<a href="#${routes[j]}" ${j===tab?'class="active" aria-current="page"':''}>${icon(routes[j])}${n}</a>`).join('')
+ let target=({find:'daily',archive:'daily',sources:'daily',paper:'research',journals:'research',lab:'experiments',progress:'mine',deck:'study/terms'})[route]||route
+ if(route==='study')target=id==='terms'?'study/terms':id==='labs'?'experiments':'academy'
+ if(route==='item')target=({'政策':'daily','行业':'daily','论文':'research','课程':'academy','选题':'research'})[current()?.kind]
+ nav.innerHTML=routes.map(([path,label,ico])=>`<a href="#${path}" ${path===target?'class="active" aria-current="page"':''}>${icon(ico)}${label}</a>`).join('')
  main.innerHTML=views[route]()
  if($('#results'))results()
  if($('#terms'))terms()
  if($('#labForm'))calc()
+ if($('#replicate'))codeExamples()
+ if($('#coachText'))$('#coachText').value=coachText(current(),0)
  if(top)scrollTo(0,0)
  notice()
 }
-const views={home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
+const views={academy,daily:dailyStudy,practice,deck,progress:progressView,experiments:labIndex,research,home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
 const filterCache=new Map()
 let previous='',depth=0
 function navigate(){
@@ -353,7 +358,12 @@ document.addEventListener('click',async e=>{
  case 'plan':{
   let arr=Array.from(main.querySelectorAll('#plan input'),x=>x.valueAsNumber)
   if(!arr.every(v=>Number.isInteger(v)&&v>=1&&v<=240))return toast('请输入 1 到 240 的整数')
-  me.plan=arr;persist();toast('计划已保存');break
+  me.plan=arr;me.minutes=arr[0]+arr[1]+arr[2];persist();toast('计划已保存');break
+ }
+ case 'original':case 'previmport':{
+  const backup=db&&await read(b.dataset.action==='original'?'beforeUpgrade':'previousImport')
+  if(backup)downloadBackup(backup);else toast('暂无此备份')
+  break
  }
  case 'export':downloadBackup();break
  case 'import':$('#backup').click();break
@@ -364,7 +374,7 @@ main.addEventListener('input',async e=>{
  let t=e.target
  if(t.id==='note'){
   if(t.value.trim())me.notes[id]=t.value;else delete me.notes[id]
-  try{await write('user',me);if($('#noteState'))$('#noteState').textContent='已保存到本机'}catch{toast('未能保存，请导出备份')}
+  try{await write('academy',me);if($('#noteState'))$('#noteState').textContent='已保存到本机'}catch{toast('未能保存，请导出备份')}
  }else if(t.id==='query'||t.hasAttribute('data-filter')){
   filters[t.id]=t.value;shown=16;if($('#terms'))terms();else results()
  }else if(t.closest('#labForm'))calc()
@@ -393,7 +403,7 @@ async function start(){
   const loading=setTimeout(()=>{if(!data.items.length)draw()},1800)
   await refresh()
   clearTimeout(loading)
-  if(!main.querySelector('#note,#labForm')||!location.hash)draw()
+  if(!nav.innerHTML)draw()
  }else draw()
  if(!window.snapshot&&location.protocol!=='file:'&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js').catch(()=>toast('未能启用离线缓存，请检查网络'))

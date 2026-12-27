@@ -59,3 +59,34 @@ const Econ=(()=>{
  return {qaly,pv,compare,tree,partition,markov,psa,tornado,budget,micro,des}
 })()
 if(typeof module!=='undefined')module.exports=Econ
+
+const Bench=(()=>{
+ const need=(b,msg)=>{if(!b)throw Error(msg)}
+ function market(a,b,c,d,p){
+  need(a>0&&c>=0&&a>=c&&b>0&&d>0&&p>=0,'请输入正斜率绝对值，需求截距应不低于供给截距，价格与截距非负')
+  const price=(a-c)/(b+d)
+  return {price,qty:c+d*price,demand:Math.max(0,a-b*p),supply:c+d*p}
+ }
+ function arc(p,q,r,s){
+  need(Math.min(p,q,r,s)>=0&&p!==r&&q+s>0,'价格、数量非负，两个价格要不同，总数量为正')
+  return (s-q)/(q+s)*(p+r)/(r-p)
+ }
+ function km(n,d,c,e){
+  need([n,d,c,e].every(Number.isInteger)&&n>0&&Math.min(d,c,e)>=0&&n>d+c&&e<=n-d-c,'人数须为非负整数，第二次观察时还需有风险人群，事件不超过风险人数')
+  return [1,1-d/n,(1-d/n)*(1-e/(n-d-c))]
+ }
+ function logistic(a,b,x){return 1/(1+Math.exp(-(a+b*x)))}
+ function match(t,a,b,c,w){
+  need([t,a,b,c,w].every(v=>v>=0&&v<=1),'所有评分及卡钳限于 0–1')
+  const scores=[a,b,c],dist=scores.map(v=>Math.abs(v-t)),min=Math.min(...dist)
+  return {dist,pick:min<=w+1e-12?dist.findIndex(v=>v<=min+1e-12):-1}
+ }
+ const did=(a,b,c,d)=>(b-a)-(d-c)
+ function risk(n,a,m,b){
+  need([n,a,m,b].every(Number.isSafeInteger)&&n>0&&m>0&&a>=0&&b>=0&&a<=n&&b<=m,'人数需为整数，组人数为正，事件人数介于零与组人数之间')
+  const delta=a/n-b/m
+  return {diff:delta,ratio:a===0?null:(b/m)/(a/n),count:delta===0?null:Math.ceil(n*m/Math.abs(a*m-b*n))}
+ }
+ return {market,arc,km,logistic,match,did,risk}
+})()
+if(typeof module!=='undefined')module.exports.Bench=Bench

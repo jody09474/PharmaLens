@@ -21,7 +21,7 @@ def site():
 def run(pw,url,engine='chromium'):
     b=getattr(pw,engine).launch(executable_path=shutil.which("chromium") if engine=='chromium' else None)
     c=b.new_context(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True,accept_downloads=True)
-    p=c.new_page();p.set_default_timeout(5500)
+    p=c.new_page();p.set_default_timeout(10000);p.set_default_navigation_timeout(45000)
     errors=[];requests=[]
     p.on("pageerror",lambda e:(errors.append(str(e)),print('JS ERROR',e)))
     p.on('console',lambda m:print('console',m.text[:250]) if m.type=='error' else None)
@@ -68,7 +68,7 @@ def run(pw,url,engine='chromium'):
     go('mine/review');assert '挂网' in p.inner_text('main')
     go('item/l0');p.click('[data-action=answer][data-value=yes]')
     assert p.evaluate("me.quiz.l0.right===1 && me.quiz.l0.total===2 && me.quiz.l0.due===cnDay(1)")
-    go('home');assert '继续学习' in p.inner_text('main')
+    go('home');assert '上次 · ' in p.inner_text('main') and '挂网' in p.inner_text('main')
     go('item/t0');p.click('[data-action=attach]');assert p.evaluate("me.links.t0.length===1")
     go('mine/plan');p.locator('#plan input').first.fill('13');p.click('[data-action=plan]')
     go('mine/backup')

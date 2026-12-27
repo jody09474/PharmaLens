@@ -66,6 +66,17 @@ class TestFeed(unittest.TestCase):
         body='<rss><channel><item><title>Official notice</title><link>http://www.fda.gov/news-events/x</link><pubDate>Fri, 18 Dec 2026 17:34:36 EST</pubDate></item></channel></rss>'
         x=next(parse_feed(body,'press'))
         self.assertEqual((x['url'],x['date']),('https://www.fda.gov/news-events/x','2026-12-18'))
+    def test_ema_status_and_origin(self):
+        for code in ('ema','epar'):
+            src=next(x for x in SOURCES if x[0]==code)
+            xml='<rss><channel><item><title>Test Opinion</title><pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate><link>https://www.ema.europa.eu/en/test</link></item></channel></rss>'
+            record=next(parse_feed(xml,code))
+            row=normalize(record,src)
+            self.assertTrue(row['id'].startswith(code))
+            self.assertEqual(row['date'],'2026-12-11')
+            if code=='epar':self.assertIn('需另核',row['status'])
+            with self.assertRaises(ValueError):
+                normalize(dict(record,url='https://unrelated.invalid/'),src)
     def test_disabled_source(self):
         self.assertEqual(refresh(self.db,['政策'],lambda *_:self.fail('disabled source'),self.time,[[*self.src[:4],False]]),[])
         self.assertFalse(self.db['sources']['nhsa']['enabled'])

@@ -40,5 +40,5 @@ const dictionary=[
  ['BCMA','B-cell maturation antigen','B 细胞成熟抗原，部分骨髓瘤疗法的靶点。',3],
  ['License-in / License-out','Licensing','从权利获取方和授权方分别观察同一笔许可。',4]
 ].concat(lessons.map(x=>[x.title,x.en,x.def,x.i]))
-const portals=[
- ['国家药监局','www.nmpa.gov.cn','测试栏目 HTTP 412'],['国家卫生健康委','www.nhc.gov.cn','测试栏目 HTTP 412'],['中国政府网','www.gov.cn'],['药品审评中心 CDE','www.cde.org.cn'],['EMA','www.ema.europa.eu','测试 RSS 404'],['ISPOR','www.ispor.org'],['Crossref','search.crossref.org','仅刊号核查'],['期刊 RSS · BMJ','www.bmj.com/about-bmj/rss'],['港交所披露易','www.hkexnews.hk'],['上交所','www.sse.com.cn'],['深交所','www.szse.cn'],['企业公告 · 阿斯利康','www.astrazeneca.com/media-centre/press-releases.html'],['医药魔方','www.pharmcube.com'],['药智网','www.yaozh.com'],['医药经济报','www.yyjjb.com.cn'],['丁香园','www.dxy.cn'],['Fierce Pharma','www.fiercepharma.com'],['Endpoints News','endpts.com']]
+const portals=[['国家统计局','www.stats.gov.cn'],['WHO','www.who.int'],
+ ['国家药监局','www.nmpa.gov.cn','测试栏目 HTTP 412'],['国家卫生健康委','www.nhc.gov.cn','测试栏目 HTTP 412'],['中国政府网','www.gov.cn'],['药品审评中心 CDE','www.cde.org.cn'],['EMA 官方订阅目录','www.ema.europa.eu/en/news-events/rss-feeds','新闻与人用药评估已接入'],['ISPOR','www.ispor.org'],['Crossref','search.crossref.org','仅刊号核查'],['期刊 RSS · BMJ','www.bmj.com/about-bmj/rss'],['港交所披露易','www.hkexnews.hk'],['上交所','www.sse.com.cn'],['深交所','www.szse.cn'],['企业公告 · 阿斯利康','www.astrazeneca.com/media-centre/press-releases.html'],['医药魔方','www.pharmcube.com'],['药智网','www.yaozh.com'],['医药经济报','www.yyjjb.com.cn'],['丁香园','www.dxy.cn'],['Fierce Pharma','www.fiercepharma.com'],['Endpoints News','endpts.com']]

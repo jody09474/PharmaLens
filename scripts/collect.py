@@ -20,7 +20,7 @@ ALIASES = {s.casefold():name for name, aliases, _ in JOURNALS for s in [name,*al
 CT = 'https://clinicaltrials.gov/api/v2/studies?query.intr=AREA%5BInterventionType%5DDRUG&sort=StudyFirstPostDate:desc&pageSize=15&fields=NCTId,BriefTitle,Phase,StudyFirstPostDate,StartDate,OverallStatus,LeadSponsorName,Condition'
 NCBI = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 # 这些锚点保留人工核读过的文章和方法指南。用同一条 EFetch 核对元数据。
-ANCHORS = ['42816954','43217963','26994063','35017145']
+ANCHORS = ['42816954','43217963','26994063','35017145','26551272','22999130','27623463']
 last_call = {}
 
 def get(url):
@@ -29,7 +29,7 @@ def get(url):
         time.sleep(max(0,last_call.get(host,0) + (0.55 if host.startswith('eutils.') else 1.5) - time.monotonic()))
         last_call[host] = time.monotonic()
         try:
-            with urlopen(Request(url,headers={'User-Agent':'PharmaLens/1.0 (educational metadata reader)'}),timeout=16) as r:
+            with urlopen(Request(url,headers={'User-Agent':'PharmaLens/2.0 (educational metadata reader)'}),timeout=16) as r:
                 if urlsplit(r.url).hostname != host or not r.url.startswith('https://'):
                     raise ValueError('站外重定向')
                 body = r.read(6000001)
@@ -114,7 +114,7 @@ def parse_feed(body,code="dive"):
         if code=='press' and link.startswith('http://www.fda.gov/'):
             link='https://'+link[7:]
         yield dict(title=x.findtext('title'),date=parsedate_to_datetime(x.findtext('pubDate')).date().isoformat(),
-                   status={'press':'监管新闻','dive':'媒体报道 · 待核原始公告'}.get(code,'企业公告 · 待核监管披露'),url=link)
+                   status={'ema':'EMA 新闻发布','epar':'公开评估或审评意见 · 需另核欧盟授权状态','press':'监管新闻','dive':'媒体报道 · 待核原始公告'}.get(code,'企业公告 · 待核监管披露'),url=link)
 
 def pubdate(el):
     if el is None: return ''
@@ -175,6 +175,7 @@ def fetch(code,url):
     if code=='usapp': return sorted(parse_approvals(get(US_API)),key=lambda r:r['event'],reverse=True)[:18]
     body=get(CT if code=='ct' else url)
     if code=='ct': return list(parse_trials(body))
+    if code in ('ema','epar'): return list(parse_feed(body,code))
     if code in ('press','dive','lilly','biogen'):
         return [x for x in parse_feed(body,code) if not re.search('human resources|personnel|dividend|to (participate|present) (in|at) .{0,60}conference',x['title'],re.I)]
     if code in ('fda','nice'): return list(parse_tables(body,url,code))[:24]

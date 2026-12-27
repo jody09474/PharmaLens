@@ -3,6 +3,8 @@
  ["explain","政策","国家医保局 · 政策解读","https://www.nhsa.gov.cn/col/col105/index.html",true],
  ["nhnews","政策","国家医保局 · 医保动态","https://www.nhsa.gov.cn/col/col14/index.html",true],
  ["nice","政策","NICE · 技术评估","https://www.nice.org.uk/guidance/published",true],
+ ["ema","行业","EMA · 监管新闻","https://www.ema.europa.eu/en/news.xml",true],
+ ["epar","行业","EMA · 人用药品评估与意见","https://www.ema.europa.eu/en/new-human-medicine-new.xml",true],
  ["usapp","行业","openFDA · Drugs@FDA 批准记录","https://www.accessdata.fda.gov/scripts/cder/daf/",true],
  ["press","行业","美国 FDA · 新闻公告","https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",false],
  ["fda","行业","美国 FDA · 肿瘤与血液药品","https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications",false],

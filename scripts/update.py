@@ -26,7 +26,7 @@ TAGS={
 '综述':'review|meta.analysis','因果推断':'causal|emulat|difference.in.differences|propensity',
 '队列研究':'cohort','回归分析':'regression','随机试验':'randomi[sz]ed',
 }
-FIXED={'usapp':['上市与适应症'],'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
+FIXED={'ema':['药品监管'],'epar':['药品监管','欧洲审评'],'usapp':['上市与适应症'],'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
 def normalize(raw, source):
     code,kind,_,home,_=source
     row={k:' '.join(v.split()) if isinstance(v,str) else v for k,v in raw.items()}
@@ -113,7 +113,7 @@ def refresh(db,groups,loader=fetch,now=None,sources=SOURCES):
             errors.append(code)
             print('::warning::',code,reason,type(e).__name__)
     # Keep the newest records, plus cited records that anchor teaching and archive entries.
-    fixed={'nh23718','nh23732','nh23720','nh23384','nh18970','nh21975','26994063','35017145','43217963','42816954','NCT08007818','43044617'}
+    fixed={'nh23718','nh23732','nh23720','nh23384','nh18970','nh21975','26994063','35017145','43217963','42816954','NCT08007818','43044617','26551272','22999130','27623463'}
     for x in items:
         if 'anitocabtagene-autoleucel' in x['url']:fixed.add(x['id'])
     items.sort(key=lambda x:x['date'],reverse=True)

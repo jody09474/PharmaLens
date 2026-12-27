@@ -90,3 +90,24 @@ const Bench=(()=>{
  return {market,arc,km,logistic,match,did,risk}
 })()
 if(typeof module!=='undefined')module.exports.Bench=Bench
+// 教学用的汇总量。两种漏斗均要求后一级是前一级的子集。
+const StudyStats=(()=>{
+ function funnel(a,b,c,d){
+  const n=[a,b,c,d]
+  if(!n.every(Number.isSafeInteger)||!(a>0&&a>=b&&b>=c&&c>=d&&d>=0))throw Error('起点需有对象，各层人数或机构数须为逐级不增的非负整数')
+  return n.map((v,i)=>({n:v,ratio:v/a,conditional:!i?1:n[i-1]?v/n[i-1]:null,loss:i?n[i-1]-v:0}))
+ }
+ function pool(n,p,c,r,rho){
+  if(!Number.isSafeInteger(n)||n<1||c<0||![p,r,rho].every(x=>x>=0&&x<=1))throw Error('人数须为正整数，费用非负，概率、赔付比例、相关系数在 0 到 1 之间')
+  const sd=c*r*Math.sqrt(p*(1-p))
+  const dev=m=>sd*Math.sqrt(rho+(1-rho)/m)
+  return {cost:p*c,mean:p*c*r,individual:sd,sd:dev(n),dev}
+ }
+ function riskCI(n,a,m,b){
+  if(![n,a,m,b].every(Number.isSafeInteger)||Math.min(a,b,n-a,m-b)<10)throw Error('正态近似演示要求两组事件数与非事件数各至少 10。稀疏样本需另选方法。')
+  const x=a/n,y=b/m,rd=y-x,se=Math.sqrt(x*(1-x)/n+y*(1-y)/m)
+  return {x,y,rd,se,low:rd-1.96*se,high:rd+1.96*se}
+ }
+ return {funnel,pool,riskCI}
+})()
+if(typeof module!=='undefined')module.exports.StudyStats=StudyStats

@@ -3,6 +3,7 @@ document.addEventListener('click',async e=>{
  if(!b)return
  const k=b.dataset.value
  switch(b.dataset.action){
+ case 'heading':main.querySelectorAll('.lessonSection')[Number(k)]?.scrollIntoView();break
  case 'grade':gradeAnswer(b);break
  case 'mentor':
   $('#coachText').value=coachText(current(),+k)

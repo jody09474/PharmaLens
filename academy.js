@@ -14,6 +14,14 @@ function weakAreas(){
  return [...editions,...lessons].filter(x=>grade(x).accuracy!==null&&grade(x).accuracy<.8).sort((a,b)=>grade(a).accuracy-grade(b).accuracy)
 }
 const scheduled=()=>questions.filter(q=>me.quiz[q.key]?.due<=cnDay()).sort((a,b)=>me.quiz[a.key].due.localeCompare(me.quiz[b.key].due))
+function studySuggestions(){
+ const q=scheduled()[0]
+ const selected=weakAreas().find(x=>!grade(x).mastered)
+ const target=selected||index.get(q?.lesson)
+ if(!target)return ''
+ const n=grade(target).n
+ return row('item/'+target.id,(selected?'重点巩固 · ':'到期回顾 · ')+target.title,'最近答对 '+n+' / '+grade(target).total+' 题',tile('check'))
+}
 const previousLesson=()=>index.get(me.bookmarks.lastLesson)?.kind==='课程'?index.get(me.bookmarks.lastLesson):me.log.slice().reverse().map(([,k])=>index.get(k)).find(x=>x?.kind==='课程')
 function recommend(){
  let last=previousLesson()
@@ -22,7 +30,7 @@ function recommend(){
  if(weak)return weak
  return editions.find(x=>!grade(x).mastered)||lessons.find(x=>!grade(x).mastered)||index.get(scheduled()[0]?.lesson)||last||lessons[0]
 }
-const jump=(x)=>row('item/'+x.id,x.title,(x.questions?'正式课':'短课')+' · 已答对 '+grade(x).n+'/'+grade(x).total,tile(grade(x).mastered?'check':'paper'))
+const jump=(x)=>row('item/'+x.id,x.title,(x.questions?levels[x.stage]+' · '+curricula[x.m-1].name:'短课')+' · 已答对 '+grade(x).n+'/'+grade(x).total,tile(grade(x).mastered?'check':'paper'))
 function academy(){
  return title('系统课程',actionLink('study','旧版短课','paper'))+
  `<div class="panel"><div class="line"><h2>研习路线</h2><small>${editions.length} 节正式课已发布</small></div>
@@ -50,7 +58,7 @@ const mentorModes=[
  ['模拟导师提问','作为组会导师，每次只问一题。等我作答后指出证据不足之处再追问。'],
  ['寻找科研创新点','提出三个可证伪问题，分别给出检索式、替代解释、数据入口、许可与一周内可完成的验证。空白仅作假设。'],
  ...['Python','R','Excel'].map(n=>['用 '+n+' 实现','给出可重复运行的 '+n+' 实操。逐步解释输入、代码或单元格引用、预期输出、校验和常见错误。只用教学数据。']),
- ['检验我是否真正理解','先出一道新情境转迁题，等我回答再反馈。分别评价概念、计算与解释，不直接公布答案。'],
+ ['检验我是否真正理解','先出一道新情境迁移题，等我回答再反馈。分别评价概念、计算与解释，不直接公布答案。'],
  ['生成组会汇报思路','设计六页组会汇报，逐页列关键论点、图表、证据出处、可能的反对意见和回应边界。']
 ]
 function mentor(x){
@@ -65,11 +73,11 @@ function coachText(x,i){
 }
 function longLesson(x){
  let sections=x.body.split(/^#(.+)$/m),html=''
- for(let i=1;i<sections.length;i+=2)html+='<h2>'+esc(sections[i])+'</h2>'+sections[i+1].trim().split('\n').map(t=>'<p>'+esc(t)+'</p>').join('')
+ for(let i=1;i<sections.length;i+=2)html+='<h2 class="lessonSection">'+esc(sections[i])+'</h2>'+sections[i+1].trim().split('\n').map(t=>'<p>'+esc(t)+'</p>').join('')
  const next=editions[editions.indexOf(x)+1]
  return `<div class="inset"><strong>学习目标</strong><p>${esc(x.goal)}</p></div>
- <details><summary>前置阅读与关联课程</summary>${linked(x.base)}</details>${mentor(x)}${html}
- <h2>交互练习</h2>${row('lab/'+x.lab,labs[x.lab][0],'修改参数，返回后继续作答',tile('lab'))}
+ <details><summary>前置阅读与关联课程</summary>${linked(x.base)}</details>${mentor(x)}<details><summary>本课目录</summary><div class="stack">${sections.filter((_,i)=>i%2).map((t,j)=>btn('heading',t,'link','',j)).join('')}${btn('heading','交互练习、参考与习题','link','',sections.length>>1)}</div></details>${html}
+ <h2 class="lessonSection">交互练习</h2>${row('lab/'+x.lab,labs[x.lab][0],'修改参数，返回后继续作答',tile('lab'))}
  <h2>参考与证据</h2>${x.refs.map(([n,u])=>'<p>'+ext(u,n)+'</p>').join('')}
  <h2>课后练习</h2>${quizHTML(forUnit(x))}
  ${next?row('item/'+next.id,'下一节已发布课程',next.title):actionLink('academy','课程路线')}`
@@ -140,7 +148,7 @@ function agendaPlus(){
  const due=scheduled().length,mins=me.plan[2],review=due?Math.min(mins,Math.max(1,Math.min(Math.ceil(mins*.5),due*3))):0
  const last=previousLesson()
  return `<section class="actions shortcuts">${actionLink('daily','每日研习','news')}${actionLink('find','政策与行业','bank')}${actionLink('paper','学术论文','paper')}${actionLink('progress','学习进度','ind')}${actionLink('mine/plan',me.minutes+' 分钟计划','clock')}</section>
- ${review||last?'<div class="inset line wrapline">'+(review?actionLink('practice','复习 '+due+' 题 · 建议 '+review+' 分钟','check')+'<small>课程剩余 '+(mins-review)+' 分钟</small>':'')+(last?actionLink('item/'+last.id,'上次 · '+last.title,'paper'):'')+'</div>':''}`
+ ${studySuggestions()}${review||last?'<div class="inset line wrapline">'+(review?actionLink('practice','复习 '+due+' 题 · 建议 '+review+' 分钟','check')+'<small>课程剩余 '+(mins-review)+' 分钟</small>':'')+(last?actionLink('item/'+last.id,'上次 · '+last.title,'paper'):'')+'</div>':''}`
 }
 function labIndex(){
  return title('交互实验室',actionLink('academy','系统课程','study'))+

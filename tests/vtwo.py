@@ -16,7 +16,7 @@ with site() as url,sync_playwright() as pw:
         p.evaluate("x=>location.hash=x",path)
         p.wait_for_function("x=>route==x.split('/')[0] && id===(x.split('/')[1]||'')",arg=path)
         check()
-    assert p.evaluate("me.minutes===45 && editions.length>=4 && routeMap.length===320 && labs.length===19 && questions.length===editions.length*5+32")
+    assert p.evaluate("me.minutes===45 && editions.length>=11 && routeMap.length===320 && labs.length===23 && questions.length===editions.length*5+32")
     assert p.locator('nav a').count()==8
     for width in [320,790,980,1280]:
         p.set_viewport_size(dict(width=width,height=890))
@@ -27,7 +27,10 @@ with site() as url,sync_playwright() as pw:
     p.fill('#courseText','');p.select_option('#module',index=5);assert p.locator('#published a').count()>=2
     for course in p.evaluate("editions.map(x=>x.id).concat(['l3'])"):
         go('item/'+course)
-        if course!='l3':assert p.locator('.problem').count()==5
+        if course!='l3':
+            assert p.locator('.problem').count()==5
+            assert p.locator('.lessonSection').count()==p.locator('[data-action=heading]').count()
+            assert p.locator('article a[href^="#lab/"]').count()>=1
         p.click('#mentor summary')
         assert p.evaluate("""()=>{let vs=[...document.querySelectorAll('[data-action=mentor]')].map(b=>{b.click();return document.querySelector('#coachText').value});return new Set(vs).size===12&&vs.every(s=>s.includes(current().title)&&s.includes('https://')&&!s.includes('undefined'))}""")
     print('layouts, long courses, filters, prompts OK')
@@ -49,7 +52,7 @@ with site() as url,sync_playwright() as pw:
     assert len(links)>=3
     for path in links:
         go(path);assert '待验证假设' in p.inner_text('main') and '原' in p.inner_text('main')
-    for i in range(19):
+    for i in range(23):
         go('lab/'+str(i))
         t=p.inner_text('#output')
         assert t and not any(w in t for w in ['undefined','NaN','Infinity','not a function','not defined','Cannot']), (i,t)
@@ -57,7 +60,7 @@ with site() as url,sync_playwright() as pw:
         p.locator('#labForm input').first.fill('')
         assert '有效数字' in p.inner_text('#output')
         p.click('button[data-action=reset]');assert p.inner_text('#output')==t
-    print('quiz, calendar, daily, flash, 19 labs OK')
+    print('quiz, calendar, daily, flash, 23 labs OK')
     go('research/code')
     assert '6000' in p.inner_text('#repResult').replace(',','')
     p.fill('#repAnswer','6000');p.click('[data-action=checkCode]');assert '一致' in p.inner_text('#repFeedback')
@@ -65,8 +68,8 @@ with site() as url,sync_playwright() as pw:
         with p.expect_download() as d:p.click('[data-action=saveCode][data-value="'+ext+'"]')
         assert 'INMB' in d.value.path().read_text()
         if not os.getenv('BASE_URL'):shutil.copyfile(d.value.path(),out/('inmb.'+ext))
-    go('research');p.fill('#workTitle','local-title');p.click('[data-action=newWork]')
-    p.wait_for_selector('#workspace');p.select_option('#workPaper',index=1)
+    go('item/43217963');p.click('a[href="#research/43217963"]');p.fill('#workTitle','local-title');p.click('[data-action=newWork]')
+    p.wait_for_selector('#workspace');assert p.input_value('#workPaper')=='43217963';p.select_option('#workPaper',index=1)
     p.fill('[data-work=f0]','local-notes-only')
     p.wait_for_selector('#saveStatus:has-text("已保存")')
     p.reload(wait_until='networkidle',timeout=50000)

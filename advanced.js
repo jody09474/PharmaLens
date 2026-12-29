@@ -1,0 +1,180 @@
+// Independent didactic calculations. Interface follows labs.js. No clinical or payment recommendations.
+const Methods=(()=>{
+ const check=(ok,msg)=>{if(!ok)throw Error(msg||'输入超出实验范围')}
+ const prob=p=>check(p>=0&&p<=1,'概率或比例必须在 0 至 1 之间')
+ const int=(v,max=1000000)=>check(Number.isInteger(v)&&v>=0&&v<=max,'请输入 0 至 '+max+' 的整数')
+ const sums=a=>a.reduce((s,v)=>s+v,0)
+ function describe(...a){
+  const mean=sums(a)/a.length,median=a.slice().sort((a,b)=>a-b)[2],sd=Math.sqrt(sums(a.map(x=>(x-mean)**2))/4)
+  return {mean,median,sd,se:sd/Math.sqrt(5)}
+ }
+ function predict(p,se,sp){
+  ;[p,se,sp].forEach(prob)
+  const tp=p*se,fp=(1-p)*(1-sp),tn=(1-p)*sp,fn=p*(1-se)
+  return {tp,fp,tn,fn,ppv:tp+fp?tp/(tp+fp):null,npv:tn+fn?tn/(tn+fn):null}
+ }
+ function bin(n,p,k){
+  int(n,150);prob(p);int(k,n);check(n>0,'至少一次试验')
+  let arr=[1]
+  for(let i=0;i<n;i++)arr=Array.from({length:i+2},(_,j)=>(arr[j]||0)*(1-p)+(arr[j-1]||0)*p)
+  return arr
+ }
+ // Simpson quadrature over the bounded standard normal range; excludes < 4e−33 total tail.
+ function normal(m,s,l,h){
+  check(s>0&&h>l,'标准差须为正，区间上界须大于下界')
+  const a=Math.max(-12,(l-m)/s),b=Math.min(12,(h-m)/s)
+  if(a>=b)return 0
+  const d=(b-a)/1200,f=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)
+  let sum=f(a)+f(b)
+  for(let i=1;i<1200;i++)sum+=(i%2?4:2)*f(a+i*d)
+  return Math.min(1,sum*d/3)
+ }
+ function allocate(w,ca,cb,a,b,n){
+  int(n);check(w>=0&&ca>0&&cb>0&&n*ca<=w&&a>=0&&b>=0,'成本须为正，收益非负，A 的支出不得超过预算')
+  const B=Math.floor((w-n*ca)/cb)
+  return {B,res:w-ca*n-cb*B,total:n*a+B*b,loss:(Math.floor(w/cb)-B)*b}
+ }
+ function cohort(n,p,c,u,r){
+  int(n,60);prob(p);check(n>0&&c>=0&&u<=1&&r>=0&&r<=1,'周期 1–60，年费非负，效用不超过 1，贴现率用 0–1 小数')
+  let alive=1,cost=0,q=0,early=0
+  return Array.from({length:n},(_,i)=>{
+    let end=alive*(1-p),mid=(alive+end)/2,df=(1+r)**(-i-.5)
+    const row=[i+1,alive,end,1-end,df,mid*c*df,mid*u*df,cost+=mid*c*df,q+=mid*u*df,early+=alive*u*df]
+    alive=end;return row
+  })
+ }
+ function convert(p,t,h){
+  prob(p);check(p<1&&t>0&&h>=0,'原时长为正，目标时长非负，概率小于 1')
+  const rate=-Math.log1p(-p)/t
+  return {rate,risk:-Math.expm1(-rate*h)}
+ }
+ function ratios(a,b){
+  prob(a);prob(b);check(a>0&&a<1&&b<1,'对照风险须在 0 和 1 之间，新组风险须小于 1')
+  return [b/a,b*(1-a)/(a*(1-b)),Math.log1p(-b)/Math.log1p(-a)]
+ }
+ function info(p,a,b){
+  prob(p)
+  return p*Math.max(0,a)+(1-p)*Math.max(0,b)-Math.max(0,p*a+(1-p)*b)
+ }
+ function value(p,a,b,c,d){
+  prob(p)
+  const row1=(a+b)/2,row2=(c+d)/2
+  return [info(p,row1,row2),p*info(.5,a,b)+(1-p)*info(.5,c,d)]
+ }
+ function daly(n,y,m,t,w){int(n);int(m);prob(w);check(y>=0&&t>=0);return [n*y,m*t*w]}
+ function payment(price,deduct,rate,limit){
+  prob(rate);check(Math.min(price,deduct,limit)>=0,'费用和限额不能为负')
+  return Math.min(limit,Math.max(0,price-deduct)*rate)
+ }
+ function regression(a,b,c,d,e){
+  const v=[a,b,c,d,e],mean=sums(v)/5,beta=sums(v.map((y,i)=>(i-2)*y))/10
+  return {beta,alpha:mean-2*beta,pred:v.map((_,i)=>mean+beta*(i-2))}
+ }
+ function didW(y1,p1,y2,p2,y3,p3,y4,p4){
+  const ps=[p1,p2,p3,p4]
+  check(ps.every(x=>x>0&&x<1),'教学中四个评分均须严格介于零和一之间')
+  const w=[1/p1,1/p2,1/(1-p3),1/(1-p4)]
+  const a=(w[0]*y1+w[1]*y2)/(w[0]+w[1]),b=(w[2]*y3+w[3]*y4)/(w[2]+w[3])
+  return {w,a,b,effect:a-b}
+ }
+ function bootstrap(seed,...data){
+  int(seed,4294967295)
+  let s=seed,rand=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)
+  const draws=Array.from({length:2000},()=>sums(data.map(()=>data[Math.floor(rand()*5)]))/5).sort((a,b)=>a-b)
+  return {mean:sums(data)/5,lo:draws[49],hi:draws[1949],curve:draws.filter((_,i)=>i%20===0)}
+ }
+ function extrapolate(s,t,k,h){
+  check(s>0&&s<1&&t>0&&k>0&&k<=8&&h>=t,'锚点生存率介于零和一，锚点时间正，形状在 (0,8]，预测期不短于锚点')
+  return x=>s**((x/t)**k)
+ }
+ function sensitivity(c,e,w,dc,de){
+  check(w>=0&&dc>=0&&de>=0)
+  return [-1,0,1].map(i=>[-1,0,1].map(j=>w*(e+j*de)-(c+i*dc)))
+ }
+ function pricing(a,n,b,m){
+  int(n);int(m);check(n+m>0&&Math.min(a,b)>=0)
+  return (a*n+b*m)/(n+m)
+ }
+ return {describe,predict,bin,normal,allocate,cohort,convert,ratios,info,value,daly,payment,regression,didW,bootstrap,extrapolate,sensitivity,pricing}
+})()
+if(typeof module!=='undefined')module.exports=Methods
+if(typeof labs!=='undefined'){
+ const M=Methods,show=n=>n===null?'分母为零':percent(n)
+ const bar=(k,x)=>'<p>'+k+'　'+show(x)+'</p><progress value="'+(x||0)+'" max="1"></progress>'
+ function block(title,stepsText,chartText,guide){return '<strong>'+title+'</strong>'+steps(stepsText,guide)+chartText}
+ const table=(head,rows)=>'<div class="wide" tabindex="0"><table><thead><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+(typeof x==='number'?Number(x.toPrecision(6)):x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ labs.push(
+ ['描述统计与离群值',10,'观测一|观测二|观测三|观测四|观测五',[2,4,6,8,10],(...v)=>{
+  const d=M.describe(...v)
+  return block('均值 '+fmt(d.mean)+' · 中位数 '+fmt(d.median),'总和 '+fmt(5*d.mean)+' ÷ 5。离均差平方和除以 4 再开方，样本标准差 '+fmt(d.sd)+'。除以 √5 得均值标准误 '+fmt(d.se),plot([v,v.map(()=>d.mean)],['观测值','均值'],'横轴按输入顺序；纵轴为原单位。'),'把末值换成 200。比较均值与中位数的移动幅度。')
+ },'五个等权数值，标准误按独立同分布抽样解释。'],
+ ['贝叶斯公式与筛查预测值',9,'患病率（0–1）|灵敏度（0–1）|特异度（0–1）',[.1,.9,.95],(...v)=>{
+  const d=M.predict(...v)
+  return block('阳性预测值 '+show(d.ppv)+' · 阴性预测值 '+show(d.npv),'真阳性比例 ÷ 全部阳性比例。阴性同理。下表显示对全人群的占比。',bar('真阳性',d.tp)+bar('假阳性',d.fp)+bar('真阴性',d.tn)+bar('假阴性',d.fn),'患病率降至 0.01 时，少数真阳性更容易被假阳性淹没。')
+ },'给定人群准确度稳定，忽略验证偏倚。只演示概率。'],
+ ['二项分布与事件计数',10,'试验次数 n（1–150）|事件概率 p（0–1）|指定事件数 k',[5,.2,1],(n,p,k)=>{
+  const a=M.bin(n,p,k)
+  return block('恰好 '+k+' 次的概率 '+show(a[k]),'C(n,k) × pᵏ × (1−p)ⁿ⁻ᵏ。逐次累加成功与失败两条路径，期望 np＝'+fmt(n*p),plot([a],['概率质量'],'横轴为 0 到 '+n+' 次，折线仅连接离散点。'),'比较 k 为 0 和 2 的情况。期望不一定是必然结果。')
+ },'独立试验，事件概率恒定。'],
+ ['正态分布与区间概率',10,'均值 μ|标准差 σ|区间下界|区间上界',[100,10,98,102],(m,s,l,h)=>{
+  let p=M.normal(m,s,l,h)
+  return block('区间概率 '+show(p),'两端减均值再除标准差，得 '+fmt((l-m)/s)+' 到 '+fmt((h-m)/s)+'。数值积分求曲线下面积。',plot([steps31(x=>Math.exp(-((8*x-4)**2)/2)/(s*Math.sqrt(2*Math.PI)))],['概率密度'],'横轴 '+fmt(m-4*s)+' 至 '+fmt(m+4*s)+'，高度是密度。')+bar('区间面积',p),'固定区间并缩小标准差。中心附近的概率怎样变化？')
+ },'连续变量服从正态分布。超过 12 个标准差的极小尾部舍去。'],
+ ['预算约束与机会成本',6,'预算（元）|A 单人成本|B 单人成本|A 人均获益（天）|B 人均获益（天）|A 人数',[12000,600,400,3,2.4,10],(w,a,b,x,y,n)=>{
+  let r=M.allocate(w,a,b,x,y,n),mx=Math.floor(w/a)
+  return block('B 可覆盖 '+r.B+' 人 · 合计 '+fmt(r.total)+' 天','剩余预算除以 B 单价取整。结余 '+fmt(r.res)+' 元。相对于全选 B，放弃 '+fmt(r.loss)+' 天。',plot([steps31(s=>M.allocate(w,a,b,x,y,Math.min(1000000,Math.floor(Math.min(1000000,mx)*s))).total)],['总获益'],'横轴为 A 人数从 0 至 '+Math.min(1000000,mx)+' 的整数抽样。'),'逐一增加 A 数量，整人约束可能带来不连续的变化。')
+ },'两方案服务不同人，收益可加，需求充足。只比较健康获益。'],
+ ['Markov 逐周期成本与半周期校正',20,'年数（1–60）|年死亡概率|年成本（元）|存活效用|年贴现率（小数）',[5,.1,10000,.8,.03],(...v)=>{
+   let a=M.cohort(...v),r=a.at(-1)
+   return block('累计 '+fmt(r[7])+' 元 · '+fmt(r[8])+' QALY','期末存活＝期初×(1−死亡概率)。平均存活乘年奖励，再乘期中贴现因子。相同期中贴现下，按期初存活累计 '+fmt(r[9])+' QALY。',plot([[1,...a.map(r=>r[2])],[0,...a.map(r=>r[3])]],['存活','死亡'],'横轴 0 至 '+a.length+' 年。')+table('年|年初存活|年末存活|累计死亡|贴现因子|本期元|本期QALY|累计元|累计QALY',a.map(row=>row.slice(0,9))),'首年死亡率改为零并检查两种积分方法是否相同。')
+ },'两状态、死亡吸收、固定风险。半周期校正用梯形近似，贴现独立按年中处理。'],
+ ['转移概率与风险率换算',20,'原区间概率|原时长（年）|目标时长（年）',[.36,1,.5],(p,t,h)=>{
+  const v=M.convert(p,t,h)
+  return block('目标概率 '+show(v.risk),'年风险率＝−ln(1−p)/t＝'+fmt(v.rate)+'。累计风险＝1−exp(−风险率×时长)。',plot([steps31(x=>M.convert(p,t,x*h).risk)],['累计风险'],'横轴 0 至 '+h+' 年。'),'将区间减半，比较结果与直接除以二的差异。')
+ },'风险率不随时间变化，单一出口，不适用于竞争风险。'],
+ ['OR、RR 与恒定风险率下的 HR',9,'对照累计风险|新组累计风险',[.4,.2],(a,b)=>{
+  let [rr,or,hr]=M.ratios(a,b)
+  return block('RR '+fmt(rr)+' · OR '+fmt(or)+' · 推算 HR '+fmt(hr),'RR＝新风险/旧风险。OR 比较两组 p/(1−p)。恒定风险率假设下，HR＝ln(1−新风险)/ln(1−旧风险)。',plot([[rr,or,hr]],['比值'],'横轴依次为 RR、OR、HR，连线不代表时间。'),'将两组风险同时缩小十倍，观察 OR 如何接近 RR。')
+ },'相同随访时间，无删失。只作指数生存假设下的比较，未拟合 Cox 模型。'],
+ ['完全信息价值 EVPI',25,'状态一概率|状态一增量净收益（元）|状态二增量净收益（元）',[.4,10000,-5000],(p,a,b)=>{
+  const v=M.info(p,a,b)
+  return block('人均 EVPI '+fmt(v)+' 元','先逐状态选较优方案再取期望，减去当前按期望决策的净收益 '+fmt(Math.max(0,p*a+(1-p)*b))+' 元。',plot([steps31(x=>M.info(x,a,b))],['元'],'横轴为状态一概率 0–1。'),'让两种状态均偏好同一方案，查看有无消除不确定性的收益。')
+ },'两方案、两个互斥状态。对照增量净收益为零。'],
+ ['部分完美信息价值 EVPPI',25,'分层一概率|层一情形甲 INMB|层一情形乙 INMB|层二情形甲 INMB|层二情形乙 INMB',[.5,12000,-4000,3000,-9000],(p,...v)=>{
+  const [a,b]=M.value(p,...v)
+  return block('分层信息价值 '+fmt(a)+' 元','每层两种情形各占一半，先在层内求平均后决策。完全信息价值 '+fmt(a+b)+' 元，剩余 '+fmt(b)+' 元。',plot([steps31(x=>M.value(x,...v)[0])],['EVPPI'],'横轴为第一层概率。'),'若两层平均净收益均为正，获知所属层还能改变决策吗？')
+ },'仅展示二层离散情景。假设只揭示分层，层内情形仍未知。'],
+ ['伤残调整生命年 DALY',15,'死亡人数|人均损失年|患病人数|人均病程（年）|伤残权重',[2,10,100,.5,.2],(...v)=>{
+  let [a,b]=M.daly(...v)
+  return block('DALY '+fmt(a+b)+' 年','早死损失 YLL＝人数乘损失年。伤残损失 YLD＝人数乘病程乘权重。',plot([[a,b]],['损失年'],'左侧 YLL，右侧 YLD。'),'将伤残权重改为零。健康损失越小越好，方向与 QALY 不同。')
+ },'简化发病法，假设无重复计量且权重不变，不代替正式疾病负担研究。'],
+ ['起付线、报销与封顶',18,'合规费用（元）|起付线（元）|报销比例|赔付上限（元）',[12000,2000,.7,6000],(p,d,r,l)=>{
+  const a=M.payment(p,d,r,l)
+  return block('支付 '+fmt(a)+' 元 · 自付 '+fmt(p-a)+' 元','扣除起付线后乘报销比例，再与赔付上限比较取较小值。',plot([steps31(x=>M.payment(x*p*2,d,r,l)),steps31(x=>x*p*2-M.payment(x*p*2,d,r,l))],['支付','自付'],'横轴费用从零至 '+fmt(p*2)+' 元。'),'分别降低起付线和提高封顶线，观察哪一段响应。')
+ },'单次结算教学假设。无目录外费用，非官方待遇计算。'],
+ ['线性回归最小二乘',11,'x=0 时 y|x=1 时 y|x=2 时 y|x=3 时 y|x=4 时 y',[1,4,4,6,10],(...v)=>{
+   const r=M.regression(...v)
+   return block('截距 '+fmt(r.alpha)+' · 斜率 '+fmt(r.beta),'固定 x 的均值为 2，离均差平方和为 10。交叉离均差之和除以 10 求斜率，再由均值求截距。',plot([v,r.pred],['观察值','拟合值'],'横轴 0 至 4。'),'改变中间点与末点，比较杠杆作用。此处不进行因果推断。')
+ },'仅五个观测，含截距，拟合条件均值。'],
+ ['逆概率加权 IPTW',27,'治疗1结局|治疗1评分|治疗2结局|治疗2评分|对照1结局|对照1评分|对照2结局|对照2评分',[2,.25,6,.75,3,.5,5,.5],(...v)=>{
+  const r=M.didW(...v)
+  return block('标准化加权差 '+fmt(r.effect),'治疗权重为 1/e，对照为 1/(1−e)。组内加权均值 '+fmt(r.a)+' 减 '+fmt(r.b)+'。',plot([r.w],['权重'],'输入顺序的四个权重。'),'将第一位治疗者的评分降至 0.01，观察极端权重。')
+ },'四人已知倾向评分，组内归一化。因果解释还需可交换性、正值性和一致性。'],
+ ['Bootstrap 均值区间',10,'随机种子|观测一|观测二|观测三|观测四|观测五',[42,2,3,4,6,15],(...v)=>{
+  const r=M.bootstrap(...v)
+  return block('均值 '+fmt(r.mean)+' · 近似 95% 区间 ['+fmt(r.lo)+', '+fmt(r.hi)+']','每次有放回抽 5 个值求均值，共 2000 次。排序后取第 50、1950 个值。',plot([r.curve],['均值分位数'],'横轴 0 至 99% 排位，每隔 20 个抽取一项。'),'更换种子，观察模拟不确定性。小样本的百分位区间覆盖可能很差。')
+ },'独立同分布教学样本，确定性伪随机序列，可重复计算。'],
+ ['Weibull 生存外推',12,'锚点生存率|锚点（年）|形状 k|外推至（年）',[.7,2,1.5,8],(s,t,k,h)=>{
+  const f=M.extrapolate(s,t,k,h)
+  return block('末期生存率 '+show(f(h)),'S(x)＝S(t) 的 (x/t)ᵏ 次方。固定同一锚点，k=1 是指数情境。',plot([steps31(x=>f(h*x)),steps31(x=>s**(h*x/t))],['Weibull','指数'],'横轴 0 至 '+h+' 年。'),'分别以 k 小于和大于 1 进行外推。远期结果有多敏感？')
+ },'锚点法展示结构假设，不是从个体数据拟合或验证的生存模型。'],
+ ['双因素敏感性分析',24,'增量成本|增量 QALY|阈值|成本上下差|QALY 上下差',[15000,.5,30000,5000,.2],(...v)=>{
+  const m=M.sensitivity(...v)
+  return block('九种情景下的增量净收益（元）','成本、效果各取低中高，逐格计算阈值乘增量效果减增量成本。',table('成本／效果|低|中|高',m.map((r,i)=>[['低','中','高'][i],...r]))+plot([m[0],m[2]],['低成本','高成本'],'横轴为低、中、高效果。'),'正值支持新方案。增加成本波动，判断哪些格子翻转。')
+ },'情景组合不代表联合发生概率。'],
+ ['多适应症价格情景',18,'甲参考价（元）|甲用量|乙参考价（元）|乙用量',[120,100,60,300],(a,n,b,m)=>{
+   const w=M.pricing(a,n,b,m)
+   return block('预算等价单价 '+fmt(w)+' 元','两组总支出 '+fmt(a*n+b*m)+' 元，除以总用量 '+(n+m)+'。',plot([steps31(x=>a*x+b*(1-x))],['加权单价'],'横轴为甲的用量份额。'),'改变用量结构，检验简单算术均值是否维持总支出。')
+ },'仅为同品规教学情境，价格与用量独立，非医保部门测算或谈判算法。']
+ )
+}

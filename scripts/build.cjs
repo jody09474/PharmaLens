@@ -1,0 +1,116 @@
+// Course authors use publish (2.0 legacy) or chapter (3.0). Release bundles are data, never evaluated by the app.
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
+process.chdir(path.resolve(__dirname,'..'))
+const read=f=>fs.readFileSync(f,'utf8')
+const date='2026-12-29'
+function parse(q) {
+ const [type,question,...tail]=q
+ const why=tail.pop()
+ let extra={}
+ if(type==='S'){
+  assert.equal(tail.length,4,question)
+  extra={choices:tail,correct:tail[0]}
+ }else if(type==='M'){
+  const mask=tail.shift()
+  assert.equal(tail.length,4,question)
+  assert.ok(/^[ABCD]{2,4}$/.test(mask)&&new Set(mask).size===mask.length,mask)
+  extra={choices:tail,mask,correct:[...mask].map(c=>tail[c.charCodeAt(0)-65]).join('；')}
+ }else if(type==='N'){
+  const [value,eps,unit]=tail
+  assert.ok(tail.length===3&&Number.isFinite(+value)&&Number.isFinite(+eps)&&+eps>=0&&unit,question)
+  extra={value:+value,eps:+eps,unit,correct:value+' '+unit}
+ }else throw Error(type+' '+question)
+ if(extra.choices)assert.equal(new Set(extra.choices).size,4,question)
+ assert.ok(q.every(x=>x?.trim())&&why.length>=12,question)
+ return {type,question,why,...extra}
+}
+function lines(s){return s.trim().split(/\r?\n/).filter(x=>x.trim()).map(row=>parse(row.split('|').map(x=>x.trim())))}
+const updates={}
+function chapter(k,en,goal,base,lab,refs,body,q){
+ const key='unit'+k
+ assert(!updates[key],key)
+ updates[key]={en,goal,base,lab,refs:refs.map(([n,u,d,t,s])=>[n,u,d,t,s,date]),body:body.trim(),questions:lines(q)}
+}
+const supplements={}
+function extend(k,q){supplements['unit'+k]=lines(q)}
+const selected=['foundation','statistics','economics','extensions',...(fs.existsSync('content')?fs.readdirSync('content'):[]).filter(k=>k.endsWith('.js')).map(k=>'content/'+k.slice(0,-3))].filter(x=>fs.existsSync(x+'.js')&&!process.argv.includes('--draft')||x==='extensions'&&fs.existsSync(x+'.js'))
+const load=x=>read(x+'.js')
+const src=['catalog','course','evidence','math','labs','advanced','texts','studies',...selected].filter(n=>fs.existsSync(n+'.js')).map(load).join('\n')
+const ctx=vm.runInNewContext(src+'\n;({monographs,routeMap,curricula,lessons,dictionary,levels,labs})',{chapter,extend})
+const {monographs,routeMap,lessons,curricula,levels,dictionary,labs}=ctx
+const older=JSON.parse(read('references.json'))
+for(const x of Object.values(monographs)){
+ x.questions=x.questions.map(([question,correct,other,why])=>({type:'B',question,correct,other,why,choices:[correct,other]})).concat(supplements[x.id]||[])
+ x.refs=x.refs.map(([n,u])=>{
+  const [d,t,s,name]=older[u]||['未注明',x.title,'待核实']
+  return [name||n,u,d,t,s,'2026-12-27']
+ })
+}
+for(const [id,x] of Object.entries(updates)){
+ const a=routeMap.find(y=>y.id===id)
+ assert(a&&!monographs[id],id)
+ monographs[id]={...a,...x,kind:'课程',tags:[curricula[a.m-1].name,levels[a.stage]],url:x.refs[0][1]}
+}
+const bundles={},metadata={},types={B:lessons.length},paragraphs=new Set(),questions=new Set(lessons.map(x=>x.q.replace(/[\p{P}\s]/gu,''))),parts={},versions={}
+const all=routeMap.map(x=>monographs[x.id]).filter(Boolean)
+const totals=[],graph=new Map(all.map(x=>[x.id,x.base]))
+function acyclic(id,prev=[]){
+ assert(!prev.includes(id),prev.join('+')+'->'+id)
+ if(!graph.has(id)){assert(lessons.some(x=>x.id===id),id);return}
+ for(let p of graph.get(id))acyclic(p,[...prev,id])
+}
+const issue=(id,x)=>{throw Error(id+' '+x)}
+for(const x of all){
+ const {id,m,body,questions:qs,refs,...rest}=x
+ acyclic(id)
+ assert(body.startsWith('#')&&rest.en&&rest.goal&&labs[x.lab]&&Number.isInteger(x.lab),id)
+ const lines=body.split('\n').filter(t=>t&&!t.startsWith('#'))
+ const clean=lines.map(t=>t.replace(/[^\u4e00-\u9fff]/g,'')).join('')
+ for(const t of lines.filter(t=>t.length>55)){
+  const s=t.replace(/[\p{P}\s]/gu,'')
+  if(paragraphs.has(s))issue(id,'重复段落 '+t.slice(0,24))
+  paragraphs.add(s)
+ }
+ const grams=new Set()
+ for(let i=0;i<clean.length-11;i+=3)grams.add(clean.slice(i,i+12))
+ for(let [key,dict] of Object.entries(parts)){
+  const shared=[...grams].filter(g=>dict.has(g)).length
+  if(shared/Math.min(grams.size,dict.size)>.35)issue(id,'近似 '+key)
+ }
+ parts[id]=grams
+ assert(clean.length>=2000,id+' '+clean.length);assert(qs.length>=10||process.argv.includes('--draft'),id+' '+qs.length)
+ assert(refs.length>=2&&new Set(refs.map(r=>r[1])).size===refs.length,id+' refs')
+ for(let ref of refs){
+  assert(ref.length===6&&ref.every(v=>typeof v==='string'&&v.trim())&&new URL(ref[1]).protocol==='https:',id+' '+ref)
+ }
+ for(let q of qs){
+  const stem=q.question.replace(/[\p{P}\s]/gu,'')
+  if(questions.has(stem))issue(id,'重复题 '+stem)
+  questions.add(stem)
+  types[q.type]=(types[q.type]||0)+1
+  assert(q.correct&&q.why&&(!q.choices||q.type==='M'||q.choices.includes(q.correct)),id+' '+q.question)
+ }
+ const revision=crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,12)
+ metadata[id]={...rest,m,id,revision,count:clean.length,keys:qs.map(q=>q.type),headings:body.match(/^#.+$/gm).join(' ')}
+ ;(bundles[m]??={})[id]={revision,body,refs,questions:qs}
+}
+for(let m in bundles){
+ const b=JSON.stringify(bundles[m])
+ versions[m]={size:Buffer.byteLength(b),hash:crypto.createHash('sha256').update(b).digest('hex').slice(0,12)}
+}
+const rows=routeMap.map(({id,title,m,n,pre})=>{
+ const x=monographs[id]
+ return {id,title,module:m,sequence:n,catalogPre:pre,links:x?.base||[],hanzi:metadata[id]?.count||0,questions:x?.questions.length||0,references:x?.refs.length||0,lab:x?.lab??null,status:x?'已入库':'目录',math:x?'已测关联实验，正文未独立双审':'待编写',evidence:x?[...new Set(x.refs.map(r=>r[4]))]:[],updated:x?date:null,todo:x?'未完成专家审稿':'编写正文及独立题，验证引用、计算和实验'}
+})
+const summary={date,planned:rows.length,released:all.length,percent:+(100*all.length/rows.length).toFixed(2),modules:curricula.map((m,i)=>[m.name,all.filter(x=>x.m===i+1).length,m.items.length]),types,questions:Object.values(types).reduce((a,b)=>a+b),hanzi:rows.reduce((n,r)=>n+r.hanzi,0),dictionary:dictionary.length,labs:labs.length}
+const manifest='const monographs='+JSON.stringify(metadata)+'\nconst volumes='+JSON.stringify(versions)+'\n'
+const outputs={'library.js':manifest,'COURSE_PROGRESS.json':JSON.stringify({summary,rows},null,1)+'\n'}
+for(const m of Object.keys(bundles))outputs['volume'+m+'.js']='('+JSON.stringify(bundles[m])+')\n'
+if(require.main===module){
+ for(let [f,s] of Object.entries(outputs)){
+  if(process.argv.includes('--check'))assert.equal(read(f)===s,true,'请先运行 node scripts/build.cjs 更新 '+f)
+  else fs.writeFileSync(f,s)
+ }
+ console.log(JSON.stringify(summary))
+}
+module.exports={all,summary,ctx,bundles,parse}

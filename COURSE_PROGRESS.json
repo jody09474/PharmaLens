@@ -1,0 +1,6360 @@
+{
+ "summary": {
+  "date": "2026-12-29",
+  "planned": 320,
+  "released": 32,
+  "percent": 10,
+  "modules": [
+   [
+    "医学与药学基础",
+    8,
+    30
+   ],
+   [
+    "药事管理学",
+    1,
+    30
+   ],
+   [
+    "管理学与微观经济学",
+    3,
+    25
+   ],
+   [
+    "卫生经济学",
+    1,
+    30
+   ],
+   [
+    "药物经济学",
+    6,
+    45
+   ],
+   [
+    "医学统计与流行病学",
+    8,
+    35
+   ],
+   [
+    "药物经济学建模",
+    2,
+    40
+   ],
+   [
+    "真实世界研究与因果推断",
+    1,
+    30
+   ],
+   [
+    "医保政策与卫生技术评估",
+    1,
+    25
+   ],
+   [
+    "文献汇报、论文复现与科研选题",
+    1,
+    30
+   ]
+  ],
+  "types": {
+   "B": 87,
+   "S": 118,
+   "M": 53,
+   "N": 94
+  },
+  "questions": 352,
+  "hanzi": 69569,
+  "dictionary": 50,
+  "labs": 41
+ },
+ "rows": [
+  {
+   "id": "unit1_1",
+   "title": "从主诉到诊断与治疗目标",
+   "module": 1,
+   "sequence": 1,
+   "catalogPre": [],
+   "links": [
+    "l9"
+   ],
+   "hanzi": 2191,
+   "questions": 10,
+   "references": 4,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（Key facts、Overview）",
+    "已核读官方文件（建议 1.1、1.2）",
+    "已核读官方文件（Recommendation Summary、Clinician Summary）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_2",
+   "title": "器官系统与疾病自然史",
+   "module": 1,
+   "sequence": 2,
+   "catalogPre": [
+    "unit1_1"
+   ],
+   "links": [
+    "unit1_1"
+   ],
+   "hanzi": 2197,
+   "questions": 10,
+   "references": 4,
+   "lab": 3,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（概述、危险因素、并发症）",
+    "已核读官方文件（建议 1.1.1、1.3.4 及术语）",
+    "已核读官方文件（尿白蛋白检测）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_3",
+   "title": "读懂实验室指标和参考区间",
+   "module": 1,
+   "sequence": 3,
+   "catalogPre": [
+    "unit1_2"
+   ],
+   "links": [
+    "unit1_1"
+   ],
+   "hanzi": 2168,
+   "questions": 10,
+   "references": 4,
+   "lab": 24,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（参考区间及阴性、阳性、不确定结果）",
+    "已核读官方文件（测量原理、诊断与结果干扰）",
+    "已核读摘要",
+    "已核读官方文件（第 8 节术语）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_4",
+   "title": "症状、体征与患者报告结局",
+   "module": 1,
+   "sequence": 4,
+   "catalogPre": [
+    "unit1_3"
+   ],
+   "links": [
+    "unit1_1",
+    "l14"
+   ],
+   "hanzi": 2158,
+   "questions": 10,
+   "references": 4,
+   "lab": 1,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（Background、III.D）",
+    "已核读官方文件（系统概述、使用和评分说明）",
+    "已核读摘要",
+    "已核读官方文件（4.3.1 至 4.3.5）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_5",
+   "title": "急性病与慢性病路径",
+   "module": 1,
+   "sequence": 5,
+   "catalogPre": [
+    "unit1_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_6",
+   "title": "疾病严重程度与分期",
+   "module": 1,
+   "sequence": 6,
+   "catalogPre": [
+    "unit1_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_7",
+   "title": "绝对风险、相对风险与治疗获益",
+   "module": 1,
+   "sequence": 7,
+   "catalogPre": [
+    "unit1_6"
+   ],
+   "links": [
+    "l3",
+    "l9"
+   ],
+   "hanzi": 2164,
+   "questions": 10,
+   "references": 2,
+   "lab": 18,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_8",
+   "title": "生物标志物与临床结局",
+   "module": 1,
+   "sequence": 8,
+   "catalogPre": [
+    "unit1_7"
+   ],
+   "links": [
+    "unit1_3",
+    "unit1_4"
+   ],
+   "hanzi": 2206,
+   "questions": 10,
+   "references": 3,
+   "lab": 35,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（终点、生物标志物及临床验证）",
+    "已核读官方文件（4.6.5 至 4.6.12）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_9",
+   "title": "通用名、商品名与药品分类",
+   "module": 1,
+   "sequence": 9,
+   "catalogPre": [
+    "unit1_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_10",
+   "title": "原研药与参比制剂",
+   "module": 1,
+   "sequence": 10,
+   "catalogPre": [
+    "unit1_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_11",
+   "title": "仿制药与生物等效性证据",
+   "module": 1,
+   "sequence": 11,
+   "catalogPre": [
+    "unit1_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_12",
+   "title": "生物制品与生物类似药",
+   "module": 1,
+   "sequence": 12,
+   "catalogPre": [
+    "unit1_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_13",
+   "title": "剂型、规格与换算",
+   "module": 1,
+   "sequence": 13,
+   "catalogPre": [
+    "unit1_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_14",
+   "title": "给药途径与暴露差异",
+   "module": 1,
+   "sequence": 14,
+   "catalogPre": [
+    "unit1_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_15",
+   "title": "药物吸收和生物利用度",
+   "module": 1,
+   "sequence": 15,
+   "catalogPre": [
+    "unit1_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_16",
+   "title": "分布与表观分布容积",
+   "module": 1,
+   "sequence": 16,
+   "catalogPre": [
+    "unit1_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_17",
+   "title": "清除率与半衰期",
+   "module": 1,
+   "sequence": 17,
+   "catalogPre": [
+    "unit1_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_18",
+   "title": "受体、药效与量效曲线",
+   "module": 1,
+   "sequence": 18,
+   "catalogPre": [
+    "unit1_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_19",
+   "title": "不良事件与不良反应",
+   "module": 1,
+   "sequence": 19,
+   "catalogPre": [
+    "unit1_18"
+   ],
+   "links": [
+    "unit1_4",
+    "unit1_7"
+   ],
+   "hanzi": 2223,
+   "questions": 10,
+   "references": 4,
+   "lab": 21,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（第 II 节 A 至 C 的定义）",
+    "已核读官方文件（严重结局分类）",
+    "已核读摘要",
+    "已核读官方文件（数据局限说明）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_20",
+   "title": "依从性、持续性与停药",
+   "module": 1,
+   "sequence": 20,
+   "catalogPre": [
+    "unit1_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_21",
+   "title": "临床指南与标准治疗",
+   "module": 1,
+   "sequence": 21,
+   "catalogPre": [
+    "unit1_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_22",
+   "title": "糖尿病的长期结局",
+   "module": 1,
+   "sequence": 22,
+   "catalogPre": [
+    "unit1_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_23",
+   "title": "心血管复合终点",
+   "module": 1,
+   "sequence": 23,
+   "catalogPre": [
+    "unit1_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_24",
+   "title": "肿瘤治疗线次与缓解",
+   "module": 1,
+   "sequence": 24,
+   "catalogPre": [
+    "unit1_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_25",
+   "title": "感染性疾病与外部效应",
+   "module": 1,
+   "sequence": 25,
+   "catalogPre": [
+    "unit1_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_26",
+   "title": "罕见病诊断延迟",
+   "module": 1,
+   "sequence": 26,
+   "catalogPre": [
+    "unit1_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_27",
+   "title": "儿童年龄分层与证据外推",
+   "module": 1,
+   "sequence": 27,
+   "catalogPre": [
+    "unit1_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_28",
+   "title": "临床试验分期与研究目的",
+   "module": 1,
+   "sequence": 28,
+   "catalogPre": [
+    "unit1_27"
+   ],
+   "links": [
+    "l3",
+    "unit1_19"
+   ],
+   "hanzi": 2235,
+   "questions": 10,
+   "references": 5,
+   "lab": 25,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（Designing Clinical Trials、Clinical Research Phase Studies）",
+    "已核读官方文件（概述及 Active Surveillance）",
+    "已核读摘要",
+    "已核读官方文件（登记记录中的标识、状态、设计、主要结局字段）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit1_29",
+   "title": "药品说明书的结构化阅读",
+   "module": 1,
+   "sequence": 29,
+   "catalogPre": [
+    "unit1_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit1_30",
+   "title": "从治疗路径提取研究变量",
+   "module": 1,
+   "sequence": 30,
+   "catalogPre": [
+    "unit1_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_1",
+   "title": "药事管理的参与者与责任",
+   "module": 2,
+   "sequence": 1,
+   "catalogPre": [
+    "unit1_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_2",
+   "title": "药品监管体系和规范层级",
+   "module": 2,
+   "sequence": 2,
+   "catalogPre": [
+    "unit2_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_3",
+   "title": "药品全生命周期管理",
+   "module": 2,
+   "sequence": 3,
+   "catalogPre": [
+    "unit2_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_4",
+   "title": "上市许可持有人制度",
+   "module": 2,
+   "sequence": 4,
+   "catalogPre": [
+    "unit2_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_5",
+   "title": "临床试验注册与信息公开",
+   "module": 2,
+   "sequence": 5,
+   "catalogPre": [
+    "unit2_4"
+   ],
+   "links": [
+    "l3",
+    "l27"
+   ],
+   "hanzi": 2146,
+   "questions": 10,
+   "references": 3,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit2_6",
+   "title": "研究伦理与知情同意",
+   "module": 2,
+   "sequence": 6,
+   "catalogPre": [
+    "unit2_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_7",
+   "title": "临床试验质量管理规范",
+   "module": 2,
+   "sequence": 7,
+   "catalogPre": [
+    "unit2_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_8",
+   "title": "药品注册申请类型",
+   "module": 2,
+   "sequence": 8,
+   "catalogPre": [
+    "unit2_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_9",
+   "title": "技术审评与行政审批",
+   "module": 2,
+   "sequence": 9,
+   "catalogPre": [
+    "unit2_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_10",
+   "title": "优先审评和附条件批准",
+   "module": 2,
+   "sequence": 10,
+   "catalogPre": [
+    "unit2_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_11",
+   "title": "药品生产质量管理规范",
+   "module": 2,
+   "sequence": 11,
+   "catalogPre": [
+    "unit2_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_12",
+   "title": "药品经营质量管理规范",
+   "module": 2,
+   "sequence": 12,
+   "catalogPre": [
+    "unit2_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_13",
+   "title": "供应链追溯与召回",
+   "module": 2,
+   "sequence": 13,
+   "catalogPre": [
+    "unit2_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_14",
+   "title": "处方药与非处方药管理",
+   "module": 2,
+   "sequence": 14,
+   "catalogPre": [
+    "unit2_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_15",
+   "title": "药品网络销售监管",
+   "module": 2,
+   "sequence": 15,
+   "catalogPre": [
+    "unit2_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_16",
+   "title": "医院药事管理委员会",
+   "module": 2,
+   "sequence": 16,
+   "catalogPre": [
+    "unit2_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_17",
+   "title": "院内目录遴选",
+   "module": 2,
+   "sequence": 17,
+   "catalogPre": [
+    "unit2_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_18",
+   "title": "处方审核与合理用药",
+   "module": 2,
+   "sequence": 18,
+   "catalogPre": [
+    "unit2_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_19",
+   "title": "处方点评指标",
+   "module": 2,
+   "sequence": 19,
+   "catalogPre": [
+    "unit2_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_20",
+   "title": "药学服务绩效评价",
+   "module": 2,
+   "sequence": 20,
+   "catalogPre": [
+    "unit2_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_21",
+   "title": "药物警戒与信号评价",
+   "module": 2,
+   "sequence": 21,
+   "catalogPre": [
+    "unit2_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_22",
+   "title": "上市后风险管理",
+   "module": 2,
+   "sequence": 22,
+   "catalogPre": [
+    "unit2_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_23",
+   "title": "药品短缺与供应保障",
+   "module": 2,
+   "sequence": 23,
+   "catalogPre": [
+    "unit2_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_24",
+   "title": "药品采购与库存控制",
+   "module": 2,
+   "sequence": 24,
+   "catalogPre": [
+    "unit2_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_25",
+   "title": "带量采购中的履约管理",
+   "module": 2,
+   "sequence": 25,
+   "catalogPre": [
+    "unit2_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_26",
+   "title": "药品专利与市场独占",
+   "module": 2,
+   "sequence": 26,
+   "catalogPre": [
+    "unit2_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_27",
+   "title": "技术许可和里程碑付款",
+   "module": 2,
+   "sequence": 27,
+   "catalogPre": [
+    "unit2_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_28",
+   "title": "创新药商业化路径",
+   "module": 2,
+   "sequence": 28,
+   "catalogPre": [
+    "unit2_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_29",
+   "title": "国际监管文件比较",
+   "module": 2,
+   "sequence": 29,
+   "catalogPre": [
+    "unit2_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit2_30",
+   "title": "药政案例证据表",
+   "module": 2,
+   "sequence": 30,
+   "catalogPre": [
+    "unit2_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_1",
+   "title": "管理目标与绩效约束",
+   "module": 3,
+   "sequence": 1,
+   "catalogPre": [],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_2",
+   "title": "组织分工与协调",
+   "module": 3,
+   "sequence": 2,
+   "catalogPre": [
+    "unit3_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_3",
+   "title": "决策树中的机会选择",
+   "module": 3,
+   "sequence": 3,
+   "catalogPre": [
+    "unit3_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_4",
+   "title": "资源稀缺与机会成本",
+   "module": 3,
+   "sequence": 4,
+   "catalogPre": [
+    "unit3_3"
+   ],
+   "links": [
+    "l6"
+   ],
+   "hanzi": 2182,
+   "questions": 10,
+   "references": 3,
+   "lab": 27,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（教材第 2.1 节相关段落）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit3_5",
+   "title": "边际分析与沉没成本",
+   "module": 3,
+   "sequence": 5,
+   "catalogPre": [
+    "unit3_4"
+   ],
+   "links": [
+    "unit3_4"
+   ],
+   "hanzi": 2237,
+   "questions": 10,
+   "references": 3,
+   "lab": 7,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（教材第 2.1 节相关段落）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit3_6",
+   "title": "需求曲线与移动",
+   "module": 3,
+   "sequence": 6,
+   "catalogPre": [
+    "unit3_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_7",
+   "title": "供给曲线及约束",
+   "module": 3,
+   "sequence": 7,
+   "catalogPre": [
+    "unit3_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_8",
+   "title": "市场均衡与价格管制",
+   "module": 3,
+   "sequence": 8,
+   "catalogPre": [
+    "unit3_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_9",
+   "title": "价格弹性和弧弹性",
+   "module": 3,
+   "sequence": 9,
+   "catalogPre": [
+    "unit3_8"
+   ],
+   "links": [
+    "l5",
+    "l7"
+   ],
+   "hanzi": 2069,
+   "questions": 10,
+   "references": 2,
+   "lab": 11,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit3_10",
+   "title": "交叉弹性与替代品",
+   "module": 3,
+   "sequence": 10,
+   "catalogPre": [
+    "unit3_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_11",
+   "title": "预算线与偏好",
+   "module": 3,
+   "sequence": 11,
+   "catalogPre": [
+    "unit3_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_12",
+   "title": "边际效用递减",
+   "module": 3,
+   "sequence": 12,
+   "catalogPre": [
+    "unit3_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_13",
+   "title": "消费者剩余与生产者剩余",
+   "module": 3,
+   "sequence": 13,
+   "catalogPre": [
+    "unit3_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_14",
+   "title": "固定成本与可变成本",
+   "module": 3,
+   "sequence": 14,
+   "catalogPre": [
+    "unit3_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_15",
+   "title": "平均成本与规模经济",
+   "module": 3,
+   "sequence": 15,
+   "catalogPre": [
+    "unit3_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_16",
+   "title": "完全竞争与效率",
+   "module": 3,
+   "sequence": 16,
+   "catalogPre": [
+    "unit3_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_17",
+   "title": "垄断定价与福利损失",
+   "module": 3,
+   "sequence": 17,
+   "catalogPre": [
+    "unit3_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_18",
+   "title": "寡头竞争与策略互动",
+   "module": 3,
+   "sequence": 18,
+   "catalogPre": [
+    "unit3_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_19",
+   "title": "委托代理与激励相容",
+   "module": 3,
+   "sequence": 19,
+   "catalogPre": [
+    "unit3_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_20",
+   "title": "逆向选择和筛选",
+   "module": 3,
+   "sequence": 20,
+   "catalogPre": [
+    "unit3_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_21",
+   "title": "道德风险与行为反应",
+   "module": 3,
+   "sequence": 21,
+   "catalogPre": [
+    "unit3_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_22",
+   "title": "公共品与搭便车",
+   "module": 3,
+   "sequence": 22,
+   "catalogPre": [
+    "unit3_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_23",
+   "title": "外部性及其内部化",
+   "module": 3,
+   "sequence": 23,
+   "catalogPre": [
+    "unit3_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_24",
+   "title": "风险厌恶与期望效用",
+   "module": 3,
+   "sequence": 24,
+   "catalogPre": [
+    "unit3_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit3_25",
+   "title": "药品市场结构案例分析",
+   "module": 3,
+   "sequence": 25,
+   "catalogPre": [
+    "unit3_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_1",
+   "title": "健康与医疗服务的区别",
+   "module": 4,
+   "sequence": 1,
+   "catalogPre": [
+    "unit3_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_2",
+   "title": "健康资本与派生需求",
+   "module": 4,
+   "sequence": 2,
+   "catalogPre": [
+    "unit4_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_3",
+   "title": "卫生筹资来源",
+   "module": 4,
+   "sequence": 3,
+   "catalogPre": [
+    "unit4_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_4",
+   "title": "卫生总费用核算",
+   "module": 4,
+   "sequence": 4,
+   "catalogPre": [
+    "unit4_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_5",
+   "title": "疾病经济负担",
+   "module": 4,
+   "sequence": 5,
+   "catalogPre": [
+    "unit4_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_6",
+   "title": "直接和间接经济负担",
+   "module": 4,
+   "sequence": 6,
+   "catalogPre": [
+    "unit4_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_7",
+   "title": "家庭灾难性卫生支出",
+   "module": 4,
+   "sequence": 7,
+   "catalogPre": [
+    "unit4_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_8",
+   "title": "卫生服务利用率",
+   "module": 4,
+   "sequence": 8,
+   "catalogPre": [
+    "unit4_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_9",
+   "title": "可及性与未满足需求",
+   "module": 4,
+   "sequence": 9,
+   "catalogPre": [
+    "unit4_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_10",
+   "title": "健康保险与风险分担",
+   "module": 4,
+   "sequence": 10,
+   "catalogPre": [
+    "unit4_9"
+   ],
+   "links": [
+    "l8",
+    "l10"
+   ],
+   "hanzi": 2074,
+   "questions": 10,
+   "references": 3,
+   "lab": 20,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit4_11",
+   "title": "起付线、共付和封顶",
+   "module": 4,
+   "sequence": 11,
+   "catalogPre": [
+    "unit4_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_12",
+   "title": "保险覆盖的价格效应",
+   "module": 4,
+   "sequence": 12,
+   "catalogPre": [
+    "unit4_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_13",
+   "title": "供方诱导需求",
+   "module": 4,
+   "sequence": 13,
+   "catalogPre": [
+    "unit4_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_14",
+   "title": "医患信息差与质量信号",
+   "module": 4,
+   "sequence": 14,
+   "catalogPre": [
+    "unit4_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_15",
+   "title": "医院生产函数",
+   "module": 4,
+   "sequence": 15,
+   "catalogPre": [
+    "unit4_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_16",
+   "title": "技术效率与配置效率",
+   "module": 4,
+   "sequence": 16,
+   "catalogPre": [
+    "unit4_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_17",
+   "title": "卫生人力配置",
+   "module": 4,
+   "sequence": 17,
+   "catalogPre": [
+    "unit4_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_18",
+   "title": "按项目付费的行为激励",
+   "module": 4,
+   "sequence": 18,
+   "catalogPre": [
+    "unit4_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_19",
+   "title": "按人头付费与风险调整",
+   "module": 4,
+   "sequence": 19,
+   "catalogPre": [
+    "unit4_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_20",
+   "title": "总额预算与服务供给",
+   "module": 4,
+   "sequence": 20,
+   "catalogPre": [
+    "unit4_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_21",
+   "title": "按病组付费的经济机制",
+   "module": 4,
+   "sequence": 21,
+   "catalogPre": [
+    "unit4_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_22",
+   "title": "支付方式与医疗质量",
+   "module": 4,
+   "sequence": 22,
+   "catalogPre": [
+    "unit4_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_23",
+   "title": "健康公平的规范基础",
+   "module": 4,
+   "sequence": 23,
+   "catalogPre": [
+    "unit4_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_24",
+   "title": "洛伦兹曲线与基尼系数",
+   "module": 4,
+   "sequence": 24,
+   "catalogPre": [
+    "unit4_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_25",
+   "title": "集中指数与健康不平等",
+   "module": 4,
+   "sequence": 25,
+   "catalogPre": [
+    "unit4_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_26",
+   "title": "卫生资源地区差异",
+   "module": 4,
+   "sequence": 26,
+   "catalogPre": [
+    "unit4_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_27",
+   "title": "健康生产的社会决定因素",
+   "module": 4,
+   "sequence": 27,
+   "catalogPre": [
+    "unit4_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_28",
+   "title": "疾病预防的经济回报",
+   "module": 4,
+   "sequence": 28,
+   "catalogPre": [
+    "unit4_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_29",
+   "title": "卫生系统韧性与资源冗余",
+   "module": 4,
+   "sequence": 29,
+   "catalogPre": [
+    "unit4_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit4_30",
+   "title": "地区卫生政策比较",
+   "module": 4,
+   "sequence": 30,
+   "catalogPre": [
+    "unit4_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_1",
+   "title": "明确决策问题与人群",
+   "module": 5,
+   "sequence": 1,
+   "catalogPre": [
+    "unit3_4",
+    "unit4_10"
+   ],
+   "links": [
+    "l3",
+    "l17"
+   ],
+   "hanzi": 2225,
+   "questions": 10,
+   "references": 4,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（4.2.4 至 4.2.7、4.9 相关段落）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_2",
+   "title": "比较方案及常规治疗",
+   "module": 5,
+   "sequence": 2,
+   "catalogPre": [
+    "unit5_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_3",
+   "title": "研究视角与成本边界",
+   "module": 5,
+   "sequence": 3,
+   "catalogPre": [
+    "unit5_2"
+   ],
+   "links": [
+    "unit5_1",
+    "l13"
+   ],
+   "hanzi": 2153,
+   "questions": 10,
+   "references": 3,
+   "lab": 7,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（4.2、4.4 相关段落）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_4",
+   "title": "时间范围与基准年",
+   "module": 5,
+   "sequence": 4,
+   "catalogPre": [
+    "unit5_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_5",
+   "title": "资源消耗的识别",
+   "module": 5,
+   "sequence": 5,
+   "catalogPre": [
+    "unit5_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_6",
+   "title": "微观成本法与总量估算",
+   "module": 5,
+   "sequence": 6,
+   "catalogPre": [
+    "unit5_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_7",
+   "title": "单位成本、价格和收费",
+   "module": 5,
+   "sequence": 7,
+   "catalogPre": [
+    "unit5_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_8",
+   "title": "价格指数与币值调整",
+   "module": 5,
+   "sequence": 8,
+   "catalogPre": [
+    "unit5_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_9",
+   "title": "生产力损失计量",
+   "module": 5,
+   "sequence": 9,
+   "catalogPre": [
+    "unit5_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_10",
+   "title": "贴现与跨期现值",
+   "module": 5,
+   "sequence": 10,
+   "catalogPre": [
+    "unit5_9"
+   ],
+   "links": [
+    "unit5_3",
+    "l14"
+   ],
+   "hanzi": 2116,
+   "questions": 10,
+   "references": 3,
+   "lab": 17,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（4.4 价格调整及 4.5 贴现）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_11",
+   "title": "健康状态与偏好效用",
+   "module": 5,
+   "sequence": 11,
+   "catalogPre": [
+    "unit5_10"
+   ],
+   "links": [
+    "unit5_1",
+    "l14"
+   ],
+   "hanzi": 2130,
+   "questions": 10,
+   "references": 4,
+   "lab": 1,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（4.3.1 至 4.3.7）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_12",
+   "title": "质量调整生命年与时间加权",
+   "module": 5,
+   "sequence": 12,
+   "catalogPre": [
+    "unit5_11"
+   ],
+   "links": [
+    "l13",
+    "l14"
+   ],
+   "hanzi": 2229,
+   "questions": 10,
+   "references": 3,
+   "lab": 1,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读公开资料相关章节",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_13",
+   "title": "EQ-5D 描述系统与价值集",
+   "module": 5,
+   "sequence": 13,
+   "catalogPre": [
+    "unit5_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_14",
+   "title": "时间权衡法与标准赌局",
+   "module": 5,
+   "sequence": 14,
+   "catalogPre": [
+    "unit5_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_15",
+   "title": "效用映射及其局限",
+   "module": 5,
+   "sequence": 15,
+   "catalogPre": [
+    "unit5_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_16",
+   "title": "增量分析与成本效果平面",
+   "module": 5,
+   "sequence": 16,
+   "catalogPre": [
+    "unit5_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_17",
+   "title": "增量成本效果比与净货币收益",
+   "module": 5,
+   "sequence": 17,
+   "catalogPre": [
+    "unit5_16"
+   ],
+   "links": [
+    "l14",
+    "l16",
+    "unit5_12"
+   ],
+   "hanzi": 2148,
+   "questions": 10,
+   "references": 3,
+   "lab": 0,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit5_18",
+   "title": "多方案排序与扩展支配",
+   "module": 5,
+   "sequence": 18,
+   "catalogPre": [
+    "unit5_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_19",
+   "title": "成本效果前沿",
+   "module": 5,
+   "sequence": 19,
+   "catalogPre": [
+    "unit5_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_20",
+   "title": "成本最小化的证据要求",
+   "module": 5,
+   "sequence": 20,
+   "catalogPre": [
+    "unit5_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_21",
+   "title": "成本效果分析与自然单位",
+   "module": 5,
+   "sequence": 21,
+   "catalogPre": [
+    "unit5_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_22",
+   "title": "成本效用分析与跨病种比较",
+   "module": 5,
+   "sequence": 22,
+   "catalogPre": [
+    "unit5_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_23",
+   "title": "成本效益分析与货币化",
+   "module": 5,
+   "sequence": 23,
+   "catalogPre": [
+    "unit5_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_24",
+   "title": "伤残调整生命年",
+   "module": 5,
+   "sequence": 24,
+   "catalogPre": [
+    "unit5_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_25",
+   "title": "支付意愿与机会成本阈值",
+   "module": 5,
+   "sequence": 25,
+   "catalogPre": [
+    "unit5_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_26",
+   "title": "净健康收益",
+   "module": 5,
+   "sequence": 26,
+   "catalogPre": [
+    "unit5_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_27",
+   "title": "不良事件成本与效用减损",
+   "module": 5,
+   "sequence": 27,
+   "catalogPre": [
+    "unit5_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_28",
+   "title": "照护者负担与溢出效应",
+   "module": 5,
+   "sequence": 28,
+   "catalogPre": [
+    "unit5_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_29",
+   "title": "试验伴随经济评价",
+   "module": 5,
+   "sequence": 29,
+   "catalogPre": [
+    "unit5_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_30",
+   "title": "删失费用与缺失效用",
+   "module": 5,
+   "sequence": 30,
+   "catalogPre": [
+    "unit5_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_31",
+   "title": "亚组经济性与异质性",
+   "module": 5,
+   "sequence": 31,
+   "catalogPre": [
+    "unit5_30"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_32",
+   "title": "参数和结构不确定性",
+   "module": 5,
+   "sequence": 32,
+   "catalogPre": [
+    "unit5_31"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_33",
+   "title": "单因素敏感性与旋风图",
+   "module": 5,
+   "sequence": 33,
+   "catalogPre": [
+    "unit5_32"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_34",
+   "title": "阈值分析与定价上限",
+   "module": 5,
+   "sequence": 34,
+   "catalogPre": [
+    "unit5_33"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_35",
+   "title": "多情景分析",
+   "module": 5,
+   "sequence": 35,
+   "catalogPre": [
+    "unit5_34"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_36",
+   "title": "概率敏感性分析设计",
+   "module": 5,
+   "sequence": 36,
+   "catalogPre": [
+    "unit5_35"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_37",
+   "title": "成本效果可接受曲线",
+   "module": 5,
+   "sequence": 37,
+   "catalogPre": [
+    "unit5_36"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_38",
+   "title": "完全信息期望价值",
+   "module": 5,
+   "sequence": 38,
+   "catalogPre": [
+    "unit5_37"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_39",
+   "title": "预算影响目标人群",
+   "module": 5,
+   "sequence": 39,
+   "catalogPre": [
+    "unit5_38"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_40",
+   "title": "市场渗透与替代份额",
+   "module": 5,
+   "sequence": 40,
+   "catalogPre": [
+    "unit5_39"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_41",
+   "title": "多年预算影响表",
+   "module": 5,
+   "sequence": 41,
+   "catalogPre": [
+    "unit5_40"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_42",
+   "title": "罕见病价值评价争议",
+   "module": 5,
+   "sequence": 42,
+   "catalogPre": [
+    "unit5_41"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_43",
+   "title": "儿童用药长期获益估算",
+   "module": 5,
+   "sequence": 43,
+   "catalogPre": [
+    "unit5_42"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_44",
+   "title": "中国情境的参数本地化",
+   "module": 5,
+   "sequence": 44,
+   "catalogPre": [
+    "unit5_43"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit5_45",
+   "title": "CHEERS 经济评价报告审阅",
+   "module": 5,
+   "sequence": 45,
+   "catalogPre": [
+    "unit5_44"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_1",
+   "title": "计数资料和测量尺度",
+   "module": 6,
+   "sequence": 1,
+   "catalogPre": [
+    "unit1_7"
+   ],
+   "links": [
+    "l9"
+   ],
+   "hanzi": 2198,
+   "questions": 10,
+   "references": 3,
+   "lab": 23,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（第2课第2节）",
+    "已核读官方文件（6.1.1、6.2.5–6.2.7、6.7.1）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_2",
+   "title": "均值、中位数和分位数",
+   "module": 6,
+   "sequence": 2,
+   "catalogPre": [
+    "unit6_1"
+   ],
+   "links": [
+    "unit6_1"
+   ],
+   "hanzi": 2181,
+   "questions": 10,
+   "references": 3,
+   "lab": 23,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（1.3.5.1 定义和偏态示例）",
+    "已核读官方文件（Usage、Arguments、Types）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_3",
+   "title": "方差、标准差与标准误",
+   "module": 6,
+   "sequence": 3,
+   "catalogPre": [
+    "unit6_2"
+   ],
+   "links": [
+    "unit6_2"
+   ],
+   "hanzi": 2179,
+   "questions": 10,
+   "references": 4,
+   "lab": 23,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（1.3.5.6 Definitions of Variability）",
+    "已核读官方文件（6.5.2.2 开头的换算及限制）",
+    "已核读摘要",
+    "已核读官方文件（sd 的 Details 与 Arguments）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_4",
+   "title": "概率、条件概率与贝叶斯公式",
+   "module": 6,
+   "sequence": 4,
+   "catalogPre": [
+    "unit6_3"
+   ],
+   "links": [
+    "unit6_1",
+    "unit6_3"
+   ],
+   "hanzi": 2249,
+   "questions": 10,
+   "references": 3,
+   "lab": 24,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（教材第3.3节乘法与加法规则）",
+    "已核读官方文件（表1、预测值及罕见目标状况相关段落）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_5",
+   "title": "二项分布与事件计数",
+   "module": 6,
+   "sequence": 5,
+   "catalogPre": [
+    "unit6_4"
+   ],
+   "links": [
+    "unit6_4"
+   ],
+   "hanzi": 2215,
+   "questions": 10,
+   "references": 3,
+   "lab": 25,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（1.3.6.6.18）",
+    "已核读官方文件（Usage、Arguments、Details）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_6",
+   "title": "正态分布与抽样分布",
+   "module": 6,
+   "sequence": 6,
+   "catalogPre": [
+    "unit6_5"
+   ],
+   "links": [
+    "unit6_3",
+    "unit6_5"
+   ],
+   "hanzi": 2190,
+   "questions": 10,
+   "references": 4,
+   "lab": 26,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（1.3.6.6.1）",
+    "已核读官方文件（教材第7.1节抽样分布与标准化）",
+    "已核读官方文件（Usage、Arguments、Details、Value）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_7",
+   "title": "泊松分布和稀有事件",
+   "module": 6,
+   "sequence": 7,
+   "catalogPre": [
+    "unit6_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_8",
+   "title": "样本量与统计功效",
+   "module": 6,
+   "sequence": 8,
+   "catalogPre": [
+    "unit6_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_9",
+   "title": "置信区间的解释",
+   "module": 6,
+   "sequence": 9,
+   "catalogPre": [
+    "unit6_8"
+   ],
+   "links": [
+    "unit1_7",
+    "l10"
+   ],
+   "hanzi": 2036,
+   "questions": 10,
+   "references": 2,
+   "lab": 21,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读公开资料相关章节",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_10",
+   "title": "假设检验与错误类型",
+   "module": 6,
+   "sequence": 10,
+   "catalogPre": [
+    "unit6_9"
+   ],
+   "links": [
+    "unit6_6",
+    "l3"
+   ],
+   "hanzi": 2097,
+   "questions": 10,
+   "references": 4,
+   "lab": 26,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（教材第9.2节表9.2及错误概率）",
+    "已核读官方文件（7.2.2 假设、统计量和临界值）",
+    "已核读官方文件（教材第9.4节 Using the Sample to Test the Null Hypothesis）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit6_11",
+   "title": "两组均数比较",
+   "module": 6,
+   "sequence": 11,
+   "catalogPre": [
+    "unit6_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_12",
+   "title": "配对设计与重复测量",
+   "module": 6,
+   "sequence": 12,
+   "catalogPre": [
+    "unit6_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_13",
+   "title": "列联表与卡方检验",
+   "module": 6,
+   "sequence": 13,
+   "catalogPre": [
+    "unit6_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_14",
+   "title": "非参数秩检验",
+   "module": 6,
+   "sequence": 14,
+   "catalogPre": [
+    "unit6_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_15",
+   "title": "多重比较与亚组效应",
+   "module": 6,
+   "sequence": 15,
+   "catalogPre": [
+    "unit6_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_16",
+   "title": "相关性和线性回归",
+   "module": 6,
+   "sequence": 16,
+   "catalogPre": [
+    "unit6_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_17",
+   "title": "多元回归及残差诊断",
+   "module": 6,
+   "sequence": 17,
+   "catalogPre": [
+    "unit6_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_18",
+   "title": "二分类结局与 Logistic 回归",
+   "module": 6,
+   "sequence": 18,
+   "catalogPre": [
+    "unit6_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_19",
+   "title": "广义线性模型与偏态费用",
+   "module": 6,
+   "sequence": 19,
+   "catalogPre": [
+    "unit6_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_20",
+   "title": "发病密度和患病率",
+   "module": 6,
+   "sequence": 20,
+   "catalogPre": [
+    "unit6_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_21",
+   "title": "标准化率与人口结构",
+   "module": 6,
+   "sequence": 21,
+   "catalogPre": [
+    "unit6_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_22",
+   "title": "横断面研究",
+   "module": 6,
+   "sequence": 22,
+   "catalogPre": [
+    "unit6_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_23",
+   "title": "队列研究与人时",
+   "module": 6,
+   "sequence": 23,
+   "catalogPre": [
+    "unit6_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_24",
+   "title": "病例对照与比值比",
+   "module": 6,
+   "sequence": 24,
+   "catalogPre": [
+    "unit6_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_25",
+   "title": "随机分配与分配隐藏",
+   "module": 6,
+   "sequence": 25,
+   "catalogPre": [
+    "unit6_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_26",
+   "title": "盲法与测量误差",
+   "module": 6,
+   "sequence": 26,
+   "catalogPre": [
+    "unit6_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_27",
+   "title": "筛查试验的灵敏度和特异度",
+   "module": 6,
+   "sequence": 27,
+   "catalogPre": [
+    "unit6_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_28",
+   "title": "选择偏倚与信息偏倚",
+   "module": 6,
+   "sequence": 28,
+   "catalogPre": [
+    "unit6_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_29",
+   "title": "生存时间和删失",
+   "module": 6,
+   "sequence": 29,
+   "catalogPre": [
+    "unit6_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_30",
+   "title": "Kaplan–Meier 乘积极限估计",
+   "module": 6,
+   "sequence": 30,
+   "catalogPre": [
+    "unit6_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_31",
+   "title": "对数秩检验",
+   "module": 6,
+   "sequence": 31,
+   "catalogPre": [
+    "unit6_30"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_32",
+   "title": "Cox 模型与比例风险假设",
+   "module": 6,
+   "sequence": 32,
+   "catalogPre": [
+    "unit6_31"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_33",
+   "title": "竞争风险和累积发生",
+   "module": 6,
+   "sequence": 33,
+   "catalogPre": [
+    "unit6_32"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_34",
+   "title": "传统 Meta 分析与异质性",
+   "module": 6,
+   "sequence": 34,
+   "catalogPre": [
+    "unit6_33"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit6_35",
+   "title": "网络 Meta 分析与一致性",
+   "module": 6,
+   "sequence": 35,
+   "catalogPre": [
+    "unit6_34"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_1",
+   "title": "模型概念化与决策边界",
+   "module": 7,
+   "sequence": 1,
+   "catalogPre": [
+    "unit5_17",
+    "unit6_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_2",
+   "title": "临床路径转成模型结构",
+   "module": 7,
+   "sequence": 2,
+   "catalogPre": [
+    "unit7_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_3",
+   "title": "决策树节点和路径概率",
+   "module": 7,
+   "sequence": 3,
+   "catalogPre": [
+    "unit7_2"
+   ],
+   "links": [
+    "unit5_1",
+    "l19",
+    "unit6_4"
+   ],
+   "hanzi": 2222,
+   "questions": 10,
+   "references": 4,
+   "lab": 2,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（教材第 3.5 节树形图）"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit7_4",
+   "title": "决策树回折与期望值",
+   "module": 7,
+   "sequence": 4,
+   "catalogPre": [
+    "unit7_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_5",
+   "title": "决策树双方案比较",
+   "module": 7,
+   "sequence": 5,
+   "catalogPre": [
+    "unit7_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_6",
+   "title": "健康状态定义与互斥性",
+   "module": 7,
+   "sequence": 6,
+   "catalogPre": [
+    "unit7_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_7",
+   "title": "周期长度与时间离散化",
+   "module": 7,
+   "sequence": 7,
+   "catalogPre": [
+    "unit7_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_8",
+   "title": "队列 Markov 状态转移",
+   "module": 7,
+   "sequence": 8,
+   "catalogPre": [
+    "unit7_7"
+   ],
+   "links": [
+    "l19",
+    "l20",
+    "unit5_12"
+   ],
+   "hanzi": 2251,
+   "questions": 10,
+   "references": 3,
+   "lab": 3,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit7_9",
+   "title": "矩阵乘法与多周期轨迹",
+   "module": 7,
+   "sequence": 9,
+   "catalogPre": [
+    "unit7_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_10",
+   "title": "吸收态与状态停留时间",
+   "module": 7,
+   "sequence": 10,
+   "catalogPre": [
+    "unit7_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_11",
+   "title": "发生率到概率的换算",
+   "module": 7,
+   "sequence": 11,
+   "catalogPre": [
+    "unit7_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_12",
+   "title": "多出口竞争转移",
+   "module": 7,
+   "sequence": 12,
+   "catalogPre": [
+    "unit7_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_13",
+   "title": "状态奖励与转移奖励",
+   "module": 7,
+   "sequence": 13,
+   "catalogPre": [
+    "unit7_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_14",
+   "title": "半周期校正",
+   "module": 7,
+   "sequence": 14,
+   "catalogPre": [
+    "unit7_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_15",
+   "title": "隧道状态与病史记忆",
+   "module": 7,
+   "sequence": 15,
+   "catalogPre": [
+    "unit7_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_16",
+   "title": "时变转移概率",
+   "module": 7,
+   "sequence": 16,
+   "catalogPre": [
+    "unit7_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_17",
+   "title": "寿命表与背景死亡率",
+   "module": 7,
+   "sequence": 17,
+   "catalogPre": [
+    "unit7_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_18",
+   "title": "生存曲线数字化证据审查",
+   "module": 7,
+   "sequence": 18,
+   "catalogPre": [
+    "unit7_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_19",
+   "title": "指数分布外推",
+   "module": 7,
+   "sequence": 19,
+   "catalogPre": [
+    "unit7_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_20",
+   "title": "Weibull 模型与风险形状",
+   "module": 7,
+   "sequence": 20,
+   "catalogPre": [
+    "unit7_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_21",
+   "title": "替代参数分布比较",
+   "module": 7,
+   "sequence": 21,
+   "catalogPre": [
+    "unit7_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_22",
+   "title": "外推合理性与拟合优度",
+   "module": 7,
+   "sequence": 22,
+   "catalogPre": [
+    "unit7_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_23",
+   "title": "分区生存三状态模型",
+   "module": 7,
+   "sequence": 23,
+   "catalogPre": [
+    "unit7_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_24",
+   "title": "曲线交叉与逻辑约束",
+   "module": 7,
+   "sequence": 24,
+   "catalogPre": [
+    "unit7_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_25",
+   "title": "基于面积的生命年估计",
+   "module": 7,
+   "sequence": 25,
+   "catalogPre": [
+    "unit7_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_26",
+   "title": "分区模型与转移模型选择",
+   "module": 7,
+   "sequence": 26,
+   "catalogPre": [
+    "unit7_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_27",
+   "title": "个体微观模拟",
+   "module": 7,
+   "sequence": 27,
+   "catalogPre": [
+    "unit7_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_28",
+   "title": "随机种子与蒙特卡洛误差",
+   "module": 7,
+   "sequence": 28,
+   "catalogPre": [
+    "unit7_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_29",
+   "title": "离散事件队列与资源占用",
+   "module": 7,
+   "sequence": 29,
+   "catalogPre": [
+    "unit7_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_30",
+   "title": "动态传播模型的评价边界",
+   "module": 7,
+   "sequence": 30,
+   "catalogPre": [
+    "unit7_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_31",
+   "title": "参数表与来源追溯",
+   "module": 7,
+   "sequence": 31,
+   "catalogPre": [
+    "unit7_30"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_32",
+   "title": "Beta 与 Gamma 参数化",
+   "module": 7,
+   "sequence": 32,
+   "catalogPre": [
+    "unit7_31"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_33",
+   "title": "相关抽样与协方差",
+   "module": 7,
+   "sequence": 33,
+   "catalogPre": [
+    "unit7_32"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_34",
+   "title": "模型校准与可辨识性",
+   "module": 7,
+   "sequence": 34,
+   "catalogPre": [
+    "unit7_33"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_35",
+   "title": "极端值与内部验证",
+   "module": 7,
+   "sequence": 35,
+   "catalogPre": [
+    "unit7_34"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_36",
+   "title": "外部验证与预测偏差",
+   "module": 7,
+   "sequence": 36,
+   "catalogPre": [
+    "unit7_35"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_37",
+   "title": "情景开关和结构验证",
+   "module": 7,
+   "sequence": 37,
+   "catalogPre": [
+    "unit7_36"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_38",
+   "title": "模型不确定性传播",
+   "module": 7,
+   "sequence": 38,
+   "catalogPre": [
+    "unit7_37"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_39",
+   "title": "跨软件结果核对",
+   "module": 7,
+   "sequence": 39,
+   "catalogPre": [
+    "unit7_38"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit7_40",
+   "title": "独立完成模型技术报告",
+   "module": 7,
+   "sequence": 40,
+   "catalogPre": [
+    "unit7_39"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_1",
+   "title": "真实世界数据与证据链",
+   "module": 8,
+   "sequence": 1,
+   "catalogPre": [
+    "unit6_23",
+    "unit6_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_2",
+   "title": "电子病历的字段和粒度",
+   "module": 8,
+   "sequence": 2,
+   "catalogPre": [
+    "unit8_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_3",
+   "title": "医保结算数据的结构",
+   "module": 8,
+   "sequence": 3,
+   "catalogPre": [
+    "unit8_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_4",
+   "title": "登记研究与随访覆盖",
+   "module": 8,
+   "sequence": 4,
+   "catalogPre": [
+    "unit8_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_5",
+   "title": "数据联结与隐私保护",
+   "module": 8,
+   "sequence": 5,
+   "catalogPre": [
+    "unit8_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_6",
+   "title": "诊断和药品编码映射",
+   "module": 8,
+   "sequence": 6,
+   "catalogPre": [
+    "unit8_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_7",
+   "title": "暴露窗口与洗脱期",
+   "module": 8,
+   "sequence": 7,
+   "catalogPre": [
+    "unit8_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_8",
+   "title": "结局定义与表型验证",
+   "module": 8,
+   "sequence": 8,
+   "catalogPre": [
+    "unit8_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_9",
+   "title": "混杂因素与效应修饰",
+   "module": 8,
+   "sequence": 9,
+   "catalogPre": [
+    "unit8_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_10",
+   "title": "潜在结局和因果效应",
+   "module": 8,
+   "sequence": 10,
+   "catalogPre": [
+    "unit8_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_11",
+   "title": "有向无环图与调整集",
+   "module": 8,
+   "sequence": 11,
+   "catalogPre": [
+    "unit8_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_12",
+   "title": "碰撞偏倚和中介变量",
+   "module": 8,
+   "sequence": 12,
+   "catalogPre": [
+    "unit8_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_13",
+   "title": "可交换性、一致性和正值性",
+   "module": 8,
+   "sequence": 13,
+   "catalogPre": [
+    "unit8_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_14",
+   "title": "新使用者与活性对照设计",
+   "module": 8,
+   "sequence": 14,
+   "catalogPre": [
+    "unit8_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_15",
+   "title": "目标试验模拟与时间零点",
+   "module": 8,
+   "sequence": 15,
+   "catalogPre": [
+    "unit8_14"
+   ],
+   "links": [
+    "l28",
+    "l27",
+    "unit1_7"
+   ],
+   "hanzi": 2169,
+   "questions": 10,
+   "references": 2,
+   "lab": 18,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit8_16",
+   "title": "不死时间偏倚与处理",
+   "module": 8,
+   "sequence": 16,
+   "catalogPre": [
+    "unit8_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_17",
+   "title": "倾向评分估计",
+   "module": 8,
+   "sequence": 17,
+   "catalogPre": [
+    "unit8_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_18",
+   "title": "最近邻匹配与卡钳",
+   "module": 8,
+   "sequence": 18,
+   "catalogPre": [
+    "unit8_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_19",
+   "title": "平衡诊断与标准化差异",
+   "module": 8,
+   "sequence": 19,
+   "catalogPre": [
+    "unit8_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_20",
+   "title": "逆概率加权与极端权重",
+   "module": 8,
+   "sequence": 20,
+   "catalogPre": [
+    "unit8_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_21",
+   "title": "双重稳健估计",
+   "module": 8,
+   "sequence": 21,
+   "catalogPre": [
+    "unit8_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_22",
+   "title": "缺失机制与多重插补",
+   "module": 8,
+   "sequence": 22,
+   "catalogPre": [
+    "unit8_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_23",
+   "title": "工具变量与排除限制",
+   "module": 8,
+   "sequence": 23,
+   "catalogPre": [
+    "unit8_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_24",
+   "title": "双重差分与平行趋势",
+   "module": 8,
+   "sequence": 24,
+   "catalogPre": [
+    "unit8_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_25",
+   "title": "事件研究与动态效应",
+   "module": 8,
+   "sequence": 25,
+   "catalogPre": [
+    "unit8_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_26",
+   "title": "中断时间序列",
+   "module": 8,
+   "sequence": 26,
+   "catalogPre": [
+    "unit8_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_27",
+   "title": "断点回归设计",
+   "module": 8,
+   "sequence": 27,
+   "catalogPre": [
+    "unit8_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_28",
+   "title": "单臂试验外部对照",
+   "module": 8,
+   "sequence": 28,
+   "catalogPre": [
+    "unit8_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_29",
+   "title": "负对照与残余混杂",
+   "module": 8,
+   "sequence": 29,
+   "catalogPre": [
+    "unit8_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit8_30",
+   "title": "真实世界经济评价方案",
+   "module": 8,
+   "sequence": 30,
+   "catalogPre": [
+    "unit8_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_1",
+   "title": "医保目录结构与限定支付",
+   "module": 9,
+   "sequence": 1,
+   "catalogPre": [
+    "unit2_7",
+    "unit5_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_2",
+   "title": "目录调整的申报流程",
+   "module": 9,
+   "sequence": 2,
+   "catalogPre": [
+    "unit9_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_3",
+   "title": "医保谈判证据包",
+   "module": 9,
+   "sequence": 3,
+   "catalogPre": [
+    "unit9_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_4",
+   "title": "协议期与续约条款",
+   "module": 9,
+   "sequence": 4,
+   "catalogPre": [
+    "unit9_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_5",
+   "title": "首发价格形成机制",
+   "module": 9,
+   "sequence": 5,
+   "catalogPre": [
+    "unit9_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_6",
+   "title": "省级药品平台挂网",
+   "module": 9,
+   "sequence": 6,
+   "catalogPre": [
+    "unit9_5"
+   ],
+   "links": [
+    "l0",
+    "l18",
+    "unit3_9"
+   ],
+   "hanzi": 2244,
+   "questions": 10,
+   "references": 3,
+   "lab": 22,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件相关条款"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit9_7",
+   "title": "采购中选与执行差异",
+   "module": 9,
+   "sequence": 7,
+   "catalogPre": [
+    "unit9_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_8",
+   "title": "医保支付标准与患者自付",
+   "module": 9,
+   "sequence": 8,
+   "catalogPre": [
+    "unit9_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_9",
+   "title": "双通道与院外可及性",
+   "module": 9,
+   "sequence": 9,
+   "catalogPre": [
+    "unit9_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_10",
+   "title": "基本医保与商业健康保险",
+   "module": 9,
+   "sequence": 10,
+   "catalogPre": [
+    "unit9_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_11",
+   "title": "DRG 分组与权重",
+   "module": 9,
+   "sequence": 11,
+   "catalogPre": [
+    "unit9_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_12",
+   "title": "DIP 病种分值和点值",
+   "module": 9,
+   "sequence": 12,
+   "catalogPre": [
+    "unit9_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_13",
+   "title": "支付改革对医院行为的影响",
+   "module": 9,
+   "sequence": 13,
+   "catalogPre": [
+    "unit9_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_14",
+   "title": "特例单议与高值创新药",
+   "module": 9,
+   "sequence": 14,
+   "catalogPre": [
+    "unit9_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_15",
+   "title": "HTA 的决策范围",
+   "module": 9,
+   "sequence": 15,
+   "catalogPre": [
+    "unit9_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_16",
+   "title": "比较效果证据的可信度",
+   "module": 9,
+   "sequence": 16,
+   "catalogPre": [
+    "unit9_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_17",
+   "title": "间接比较在 HTA 中的使用",
+   "module": 9,
+   "sequence": 17,
+   "catalogPre": [
+    "unit9_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_18",
+   "title": "临床价值与患者偏好",
+   "module": 9,
+   "sequence": 18,
+   "catalogPre": [
+    "unit9_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_19",
+   "title": "公平性与多准则决策",
+   "module": 9,
+   "sequence": 19,
+   "catalogPre": [
+    "unit9_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_20",
+   "title": "管理式准入协议",
+   "module": 9,
+   "sequence": 20,
+   "catalogPre": [
+    "unit9_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_21",
+   "title": "上市后证据再评价",
+   "module": 9,
+   "sequence": 21,
+   "catalogPre": [
+    "unit9_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_22",
+   "title": "NICE 技术评价案例",
+   "module": 9,
+   "sequence": 22,
+   "catalogPre": [
+    "unit9_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_23",
+   "title": "跨国 HTA 结论的可迁移性",
+   "module": 9,
+   "sequence": 23,
+   "catalogPre": [
+    "unit9_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_24",
+   "title": "政策实施过程评价",
+   "module": 9,
+   "sequence": 24,
+   "catalogPre": [
+    "unit9_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit9_25",
+   "title": "政策简报与决策建议",
+   "module": 9,
+   "sequence": 25,
+   "catalogPre": [
+    "unit9_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_1",
+   "title": "从英文题名到可检验的研究问题",
+   "module": 10,
+   "sequence": 1,
+   "catalogPre": [
+    "unit1_7",
+    "unit5_17"
+   ],
+   "links": [
+    "unit1_7",
+    "unit5_17",
+    "l31"
+   ],
+   "hanzi": 2087,
+   "questions": 10,
+   "references": 3,
+   "lab": 0,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读公开资料相关章节"
+   ],
+   "updated": "2026-12-29",
+   "todo": "未完成专家审稿"
+  },
+  {
+   "id": "unit10_2",
+   "title": "摘要中的设计、结果与推断",
+   "module": 10,
+   "sequence": 2,
+   "catalogPre": [
+    "unit10_1"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_3",
+   "title": "拆解英文方法学长句",
+   "module": 10,
+   "sequence": 3,
+   "catalogPre": [
+    "unit10_2"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_4",
+   "title": "PubMed 主题词和自由词",
+   "module": 10,
+   "sequence": 4,
+   "catalogPre": [
+    "unit10_3"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_5",
+   "title": "文献筛选与检索留痕",
+   "module": 10,
+   "sequence": 5,
+   "catalogPre": [
+    "unit10_4"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_6",
+   "title": "证据提取表设计",
+   "module": 10,
+   "sequence": 6,
+   "catalogPre": [
+    "unit10_5"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_7",
+   "title": "图表精读与单位还原",
+   "module": 10,
+   "sequence": 7,
+   "catalogPre": [
+    "unit10_6"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_8",
+   "title": "偏倚风险与证据边界",
+   "module": 10,
+   "sequence": 8,
+   "catalogPre": [
+    "unit10_7"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_9",
+   "title": "组会汇报的叙事顺序",
+   "module": 10,
+   "sequence": 9,
+   "catalogPre": [
+    "unit10_8"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_10",
+   "title": "导师追问与应答演练",
+   "module": 10,
+   "sequence": 10,
+   "catalogPre": [
+    "unit10_9"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_11",
+   "title": "研究缺口与创新性核查",
+   "module": 10,
+   "sequence": 11,
+   "catalogPre": [
+    "unit10_10"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_12",
+   "title": "选题范围和时间预算",
+   "module": 10,
+   "sequence": 12,
+   "catalogPre": [
+    "unit10_11"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_13",
+   "title": "数据许可与伦理审查",
+   "module": 10,
+   "sequence": 13,
+   "catalogPre": [
+    "unit10_12"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_14",
+   "title": "复现材料清单与版本管理",
+   "module": 10,
+   "sequence": 14,
+   "catalogPre": [
+    "unit10_13"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_15",
+   "title": "Excel 单元格引用和审计",
+   "module": 10,
+   "sequence": 15,
+   "catalogPre": [
+    "unit10_14"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_16",
+   "title": "Excel 参数表与情景切换",
+   "module": 10,
+   "sequence": 16,
+   "catalogPre": [
+    "unit10_15"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_17",
+   "title": "Python 表格导入与清洗",
+   "module": 10,
+   "sequence": 17,
+   "catalogPre": [
+    "unit10_16"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_18",
+   "title": "Python 分组统计和图形",
+   "module": 10,
+   "sequence": 18,
+   "catalogPre": [
+    "unit10_17"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_19",
+   "title": "Python 实现状态转移",
+   "module": 10,
+   "sequence": 19,
+   "catalogPre": [
+    "unit10_18"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_20",
+   "title": "R 数据框与因子",
+   "module": 10,
+   "sequence": 20,
+   "catalogPre": [
+    "unit10_19"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_21",
+   "title": "R 生存模型结果核对",
+   "module": 10,
+   "sequence": 21,
+   "catalogPre": [
+    "unit10_20"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_22",
+   "title": "R 经济评价不确定性图",
+   "module": 10,
+   "sequence": 22,
+   "catalogPre": [
+    "unit10_21"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_23",
+   "title": "跨平台复现与差异日志",
+   "module": 10,
+   "sequence": 23,
+   "catalogPre": [
+    "unit10_22"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_24",
+   "title": "研究方案与预分析计划",
+   "module": 10,
+   "sequence": 24,
+   "catalogPre": [
+    "unit10_23"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_25",
+   "title": "学术写作中的引言论证",
+   "module": 10,
+   "sequence": 25,
+   "catalogPre": [
+    "unit10_24"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_26",
+   "title": "可复现的方法段",
+   "module": 10,
+   "sequence": 26,
+   "catalogPre": [
+    "unit10_25"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_27",
+   "title": "结果表和图注写作",
+   "module": 10,
+   "sequence": 27,
+   "catalogPre": [
+    "unit10_26"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_28",
+   "title": "讨论与局限的写法",
+   "module": 10,
+   "sequence": 28,
+   "catalogPre": [
+    "unit10_27"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_29",
+   "title": "引用管理与研究诚信",
+   "module": 10,
+   "sequence": 29,
+   "catalogPre": [
+    "unit10_28"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  },
+  {
+   "id": "unit10_30",
+   "title": "硕士论文答辩与修改",
+   "module": 10,
+   "sequence": 30,
+   "catalogPre": [
+    "unit10_29"
+   ],
+   "links": [],
+   "hanzi": 0,
+   "questions": 0,
+   "references": 0,
+   "lab": null,
+   "status": "目录",
+   "math": "待编写",
+   "evidence": [],
+   "updated": null,
+   "todo": "编写正文及独立题，验证引用、计算和实验"
+  }
+ ]
+}

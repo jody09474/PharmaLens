@@ -1,0 +1,108 @@
+{
+ "https://pubmed.ncbi.nlm.nih.gov/26551272/": [
+  "2015",
+  "SPRINT 试验与复合结局",
+  "已核读摘要",
+  "Wright 等 · A Randomized Trial of Intensive versus Standard Blood-Pressure Control. · N Engl J Med"
+ ],
+ "https://pubmed.ncbi.nlm.nih.gov/43217963/": [
+  "2026",
+  "不良事件与成本效用",
+  "已核读摘要",
+  "Pesonen 等 · Does Fine Tuning Matter? Adverse Drug Events in a Cost-Effectiveness Analysis Comparing Dexamethasone Implants and Triamcinolone Injections in the Treatment of Diabetic Macular Edema. · Value Health"
+ ],
+ "https://pubmed.ncbi.nlm.nih.gov/35017145/": [
+  "2022",
+  "报告规范",
+  "已核读摘要",
+  "Husereau 等 · Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement: updated reporting guidance for health economic evaluations. · BMJ"
+ ],
+ "https://pubmed.ncbi.nlm.nih.gov/26994063/": [
+  "2016",
+  "目标试验策略",
+  "已核读摘要",
+  "Hernán 等 · Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. · Am J Epidemiol"
+ ],
+ "https://pubmed.ncbi.nlm.nih.gov/22999130/": [
+  "2012",
+  "状态转移",
+  "已核读摘要",
+  "Siebert 等 · State-transition modeling: a report of the ISPOR-SMDM Modeling Good Research Practices Task Force--3. · Value Health"
+ ],
+ "https://pubmed.ncbi.nlm.nih.gov/27623463/": [
+  "2016",
+  "成本效果评价建议",
+  "已核读摘要",
+  "Sanders 等 · Recommendations for Conduct, Methodological Practices, and Reporting of Cost-effectiveness Analyses: Second Panel on Cost-Effectiveness in Health and Medicine. · JAMA"
+ ],
+ "https://clinicaltrials.gov/study/NCT08007818": [
+  "2026-12-22",
+  "研究时间与登记字段",
+  "已核读公开资料相关章节"
+ ],
+ "https://clinicaltrials.gov/api/v2/studies/NCT08007818": [
+  "2026-12-22",
+  "研究时间与登记字段",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.who.int/clinical-trials-registry-platform/network/who-data-set": [
+  "动态版",
+  "结局和登记字段",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.rand.org/pubs/research_briefs/RB9174.html": [
+  "2006",
+  "费用分担与利用",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.who.int/health-topics/health-financing": [
+  "动态版",
+  "筹资与汇集",
+  "已核读公开资料相关章节"
+ ],
+ "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply": [
+  "第 3 版",
+  "需求弹性中点法",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.who.int/news-room/fact-sheets/detail/universal-health-coverage-(uhc)": [
+  "动态版",
+  "财务保护与可及性",
+  "已核读公开资料相关章节"
+ ],
+ "https://training.cochrane.org/handbook/current/chapter-15": [
+  "动态版",
+  "区间与证据解释",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.nhsa.gov.cn/art/2026/12/21/art_104_23718.html": [
+  "2026-12-21",
+  "中国 · 首发受理，2027-01-01 起试行，现行性需复查",
+  "已核读官方文件相关条款"
+ ],
+ "https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html": [
+  "2026-12-23",
+  "中国 · 操作指引，2027-01-01 起试行，现行性需复查",
+  "已核读官方文件相关条款"
+ ],
+ "https://www.nhsa.gov.cn/art/2026/11/14/art_104_23384.html": [
+  "2026-11-14",
+  "中国 · 目录支付范围，2027-01-01 起切换，过渡期另核",
+  "已核读官方文件相关条款"
+ ],
+ "https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation": [
+  "PMG36 在线版",
+  "英国经济评价方法",
+  "已核读公开资料相关章节"
+ ],
+ "https://www.bmj.com/content/376/bmj-2021-067975": [
+  "2022",
+  "CHEERS 报告项目",
+  "已核读公开资料相关章节"
+ ],
+ "https://training.cochrane.org/handbook/current/chapter-06": [
+  "动态版",
+  "效应量的选择",
+  "已核读公开资料相关章节"
+ ]
+}

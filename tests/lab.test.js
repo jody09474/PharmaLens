@@ -116,7 +116,7 @@ test('逐项独立复算旧课增加的19道计算题',()=>{
 })
 test('专业课首批及续批复算脚本均正常退出',()=>{
  const {execFileSync}=require('node:child_process')
- for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  const script=['course','evidence','glossary','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
@@ -141,4 +141,12 @@ test('编程实训数据完整性，默认 Python 输出核对',()=>{
   a.ok(Number.isFinite(x.variant)&&x.variant!==x.answer)
   eq(Number(require('node:child_process').execFileSync('python3',['-c',x.py.join('\n')],{encoding:'utf8'})),x.answer)
  }
+})
+test('每日学习只匹配原题名或病种，去掉重复推荐',()=>{
+ const source=['library','research'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
+ const suggest=vm.runInNewContext(source+'\ndailyLessons')
+ const a1=suggest({title:'Cost estimates using Markov and QALY models'},['unit5_12'])
+ a.equal(a1.length,1);a.equal(a1[0].id,'unit7_8')
+ a.equal(suggest({title:'医保挂网政策'},[])[0].id,'unit3_9')
+ a.equal(suggest({title:'General update',tags:['price']},[]).length,0)
 })

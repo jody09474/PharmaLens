@@ -2,24 +2,24 @@
 
 此清单由 scripts/report.cjs 从实际正文、题库和公开资料生成。入库数不等于发布状态，正式发布记录另见 TEST_REPORT.md。
 
-共 60 / 320 节正式课（18.75%），正文 132,326 个汉字。相较 2.0 净增 49 节和 545 道题，未收录目录项 260 节。
+共 72 / 320 节正式课（22.5%），正文 158,406 个汉字。相较 2.0 净增 61 节和 665 道题，未收录目录项 248 节。
 
 | 模块 | 有正文 | 目标 | 完成率 | 配套题 |
 | --- | ---: | ---: | ---: | ---: |
-| 医学与药学基础 | 11 | 30 | 36.67% | 110 |
+| 医学与药学基础 | 15 | 30 | 50.00% | 150 |
 | 药事管理学 | 1 | 30 | 3.33% | 10 |
 | 管理学与微观经济学 | 3 | 25 | 12.00% | 30 |
 | 卫生经济学 | 3 | 30 | 10.00% | 30 |
-| 药物经济学 | 11 | 45 | 24.44% | 110 |
-| 医学统计与流行病学 | 11 | 35 | 31.43% | 110 |
+| 药物经济学 | 15 | 45 | 33.33% | 150 |
+| 医学统计与流行病学 | 15 | 35 | 42.86% | 150 |
 | 药物经济学建模 | 9 | 40 | 22.50% | 90 |
 | 真实世界研究与因果推断 | 5 | 30 | 16.67% | 50 |
 | 医保政策与卫生技术评估 | 1 | 25 | 4.00% | 10 |
 | 文献汇报、论文复现与科研选题 | 5 | 30 | 16.67% | 50 |
 
-长课 600 题，短课 32 题，总计 632 题。其中二选一 87 道，四选一 236 道，多选 109 道，数值与单位 200 道。另有 12 篇补习短讲，100 条术语，41 组实验，20 条公式，3 篇论文精读，6 个三软件实操。变式不重复计入正式题库。
+长课 720 题，短课 32 题，总计 752 题。其中二选一 87 道，四选一 287 道，多选 133 道，数值与单位 245 道。另有 12 篇补习短讲，100 条术语，41 组实验，20 条公式，3 篇论文精读，6 个三软件实操。变式不重复计入正式题库。
 
-引用共 221 条，按网址去重后 161 个。覆盖范围随条目标注，未经独立专家审稿。
+引用共 270 条，按网址去重后 198 个。覆盖范围随条目标注，未经独立专家审稿。
 
 ## 本次新增课程
 
@@ -33,6 +33,10 @@
 | 1.6 | [疾病严重程度与分期](https://jody09474.github.io/PharmaLens/#item/unit1_6) | 2204 | 10 | 4 |
 | 1.8 | [生物标志物与临床结局](https://jody09474.github.io/PharmaLens/#item/unit1_8) | 2206 | 10 | 3 |
 | 1.9 | [通用名、商品名与药品分类](https://jody09474.github.io/PharmaLens/#item/unit1_9) | 2198 | 10 | 6 |
+| 1.10 | [原研药与参比制剂](https://jody09474.github.io/PharmaLens/#item/unit1_10) | 2118 | 10 | 5 |
+| 1.11 | [仿制药与生物等效性证据](https://jody09474.github.io/PharmaLens/#item/unit1_11) | 2055 | 10 | 4 |
+| 1.12 | [生物制品与生物类似药](https://jody09474.github.io/PharmaLens/#item/unit1_12) | 2175 | 10 | 3 |
+| 1.13 | [剂型、规格与换算](https://jody09474.github.io/PharmaLens/#item/unit1_13) | 2192 | 10 | 4 |
 | 1.19 | [不良事件与不良反应](https://jody09474.github.io/PharmaLens/#item/unit1_19) | 2223 | 10 | 4 |
 | 1.28 | [临床试验分期与研究目的](https://jody09474.github.io/PharmaLens/#item/unit1_28) | 2235 | 10 | 5 |
 | 3.4 | [资源稀缺与机会成本](https://jody09474.github.io/PharmaLens/#item/unit3_4) | 2182 | 10 | 3 |
@@ -45,8 +49,12 @@
 | 5.4 | [时间范围与基准年](https://jody09474.github.io/PharmaLens/#item/unit5_4) | 2227 | 10 | 3 |
 | 5.5 | [资源消耗的识别](https://jody09474.github.io/PharmaLens/#item/unit5_5) | 2218 | 10 | 3 |
 | 5.6 | [微观成本法与总量估算](https://jody09474.github.io/PharmaLens/#item/unit5_6) | 2192 | 10 | 4 |
+| 5.7 | [单位成本、价格和收费](https://jody09474.github.io/PharmaLens/#item/unit5_7) | 2188 | 10 | 4 |
+| 5.8 | [价格指数与币值调整](https://jody09474.github.io/PharmaLens/#item/unit5_8) | 2224 | 10 | 5 |
+| 5.9 | [生产力损失计量](https://jody09474.github.io/PharmaLens/#item/unit5_9) | 2193 | 10 | 4 |
 | 5.10 | [贴现与跨期现值](https://jody09474.github.io/PharmaLens/#item/unit5_10) | 2116 | 10 | 3 |
 | 5.11 | [健康状态与偏好效用](https://jody09474.github.io/PharmaLens/#item/unit5_11) | 2130 | 10 | 4 |
+| 5.16 | [增量分析与成本效果平面](https://jody09474.github.io/PharmaLens/#item/unit5_16) | 2200 | 10 | 4 |
 | 5.33 | [单因素敏感性与旋风图](https://jody09474.github.io/PharmaLens/#item/unit5_33) | 2195 | 10 | 3 |
 | 6.1 | [计数资料和测量尺度](https://jody09474.github.io/PharmaLens/#item/unit6_1) | 2198 | 10 | 3 |
 | 6.2 | [均值、中位数和分位数](https://jody09474.github.io/PharmaLens/#item/unit6_2) | 2181 | 10 | 3 |
@@ -58,6 +66,10 @@
 | 6.8 | [样本量与统计功效](https://jody09474.github.io/PharmaLens/#item/unit6_8) | 2226 | 10 | 4 |
 | 6.10 | [假设检验与错误类型](https://jody09474.github.io/PharmaLens/#item/unit6_10) | 2097 | 10 | 4 |
 | 6.11 | [两组均数比较](https://jody09474.github.io/PharmaLens/#item/unit6_11) | 2231 | 10 | 3 |
+| 6.12 | [配对设计与重复测量](https://jody09474.github.io/PharmaLens/#item/unit6_12) | 2163 | 10 | 4 |
+| 6.13 | [列联表与卡方检验](https://jody09474.github.io/PharmaLens/#item/unit6_13) | 2174 | 10 | 4 |
+| 6.14 | [非参数秩检验](https://jody09474.github.io/PharmaLens/#item/unit6_14) | 2149 | 10 | 4 |
+| 6.15 | [多重比较与亚组效应](https://jody09474.github.io/PharmaLens/#item/unit6_15) | 2249 | 10 | 4 |
 | 7.1 | [模型概念化与决策边界](https://jody09474.github.io/PharmaLens/#item/unit7_1) | 2122 | 10 | 4 |
 | 7.2 | [临床路径转成模型结构](https://jody09474.github.io/PharmaLens/#item/unit7_2) | 2179 | 10 | 4 |
 | 7.3 | [决策树节点和路径概率](https://jody09474.github.io/PharmaLens/#item/unit7_3) | 2222 | 10 | 4 |

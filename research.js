@@ -32,7 +32,7 @@ function dailyStudy(){
  ${panel(`<span class="tag sky">规则匹配 · 教学框架</span><h2 class="gap">${topic}</h2><p>${how}</p><p class="muted">匹配依据　${esc(topic==='证据核查'?'通用核查路径':rule.exec([x.title,...x.tags,x.condition].join(' '))?.[0]||s.name)}</p>
  <h3 class="gap">四方影响 · 待验证假设</h3>${paras(impact.split('|').map((v,i)=>[impactNames[i],v+'？']))}
  <div class="inset">今日思考　${ask}</div><h3>候选方向 · 尚待检索</h3><p>${idea}</p>${actionLink(x.kind==='论文'?'research/'+x.id:'research','写研究方案','lab','primary')} ${actionLink('item/t'+t,'查看方法示例')}`)}
- </div><aside class="stack">${panel('<h2>关联学习</h2>'+[base,adv].map((k,i)=>row('item/'+k,index.get(k).title,i?'进阶阅读':'基础阅读')).join(''))}
+ </div><aside class="stack">${panel('<h2>关联学习</h2>'+[base,adv].map((k,i)=>row('item/'+k,index.get(k).title,i?'进阶阅读':'基础阅读')).join('')+dailyMatches(x,[base,adv]))}
  ${panel('<h2>文献线索</h2><small>按标签或主题词关联，不能直接作为支持证据。</small>'+(linked(match.map(y=>y.id))||'<p>没有可靠匹配，请扩大检索。</p>'))}</aside></div>`
 }
 const fields=[
@@ -104,4 +104,40 @@ ${a}\t${b}\t${c}\t${d}\t${w}\t=IF(D2=C2,"NA",(B2-A2)/(D2-C2))\t=E2*(D2-C2)-(B2-A
 }
 function coding(){
  return '<div class="narrow">'+panel('<h2>跨软件实操 · 复算增量净收益</h2><p>教学算例。先求两个差值，再计算阈值乘效果差减成本差。将两组效果改成相同，检查各软件如何处理零分母。</p><div class="inputs" id="replicate">'+['原成本（元）','新成本（元）','原 QALY','新 QALY','阈值（元/QALY）'].map((n,i)=>'<label>'+n+'<input type="number" step="any" value="'+[20000,35000,3.5,4.2,30000][i]+'"></label>').join('')+'</div><div id="repResult"></div>')+'</div>'
+}
+
+// English and Chinese aliases matching title/registry text only. Never infer research findings.
+const dailyConcepts=[
+ [/biosimilar|生物类似药/i,'1_12','生物类似药','检查参照产品与比较证据的层次。'],
+ [/generic drug|bioequivalence|仿制药|生物等效/i,'1_11','仿制药与等效性','核实审评语境和药品规格。'],
+ [/dose|dosing|剂量|规格/i,'1_13','剂量和规格','先核对给药途径及计量单位。'],
+ [/surrogate|biomarker|替代终点|标志物/i,'1_8','终点','区分替代指标与临床获益。'],
+ [/adverse event|adverse reaction|不良事件|不良反应/i,'1_19','用药安全','判断是否已有因果归因。'],
+ [/patient.reported|患者报告/i,'1_4','患者报告','追溯量表、时间窗与报告者。'],
+ [/trial|randomi[sz]ed|临床试验/i,'1_28','试验设计','对比注册与结果披露的时间。'],
+ [/willingness.to.pay|incremental cost|ICER|增量成本/i,'5_17','增量分析','核对比较方向和阈值来源。'],
+ [/quality.adjusted|QALY|质量调整生命年/i,'5_12','效用与时间','检查效用权重和时间单位。'],
+ [/cost.of.illness|resource use|资源消耗|疾病负担/i,'5_5','资源消耗','区分使用量、单价和费用。'],
+ [/productivity|absenteeism|生产力损失/i,'5_9','生产力损失','核对视角，排查重复计量。'],
+ [/price|pricing|价格|定价|挂网/i,'3_9','价格变化','分别写清标价、支付价和患者自付。'],
+ [/sensitivity analysis|敏感性分析/i,'5_33','不确定性','逐项核实参数范围与决策翻转点。'],
+ [/decision.tree|决策树/i,'7_4','路径概率','回算分支期望成本。'],
+ [/Markov|state.transition|马尔可夫/i,'7_8','状态转移','检查周期、状态定义和矩阵行和。'],
+ [/real.world|cohort|registry|真实世界|队列/i,'8_1','数据来源','评估覆盖范围和记录缺失。'],
+ [/causal|confound|因果|混杂/i,'8_9','因果解释','区分混杂和治疗后的中介。'],
+ [/target trial|目标试验/i,'8_15','目标试验','核对纳入、分组与随访起点。'],
+ [/systematic review|meta.analysis|系统评价|荟萃分析/i,'10_5','文献筛选','从纳排标准反查研究是否重复。']
+]
+function dailyLessons(x,existing){
+ const raw=[x.title,x.condition].filter(Boolean).join(' ')
+ return dailyConcepts.flatMap(([pattern,num,label,task])=>{
+  const hit=pattern.exec(raw),item=monographs['unit'+num]
+  if(!hit||!item||existing.includes(item.id))return []
+  return [{id:item.id,hit:hit[0],label,task}]
+ }).slice(0,3)
+}
+function dailyMatches(x,existing){
+ const matched=dailyLessons(x,existing)
+ if(!matched.length)return ''
+ return '<h3 class="gap">按原题名或登记病种匹配</h3><small>以下是学习建议，不能据此判断研究结果。</small>'+matched.map(({id,hit,label,task})=>row('item/'+id,label+' · '+index.get(id).title,'命中「'+hit+'」　'+task)).join('')
 }

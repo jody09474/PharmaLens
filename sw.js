@@ -1,6 +1,6 @@
 const prefix='pharma-'+self.registration.scope+'-'
-const version=prefix+'20261227-2b'
-const files=['./','./index.html','./style.css','./icon.svg','./cover.svg','./icon-180.png','./icon-192.png','./icon-512.png','./manifest.webmanifest','./course.js','./evidence.js','./math.js','./labs.js','./store.js','./catalog.js','./texts.js','./studies.js','./academy.js','./research.js','./actions.js','./app.js']
+const version=prefix+'20261229-3a'
+const files=["./", "./index.html", "./style.css", "./icon.svg", "./cover.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest", "./course.js", "./evidence.js", "./math.js", "./labs.js", "./advanced.js", "./store.js", "./catalog.js", "./library.js", "./modules.js", "./academy.js", "./exam.js", "./research.js", "./planner.js", "./reader.js", "./project.js", "./formulas.js", "./papers.js", "./actions.js", "./app.js"]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version)
  await c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))

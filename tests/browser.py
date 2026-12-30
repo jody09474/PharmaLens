@@ -36,6 +36,7 @@ def run(pw,url,engine='chromium'):
     def snap(label):
         p.screenshot(path=str(out/(label+'.png')))
     p.goto(url,wait_until='networkidle')
+    p.wait_for_selector('.hero')
     print(p.locator('body').inner_text()[:540])
     snap("mobile")
     assert p.evaluate('data.items.length')>250

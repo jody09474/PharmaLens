@@ -13,6 +13,9 @@ def single(out):
     html=html.replace("script-src 'self';","script-src 'self' 'unsafe-inline';")
     def embed(m):
         js=(root/m[1]).read_text('utf8')
+        if m[1]=='modules.js':
+            parts={f.stem[6:]:json.loads(f.read_text().strip()[1:-1]) for f in root.glob('volume[0-9]*.js')}
+            js='window.fullVolumes='+json.dumps(parts,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+';\n'+js
         if m[1]=='app.js':js='window.snapshot='+safe+';\n'+js
         return '<script>'+js+'</script>'
     html=re.sub(r'<script src="([a-z]+\.js)"></script>',embed,html)

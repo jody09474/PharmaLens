@@ -118,3 +118,47 @@ pre{overflow:auto;border:1px solid var(--line);background:var(--base);border-rad
  #toast{bottom:calc(111px + env(safe-area-inset-bottom))}
  .shortcuts{gap:6px;margin:12px 0}.shortcuts .btn{font-size:.83rem;padding:8px}
 }
+/* Reading, study tools and compact navigation */
+[hidden]{display:none!important}
+.mood{flex-wrap:wrap;gap:8px;background:var(--card);padding:10px 16px;border-radius:16px}
+.mood label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mood select{width:auto}
+.choice{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;color:var(--ink);cursor:pointer}
+.choice input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.choice.correct,.part.important{background:var(--soft)}
+.time,.readerTools{background:var(--card);position:sticky;top:71px;z-index:3;border-bottom:1px solid var(--line);padding:4px 0}
+.readerTools .actions{justify-content:space-between;gap:2px}
+.readerTools progress{display:block;height:4px;margin-bottom:5px}
+.readerTools button,.readerTools .btn{border:0;background:none;color:var(--accent);padding:5px;min-height:36px;font-size:.86rem}
+#reader p{font-size:var(--reading,17px);line-height:var(--leading,1.95);margin:1.15em 0;letter-spacing:.012em;overflow-wrap:anywhere}
+.part{border-radius:14px;padding:1px 10px}
+.part h2{margin-bottom:4px}
+.part .link{font-size:.85rem;padding:4px 6px;min-height:35px}
+#reader .inline{display:inline;padding:0;min-height:0;border:0;border-bottom:1px dotted;color:var(--accent);font:inherit;background:none;border-radius:0}
+#contents,.lessonSection,.problem{scroll-margin-top:154px}
+#contents button{text-align:left;white-space:normal}
+.concentrate header,.concentrate nav{display:none}
+.concentrate .readerTools{top:0}
+.concentrate .sheet{box-shadow:none;border:none}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(92vw,800px);max-height:86dvh;overflow-wrap:anywhere;padding:22px}
+dialog::backdrop{background:#0d263c99}
+.bigText,.bigText p{font-size:24px;line-height:2}
+.wide,pre,.formula-code,.formula-math{display:block;overflow:auto;max-width:100%;overscroll-behavior-x:contain}
+.wide table{white-space:nowrap;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.enlarged svg{min-width:520px}
+#experiment{margin:18px 0}
+#dial{accent-color:var(--accent);min-height:40px;padding:0}
+.inputs label small{display:block;white-space:normal}
+nav{gap:clamp(12px,2vw,32px)}
+@media(max-width:780px){
+ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ nav a{min-height:49px;font-size:.8rem}
+ nav a .ico{display:block;width:21px;height:21px}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .readerTools,.time{top:56px}
+ .readerTools button,.readerTools .btn{padding:4px 2px;font-size:.81rem}
+ .part{padding-inline:3px}
+ .sheet{padding-inline:16px}
+ .mood{padding:10px}
+}

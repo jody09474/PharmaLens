@@ -1,6 +1,12 @@
 # PharmaLens 开发记录与验收清单
 
-## 2.0 智能研习版 · 2026-12-27 分批交付中
+## 3.0 专业深度研习版
+
+[进度记录](PROGRESS.md) · [课程账本](COURSE_PROGRESS.json) · [路线](ROADMAP.md) · [下批任务](NEXT_TASKS.md)
+
+正式课以构建程序从源文件重新计算的结果为准。旧记录仅用于追溯。新档案使用本机 profile 键并保留 2.0 的 academy 键。
+
+## 2.0 智能研习版 · 2026-12-27 历史记录
 
 进度按已写正文及已测试功能计算。下方原版验收记录仅用于追溯。线上状态以 [Actions 运行记录](https://github.com/jody09474/PharmaLens/actions/workflows/update.yml) 和实际网址为准。
 

@@ -29,7 +29,7 @@ const title=(s,extra='')=>`<div class="title"><h1>${esc(s)}</h1>${extra}</div>`
 const panel=(s,cl='')=>`<section class="panel ${cl}">${s}</section>`
 const empty=s=>`<div class="empty">${s||'暂无条目'}</div>`
 const when=s=>s?esc(s.slice(0,16).replace('T',' ')):'暂无'
-const routes=[['home','首页','home'],['academy','系统课程','study'],['daily','每日研习','news'],['experiments','实验室','lab'],['research','科研训练','paper'],['practice','题库','check'],['study/terms','专业词典','find'],['mine','我的学习','mine']]
+const routes=[['home','首页','home'],['academy','课程','study'],['daily','研习','news'],['research','科研','paper'],['mine','我的','mine']]
 const tabsHTML=(links,active)=>'<div class="tabs">'+links.map(([path,label])=>`<a href="#${esc(path)}" class="btn ${path===active?'active':''}">${esc(label)}</a>`).join('')+'</div>'
 const actionLink=(url,name,i='',cl='')=>`<a class="btn ${cl}" href="#${esc(url)}">${i?icon(i):''}${esc(name)}</a>`
 const chips=arr=>`<div class="chips">${arr.join('')}</div>`
@@ -70,9 +70,9 @@ const current=()=>index.get(id)
 function agenda(){
  const log=daily(),done=[log.some(x=>['政策','行业'].includes(index.get(x[1])?.kind)),log.some(x=>index.get(x[1])?.kind==='论文'),log.some(x=>x[2]==='答对'&&byQuestion[x[1]])]
  const papers=byIds(data.today).find(x=>x.kind==='论文')
- const progress=done.filter(Boolean).length
- return panel(`<div class="line"><div><h2>今日计划</h2><small>已完成 ${progress} / 3 项</small></div><a href="#mine/plan" aria-label="调整每日计划" class="ring" style="--progress:${progress/3*100}%"><strong>${Math.round(progress/3*100)}%</strong></a></div>`+
- [['阅读早报','sun','sun','find'],['研读论文','paper','paper',papers?'item/'+papers.id:'paper'],['课程练习','study','','item/'+recommend().id]].map(([n,i,c,u],j)=>`<a class="task ${done[j]?'done':''}" href="#${u}">${tile(done[j]?'check':i,c)}${n}<small>${done[j]?'已完成':me.plan[j]+' 分钟'}</small>${icon(done[j]?'check':'next')}</a>`).join(''),'plan')
+ const dp=dayPlan(),enabled=dp.times.map((m,j)=>m>0&&j).filter(x=>x!==false),progress=enabled.filter(i=>done[i]).length,total=enabled.length
+ return panel(`<div class="line"><div><h2>今日计划</h2><small>已完成 ${progress} / ${total} 项</small></div><a href="#mine/plan" aria-label="调整每日计划" class="ring" style="--progress:${progress/total*100}%"><strong>${Math.round(progress/total*100)}%</strong></a></div>`+
+ [['阅读早报','sun','sun','find'],['研读论文','paper','paper',papers?'item/'+papers.id:'paper'],[dp.action,'study','',dp.url]].map(([n,i,c,u],j)=>!dp.times[j]?'':`<a class="task ${done[j]?'done':''}" href="#${u}">${tile(done[j]?'check':i,c)}${n}<small>${done[j]?'已完成':dp.times[j]+' 分钟'}</small>${icon(done[j]?'check':'next')}</a>`).join(''),'plan')
 }
 function weekTags(){
  const m=new Map()
@@ -95,7 +95,7 @@ function home(){
  let x=recommend(),day=new Date(cnDay()+'T12:00:00'),dayStr=(day.getMonth()+1)+' 月 '+day.getDate()+' 日　星期'+'日一二三四五六'[day.getDay()]
  const selected=byIds(data.today),kinds=['政策','行业','论文'],k=Number(id)||0
  const picks=[0,1,2].flatMap(i=>kinds.map(t=>selected.filter(x=>x.kind===t)[i])).filter(Boolean)
- return `<div class="title"><div class="flex"><h1>今日简报</h1><span class="date">${dayStr}</span></div><div class="actions">${actionLink('archive','简报归档','archive')}</div></div>
+ return `<div class="title"><div class="flex"><h1>今日研习</h1><span class="date">${dayStr}</span></div><div class="actions">${actionLink('archive','简报归档','archive')}</div></div>
  <div class="grid"><section class="hero"><img src="cover.svg" alt=""><span class="tag">${icon('study')}今日课程</span>
  <h2>${x.i===0?'药品挂网后，<br>医保就能报销吗？':esc(x.title)}</h2>
  <div class="meta">${esc(x.questions?levels[x.stage]+' · '+curricula[x.m-1].name:x.i===0?'定价、挂网、采购与医保准入':stages[x.stage-1]+' · 第 '+(x.i+1)+' 课')}</div>${actionLink('item/'+x.id,previousLesson()?.id===x.id?'继续学习':'开始学习','play')}</section>${agenda()}</div>
@@ -103,7 +103,7 @@ function home(){
  ${list(k?picks.filter(z=>z.kind===kinds[k-1]):picks.slice(0,3),true)}
  ${!data.items.length?btn('refresh','重新加载','primary','reload'):''}
  ${linked(due().slice(0,1).map(z=>z.id))}</div>
- <aside class="stack">${panel('<h2>长课学习进度</h2><progress value="'+editions.filter(x=>grade(x).mastered).length+'" max="'+editions.length+'"></progress>'+row('progress','掌握 '+editions.filter(x=>grade(x).mastered).length+' / '+editions.length+' 节','查看学习日历与模块进度'))}${weakPanel()}${panel('<h2>科研专题 · 待验证</h2>'+linked(['t'+(Math.floor(Date.parse(cnDay())/86400000)%topics.length)])+row('research','我的科研训练'))}${hot()}${summary()}${panel(row('experiments','交互实验室',labs.length+' 组可交互实验',tile('lab','sky'))+row('study/terms','双语术语库','课程和证据关联',tile('paper')))}</aside></div>`
+ <aside class="stack">${panel('<h2>长课学习进度</h2><progress value="'+editions.filter(x=>grade(x).mastered).length+'" max="'+editions.length+'"></progress>'+row('progress','全题通过 '+editions.filter(x=>grade(x).mastered).length+' / '+editions.length+' 节','查看学习日历与模块进度'))}${weakPanel()}${panel('<h2>科研专题 · 待验证</h2>'+linked(['t'+(Math.floor(Date.parse(cnDay())/86400000)%topics.length)])+row('research','我的科研训练'))}${panel(row("lab/"+(x.lab??1),"今日实验",labs[x.lab??1][0],tile("lab"))+row("papers","英文精读","从方法到结论，核对原文")+row("project","公开数据实战","中国卫生支出分析"))}${me.marks.length?panel("<h2>最近收藏</h2>"+linked(me.marks.slice(0,3))):""}${hot()}${summary()}${panel(row('experiments','交互实验室',labs.length+' 组可交互实验',tile('lab','sky'))+row('study/terms','双语术语库','课程和证据关联',tile('paper')))}</aside></div>`
 }
 function sources(){
  return title('来源与更新',btn('refresh','刷新快照','', 'reload'))+
@@ -167,7 +167,7 @@ function promptText(x,n){
 function toolsFor(x){
  return `<h2>个人笔记</h2><textarea id="note" maxlength="12000" aria-label="个人笔记" placeholder="仅在当前设备保存，不会加入研读提问。">${esc(me.notes[x.id]||'')}</textarea><small id="noteState">本机自动保存 · 请定期导出备份</small>
  <div class="rule"></div><details><summary>${x.kind==='论文'?'文献研读提问':'研读提问'} · 6 种角度</summary><label>选择提问方向<select id="promptMode">${opts(prompts,prompts[0])}</select></label>
- <textarea id="promptBox" readonly aria-label="提问预览">${esc(promptText(x,0))}</textarea><div class="line">${btn('copy','复制提问','primary','copy')}${ext('https://chatgpt.com/','打开 ChatGPT')}</div>
+ <textarea id="promptBox" aria-label="提问预览">${esc(promptText(x,0))}</textarea><div class="line">${btn('copy','复制提问','primary','copy')}${ext('https://chatgpt.com/','打开 ChatGPT')}</div>
  <p class="muted">只复制题名、公开链接与证据范围。由你自行粘贴发送，本站不调用付费接口。模型输出需回原文核查。</p></details>`
 }
 const section=(h,p)=>p?'<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>':''
@@ -254,7 +254,7 @@ function lab(){
  const [name,lesson,names,values,,note]=labs[id]||labs[0]
  return title(name,actionLink('experiments','全部实验','lab'))+`<div class="grid study"><article class="panel"><p class="inset">教学数据 · ${esc(note)}</p>
  <div id="labForm" class="inputs">${names.split('|').map((n,j)=>`<label>${esc(n)}<input type="number" step="any" value="${values[j]}"></label>`).join('')}</div>
- ${btn('reset','恢复示例')} ${actionLink('item/l'+lesson,'关联短课','paper')}${linked(editions.filter(x=>x.lab===+id).map(x=>x.id))}</article><div class="panel"><h2>计算结果</h2><div class="gap" id="output" aria-live="polite"></div></div></div>`
+ ${experimentTools(names,values)}${btn('reset','恢复示例')} ${actionLink('item/l'+lesson,'关联短课','paper')}${linked(editions.filter(x=>x.lab===+id).map(x=>x.id))}</article><div class="panel"><h2>计算结果</h2><div class="gap" id="output" aria-live="polite"></div></div></div>`
 }
 function calc(){
  let values=Array.from(main.querySelectorAll('#labForm input'),x=>x.valueAsNumber)
@@ -262,7 +262,7 @@ function calc(){
   if(!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e12))throw Error('请填写有效数字')
   const output=(labs[id]||labs[0])[4](...values)+labExtras(+id,values)
   if(/Infinity|NaN/.test(output))throw Error('参数超出计算范围')
-  $('#output').innerHTML=output
+  $('#output').innerHTML=output;updateSliders(values)
  }catch(e){$('#output').textContent=e.message}
 }
 function report(){
@@ -273,14 +273,14 @@ function report(){
  <small>阅读按打开详情计，同日同条去重。答题按提交次数计。计划时长由你设置。</small>`)
 }
 function mine(){
- const head=title('我的学习',actionLink('mine/backup','备份与恢复','archive'))+tabsHTML([['mine','收藏'],['mine/notes','笔记'],['mine/history','历史'],['progress','日历与进度'],['practice','题库与复习'],['mine/review','旧版复习'],['mine/week','周报'],['mine/plan','计划']],id?'mine/'+id:'mine')
- if(id==='backup')return head+panel(`<h2>设备与隐私</h2><p>只有此浏览器的 IndexedDB 保存个人记录。换机、切换网址、退出无痕浏览或清除网站数据都可能丢失记录。备份为明文 JSON，请私下保管，不要上传到公开仓库。</p>
+ const head=title('我的学习',actionLink('mine/backup','备份与恢复','archive'))+tabsHTML([['mine','收藏'],['offline','离线下载'],['diagnose','学习诊断'],['mine/notes','笔记'],['mine/history','历史'],['progress','日历与进度'],['practice','题库与复习'],['mine/review','旧版复习'],['mine/week','周报'],['mine/plan','计划']],id?'mine/'+id:'mine')
+ if(id==='backup')return head+backupTools()+panel(`<h2>设备与隐私</h2><p>只有此浏览器的 IndexedDB 保存个人记录。换机、切换网址、退出无痕浏览或清除网站数据都可能丢失记录。备份为明文 JSON，请私下保管，不要上传到公开仓库。</p>
  <div class="actions">${btn('export','导出个人备份','primary')+(hasPrevious?btn('original','导出升级前备份'):'')+btn('previmport','找回导入前备份')}${btn('import','选择文件恢复')}<input id="backup" type="file" accept=".json,application/json" style="display:none">${btn('clear','清除个人记录')}</div><div class="rule"></div><h2>添加至手机桌面</h2><p>iPhone 用 Safari 打开网址，点分享，再选“添加到主屏幕”。安卓用 Chrome 打开网址，点右上角菜单，选“安装应用”或“添加到主屏幕”。安装后先联网打开一次。</p>`)
- if(id==='plan')return head+panel('<h2>计划时长（分钟）</h2><div class="inputs" id="plan">'+['早晨 · 简报','午间 · 论文','晚间 · 课程','周末 · 复盘'].map((v,i)=>'<label>'+v+'<input type="number" min="1" max="240" value="'+me.plan[i]+'"></label>').join('')+'</div>'+btn('plan','保存计划','primary')+'<p>打开政策或行业详情、研读一篇论文、答对课程练习，分别完成当日三项计划。</p>')
+ if(id==='plan')return head+planTools()+panel('<h2>计划时长（分钟）</h2><div class="inputs" id="plan">'+['早晨 · 简报','午间 · 论文','晚间 · 课程','周末 · 复盘'].map((v,i)=>'<label>'+v+'<input type="number" min="1" max="240" value="'+me.plan[i]+'"></label>').join('')+'</div>'+btn('plan','保存计划','primary')+'<p>打开政策或行业详情、研读一篇论文、答对课程练习，分别完成当日三项计划。</p>')
  if(id==='week')return head+'<div class="grid">'+report()+hot()+'</div>'
  if(id==='review'){
   const wrong=lessons.filter(x=>me.quiz[x.id]?.total>me.quiz[x.id]?.right)
-  return head+panel('<h2>到期复习 · '+due().length+'</h2><p class="muted">答错可立即重练，连续答对后间隔 1、3、7、14、30 天复习。</p>'+(linked(due().map(x=>x.id))||empty('暂无到期复习'))+'<h2>错题本</h2>'+(wrong.map(x=>row('item/'+x.id,x.q,'累计错 '+(me.quiz[x.id].total-me.quiz[x.id].right)+' 次')).join('')||empty('暂无错题'))+'<h2>知识掌握</h2>'+stages.map((s,i)=>{let a=lessons.filter(l=>l.stage===i+1),n=a.filter(l=>me.quiz[l.id]?.streak>0).length;return '<p>'+s+' · '+n+' / '+a.length+' 课最近答对</p><progress max="'+a.length+'" value="'+n+'"></progress>'}).join(''))
+  return head+panel('<h2>到期复习 · '+due().length+'</h2><p class="muted">答错可立即重练，采用简化 SM-2 排程，首次答对隔天复习，第二次答对间隔六天。</p>'+(linked(due().map(x=>x.id))||empty('暂无到期复习'))+'<h2>错题本</h2>'+(wrong.map(x=>row('item/'+x.id,x.q,'累计错 '+(me.quiz[x.id].total-me.quiz[x.id].right)+' 次')).join('')||empty('暂无错题'))+'<h2>知识掌握</h2>'+stages.map((s,i)=>{let a=lessons.filter(l=>l.stage===i+1),n=a.filter(l=>me.quiz[l.id]?.streak>0).length;return '<p>'+s+' · '+n+' / '+a.length+' 课最近答对</p><progress max="'+a.length+'" value="'+n+'"></progress>'}).join(''))
  }
  const ids=id==='notes'?Object.keys(me.notes):id==='history'?unique(me.log.slice().reverse().filter(x=>x[2]==='阅读').map(x=>x[1])):me.marks
  const items=ids.map(k=>{const x=index.get(k);return (x?card(x):panel('历史条目 '+esc(k)+' 暂未收录于当前快照 '+btn('save','移除收藏','link','',k)))+(id==='notes'?panel('<p style="white-space:pre-wrap">'+esc(me.notes[k])+'</p>'):'')})
@@ -293,6 +293,7 @@ function theme(){
  $('.tools').innerHTML=ib('search','全站搜索','search')+ib('theme',dark?'切换浅色':'切换深色',dark?'sun':'moon')
 }
 function draw(top=true){
+ clearInterval(examTimer);examDeadline=0;document.body.classList.remove('concentrate');clearTimeout(positionDelay)
  theme()
  const hash=location.hash.slice(1)||'home'
  ;[route,id='']=hash.split('/')
@@ -302,24 +303,42 @@ function draw(top=true){
  let target=({find:'daily',archive:'daily',sources:'daily',paper:'research',journals:'research',lab:'experiments',progress:'mine',deck:'study/terms'})[route]||route
  if(route==='study')target=id==='terms'?'study/terms':id==='labs'?'experiments':'academy'
  if(route==='item')target=({'政策':'daily','行业':'daily','论文':'research','课程':'academy','选题':'research'})[current()?.kind]
+ if(['academy','study','lab','formula','experiments','path','prep','deck','practice'].includes(route))target='academy'
+ if(['offline','diagnose'].includes(route))target='mine'
+ if(['project','papers'].includes(route))target='research'
  nav.innerHTML=routes.map(([path,label,ico])=>`<a href="#${path}" ${path===target?'class="active" aria-current="page"':''}>${icon(ico)}${label}</a>`).join('')
+ if(route==='item'&&current()?.keys&&!current().body){
+   const selected=id
+   main.innerHTML=panel('<p id="pendingCourse">正在读取课程与练习…</p>')
+   ensureModule(current().m).then(()=>{if(route==='item'&&id===selected)draw(top)}).catch(()=>{if(route==='item'&&id===selected)main.innerHTML=panel('暂时无法载入本模块，可能尚未下载或正在更新。请联网重试。'+btn('reset','重试')+actionLink('offline','查看下载'))})
+   return
+ }
  main.innerHTML=views[route]()
+ if($('#space'))storageInfo()
+ if($('#snapshots'))listSnapshots()
  if($('#results'))results()
  if($('#terms'))terms()
  if($('#labForm'))calc()
  if($('#replicate'))codeExamples()
  if($('#coachText'))$('#coachText').value=coachText(current(),0)
  if(top)scrollTo(0,0)
+ if($('#reader'))setReader(top)
  notice()
 }
-const views={academy,daily:dailyStudy,practice,deck,progress:progressView,experiments:labIndex,research,home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
+const views={offline:downloadable,path:pathView,diagnose:diagnoseView,prep:bridgeView,formula:()=>formulaBook(),papers:()=>guidedPapers(),project:()=>projectView(),academy,daily:dailyStudy,practice,deck,progress:progressView,experiments:labIndex,research,home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
 const filterCache=new Map()
 let previous='',depth=0
 function navigate(){
- if(previous)filterCache.set(previous,{filters,shown,y:scrollY})
+ rememberPosition();document.querySelector("dialog")?.close()
+ if(previous)filterCache.set(previous,{filters,shown,y:scrollY,courses:$('#courseText')?['courseText','module','level'].map(k=>$('#'+k).value):null})
  const state=filterCache.get(location.hash)
  filters=state?.filters||{};shown=state?.shown||16;previous=location.hash;depth++
- draw();if(state)scrollTo(0,state.y)
+ draw()
+ if(state?.courses&&$('#courseText')){
+  ;['courseText','module','level'].forEach((k,j)=>$('#'+k).value=state.courses[j])
+  filterCourses();fullSearch()
+ }
+ if(state&&!$('#reader'))scrollTo(0,state.y)
 }
 function save(k,b){
  const had=me.marks.includes(k)
@@ -358,14 +377,14 @@ document.addEventListener('click',async e=>{
  case 'plan':{
   let arr=Array.from(main.querySelectorAll('#plan input'),x=>x.valueAsNumber)
   if(!arr.every(v=>Number.isInteger(v)&&v>=1&&v<=240))return toast('请输入 1 到 240 的整数')
-  me.plan=arr;me.minutes=arr[0]+arr[1]+arr[2];persist();toast('计划已保存');break
+  delete me.bookmarks.lbudget;me.plan=arr;me.minutes=arr[0]+arr[1]+arr[2];persist();toast('计划已保存');break
  }
  case 'original':case 'previmport':{
   const backup=db&&await read(b.dataset.action==='original'?'beforeUpgrade':'previousImport')
   if(backup)downloadBackup(backup);else toast('暂无此备份')
   break
  }
- case 'export':downloadBackup();break
+ case 'export':me.bookmarks.llastExport=cnDay();persist();downloadBackup();break
  case 'import':$('#backup').click();break
  case 'clear':replaceUser();break
  }
@@ -374,7 +393,7 @@ main.addEventListener('input',async e=>{
  let t=e.target
  if(t.id==='note'){
   if(t.value.trim())me.notes[id]=t.value;else delete me.notes[id]
-  try{await write('academy',me);if($('#noteState'))$('#noteState').textContent='已保存到本机'}catch{toast('未能保存，请导出备份')}
+  try{await write('profile',me);if($('#noteState'))$('#noteState').textContent='已保存到本机'}catch{toast('未能保存，请导出备份')}
  }else if(t.id==='query'||t.hasAttribute('data-filter')){
   filters[t.id]=t.value;shown=16;if($('#terms'))terms();else results()
  }else if(t.closest('#labForm'))calc()
@@ -385,6 +404,7 @@ main.addEventListener('change',e=>{
  if(t.id==='backup'&&t.files.length){replaceUser(t.files[0]);t.value=''}
 })
 async function start(){
+ $('#reasons').innerHTML=opts(reasonList)
  await restore()
  if(checkFeed(window.snapshot))data=window.snapshot
  if(location.protocol==='file:'&&!data.items.length){
@@ -406,7 +426,9 @@ async function start(){
   if(!nav.innerHTML)draw()
  }else draw()
  if(!window.snapshot&&location.protocol!=='file:'&&'serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>toast('未能启用离线缓存，请检查网络'))
+  const controlled=navigator.serviceWorker.controller
+  if(controlled)navigator.serviceWorker.addEventListener('controllerchange',()=>{$('#update').hidden=false})
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(controlled)reg.update().catch(()=>{})}).catch(()=>toast('未能启用离线缓存，请检查网络'))
  }
  if(cached)refresh()
 }

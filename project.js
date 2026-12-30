@@ -1,0 +1,131 @@
+// A fixed, attributed indicator extract. Refresh separately after reviewing metadata and changes.
+const oopSeries=[40.8000145,40.26554108,39.23458862,38.15951538,36.56483078,35.0892868,35.90618515,36.05041122,35.75046921,35.23001862,34.791008,34.39476395,31.6276741,32.17354584]
+const oopDownload='https://api.worldbank.org/v2/en/indicator/SH.XPD.OOPC.CH.ZS?downloadformat=csv'
+const sourceCredit='World Bank, World Development Indicators · WHO Global Health Expenditure Database · SH.XPD.OOPC.CH.ZS · CC BY 4.0 · China, 2010–2023 · extracted and reshaped. https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS'
+const oopFiles={
+ 'china.csv':'country,year,oop_percent,source\n'+oopSeries.map((x,i)=>'CHN,'+(2010+i)+','+x+',"'+sourceCredit+'"').join('\n')+'\n',
+ 'extract.py':`"""Run: python extract.py input.zip
+${sourceCredit}
+"""
+from zipfile import ZipFile
+from pathlib import Path
+from csv import DictReader, writer
+from io import StringIO
+import math, sys
+with ZipFile(sys.argv[1]) as z:
+    names = [n for n in z.namelist() if n.startswith('API_') and n.endswith('.csv')]
+    assert len(names) == 1, names
+    raw = z.read(names[0]).decode('utf-8-sig')
+reader = DictReader(StringIO(raw[raw.index('"Country Name"'):]))
+rows = [r for r in reader if r['Country Code']=='CHN' and r['Indicator Code']=='SH.XPD.OOPC.CH.ZS']
+assert len(rows)==1, 'Check country and indicator'
+data = []
+for year in range(2010, 2024):
+    value = rows[0][str(year)].strip()
+    if not value:
+        raise ValueError('Missing value for ' + str(year))
+    y = float(value)
+    assert math.isfinite(y) and 0 <= y <= 100
+    data.append(('CHN', year, y, '${sourceCredit}'))
+with Path('extracted.csv').open('w', newline='', encoding='utf8') as f:
+    out = writer(f)
+    out.writerow(['country','year','oop_percent','source'])
+    out.writerows(data)
+print('Wrote extracted.csv:', len(data))
+`,
+ 'analyse.py':`"""Run: python analyse.py china.csv
+${sourceCredit}
+"""
+from csv import DictReader
+from statistics import mean, median
+import sys
+with open(sys.argv[1], encoding='utf-8-sig') as f:
+    data = sorted(DictReader(f), key=lambda r: int(r['year']))
+assert [int(r['year']) for r in data] == list(range(2010,2024))
+assert all(r['country']=='CHN' for r in data)
+y = [float(r['oop_percent']) for r in data]
+assert all(0 <= v <= 100 for v in y)
+print('mean %, median %, change pp, through 2022 pp, smoothed pp')
+print(*[round(a,4) for a in (mean(y),median(y),y[-1]-y[0],
+      y[-2]-y[0],mean(y[-3:])-mean(y[:3]))])
+# Percent axis starts at zero. Print the year for every point.
+with open('trend.svg','w') as f:
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310">')
+    for i,v in enumerate(y):
+        x = 20+i*57
+        f.write(f'<rect x="{x}" y="{275-2.5*v}" width="38" height="{2.5*v}" fill="#007475"/>')
+        f.write(f'<text x="{x}" y="296" font-size="12">{i+2010}</text>')
+        f.write(f'<text x="{x}" y="{270-2.5*v}" font-size="12">{v:.1f}%</text>')
+    f.write('</svg>')
+`,
+ 'analyse.R':`# ${sourceCredit}
+d <- read.csv("china.csv", stringsAsFactors=FALSE)
+d <- d[order(d$year), ]
+stopifnot(nrow(d)==14, all(d$year==2010:2023), all(d$country=="CHN"))
+y <- d$oop_percent
+stopifnot(is.numeric(y), all(is.finite(y)), all(y>=0 & y<=100))
+answer <- c(mean(y), median(y), y[14]-y[1], y[13]-y[1], mean(tail(y,3))-mean(head(y,3)))
+print(round(answer,4))
+if (interactive()) plot(d$year,y, type="b", xlab="Year", ylab="OOP share (%)", ylim=c(0,50))
+`,
+ 'analysis.tsv':'year\toop_percent\tmetric\tresult\n'+oopSeries.map((v,i)=>[2010+i,v,...([
+ ['mean (%)','=AVERAGE(B2:B15)'],['median (%)','=MEDIAN(B2:B15)'],['change (pp)','=B15-B2'],['through 2022 (pp)','=B14-B2'],['smoothed (pp)','=AVERAGE(B13:B15)-AVERAGE(B2:B4)']
+ ][i]||[])].join('\t')).join('\n')+'\n\n'+sourceCredit
+}
+function summarizeOOP(from,to){
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<2010||to>2023||from>=to)throw Error('请让结束年份晚于起始年份')
+ const v=oopSeries.slice(from-2010,to-2009),s=v.slice().sort((a,b)=>a-b),n=v.length
+ return {values:v,mean:v.reduce((a,b)=>a+b)/n,median:(s[Math.floor((n-1)/2)]+s[Math.floor(n/2)])/2,diff:v[n-1]-v[0]}
+}
+function projectView(){
+ const years=oopSeries.map((_,i)=>String(2010+i))
+ return '<div class="narrow">'+title('公开数据实战',actionLink('research','科研档案'))+panel(`<span class="tag">B 类 · 公开数据方法练习</span>
+ <h2>中国居民直接自付支出占比如何变化？</h2>
+ <p>一个地区的卫生总支出增长时，即使住户自付金额没有下降，自付占比也可能下降。本练习检验描述性假设「2023 年占比低于 2010 年」，再检查基准年和终点变化是否影响判断。它无法识别单项医保政策的因果效应。</p>
+ <p>这是独立分析，未使用某篇论文的原始数据和代码。A 类代表原研究复现，C 类为模拟数据教学复算，D 类仅练习设计。</p>
+ <h3>1　查阅定义，再锁定数据版本</h3>
+ <p>${ext('https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS','世界银行 WDI 指标页')} · ${ext('https://apps.who.int/nha/database','WHO 全球卫生支出数据库')} · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0 许可')}</p>
+ <p>指标 SH.XPD.OOPC.CH.ZS，分子为住户直接自付的卫生支出，分母为经常性卫生支出。百分数按 0 至 100 存储，不再乘 100。这里没有医疗账单、患者诊断或个人收入，不能据此计算灾难性卫生支出发生率。</p>
+ <p>使用 ${ext(oopDownload,'官方原始压缩包')} 中的 API 主表，下载快照的更新日期为 2026-12-16，按 CHN 和指标代码唯一定位中国。把年份列转成长表，仅截取 2010 至 2023 年，2024 和 2025 为空，不能填成零。代码检查年份连续性、重复行和不合理值。在线数据未来可能修订，本页保留可复核的提取子集。</p>
+ <p>字段 country 为地区代码，year 为日历年，oop_percent 为自付比例，source 保留来源与改制说明。原始数据来自 WHO，经世界银行发布。再分发时须署名并说明修改。</p>
+ ${btn('oopFile','下载 14 年原值 · china.csv','primary','','china.csv')}
+ <h3>2　先在手机上做一次复算</h3>
+ <p>每年视作一个观察值。算术均值描述典型年度水平，不以各年支出为权重。中位数减弱极端年份影响。首尾差表示百分点变化。先选时间窗，预测符号，再核对图表。</p>
+ <div class="inputs"><label>起始年<select id="oopFrom">${opts(years,'2010')}</select></label><label>结束年<select id="oopTo">${opts(years,'2023')}</select></label></div>
+ <div id="oopResult" class="gap" aria-live="polite">${oopResult(2010,2023)}</div>
+ <h3>3　独立运行三条分析路线</h3>
+ <p>在电脑上把代码和数据保存到同一个文件夹。先比较输出，再点开代码检查变量与计算顺序。无需上传数据。</p>
+ ${[
+ ['extract.py','Python · 提取原表','可选。将官方 ZIP 命名为 input.zip。在文件夹内打开终端，执行 python extract.py input.zip。应写出 14 行 extracted.csv。若官方修订，比较差异后再选择版本。'],
+ ['analyse.py','Python · 描述统计与出图','安装 Python 3，用命令 python analyse.py china.csv。只用标准库。要分析新下载版本，将最后一个文件名换成 extracted.csv。双击 trend.svg 检查每年读数。遇到找不到文件，确认终端目录与文件扩展名。'],
+ ['analyse.R','R · 复核五项结果','安装 R，在 R 控制台用 setwd("你的文件夹路径") 切换目录，再执行 source("analyse.R")。先检查年份是否完整，再计算两个位置统计量和三种差值。交互环境会显示折线图。若类型断言失败，检查空白、百分号与小数点。'],
+ ['analysis.tsv','Excel 或免费 Calc · 复算','以制表符分列导入，启用公式解析，核对 B 列为数字。D2 到 D6 依次为五项结果。选择 A1 到 B15 插入带标记折线图，以年份作横轴。不要套用百分比单元格格式，否则 40.8 会显示成 4080%。']
+ ].map(([f,n,how])=>'<details><summary>'+n+'</summary><p>'+esc(how)+'</p>'+btn('oopFile','下载 '+f,'primary','',f)+'<pre>'+esc(oopFiles[f])+'</pre></details>').join('')}
+ <h3>4　交叉验证与解释</h3>
+ <label>按完整区间计算，2023 减 2010 是多少个百分点？<input id="projectAnswer" type="number" step="any"></label>${btn('projectCheck','核对结果')}<p id="projectFeedback" role="status"></p>
+ <details><summary>实际复算输出及稳健性检查</summary>
+ <p>均值 36.1456%，中位数 35.8283%。起点 40.8000%，终点 32.1735%，差 −8.6265 个百分点。若改到 2022 年结束，差为 −9.1723 个百分点。比较首尾各三年的均值，差为 −7.3681 个百分点。方向相同，但幅度依赖窗口，且 2023 年较上一年有所回升。</p>
+ <p>年度值可能自相关且受核算调整影响，不把 14 年当作独立患者样本做 t 检验。下一步可将可比价格下的人均直接支出与占比并列，检查分母变化。若研究政策影响，还要另找可信对照并检验政策前趋势。</p></details>
+ <h3>5　把结果写进研究档案</h3>
+ <p>写一段带有起止年份、单位、数据版本和局限的结果，再设计一个需要额外数据才能回答的问题。</p>
+ ${actionLink('research','建立研究档案')+actionLink('item/unit6_2','回顾均值和中位数')}`)+'</div>'
+}
+function oopResult(a,b){
+ const z=summarizeOOP(a,b)
+ return '<strong>均值 '+z.mean.toFixed(4)+'%　中位数 '+z.median.toFixed(4)+'%</strong><p>首尾差 '+z.diff.toFixed(4)+' 个百分点</p>'+
+ plot([z.values],['住户自付占比（%）'],'年度从 '+a+' 至 '+b+'，纵轴从零开始。')+
+ '<details><summary>逐年原值与变动</summary><div class="wide"><table><tr><th>年份</th><th>自付占比（%）</th><th>同比差（百分点）</th></tr>'+z.values.map((v,i)=>'<tr><td>'+(a+i)+'</td><td>'+v+'</td><td>'+(i?(v-z.values[i-1]).toFixed(4):'—')+'</td></tr>').join('')+'</table></div></details>'
+}
+document.addEventListener('change',e=>{
+ if(!['oopFrom','oopTo'].includes(e.target.id))return
+ try{$('#oopResult').innerHTML=oopResult(+$('#oopFrom').value,+$('#oopTo').value)}catch(e){$('#oopResult').textContent=e.message}
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return
+ if(b.dataset.action==='oopFile'&&Object.hasOwn(oopFiles,b.dataset.value))downloadText(b.dataset.value,oopFiles[b.dataset.value])
+ if(b.dataset.action==='projectCheck'){
+  const pass=Math.abs($('#projectAnswer').valueAsNumber-summarizeOOP(2010,2023).diff)<=.005
+  $('#projectFeedback').textContent=pass?'一致。再比较剔除最后一年的差值。':'用终点减起点，结果保留负号，至少保留两位小数。'
+  if(pass){me.bookmarks.lproject=cnDay();persist()}
+ }
+})

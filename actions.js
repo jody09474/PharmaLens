@@ -60,5 +60,5 @@ document.addEventListener('input',async e=>{
  if(t.id==='workPaper')draw(false)
  const status=$('#saveStatus')
  status.textContent='正在保存…'
- try{await write('academy',me);status.textContent='已保存到本机'}catch{status.textContent='本机写入失败，请立即导出备份'}
+ try{await write('profile',me);status.textContent='已保存到本机'}catch{status.textContent='本机写入失败，请立即导出备份'}
 })

@@ -18,8 +18,10 @@ test('双重差分',()=>eq(B.did(100,80,90,85),-15))
 test('阈值和 CEAC',()=>{eq(m.compare(0,15000,0,.5,30000).nmb,0);let r=m.psa(15000,.5,0,0,30000,1);a.equal(r.curve[15],0);a.equal(r.curve[16],1)})
 test('NNT',()=>{a.equal(B.risk(100,12,100,8).count,25);a.equal(B.risk(100,6,100,3).count,34);a.equal(B.risk(20,0,20,2).ratio,null)})
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path')
-const code=['course','evidence','catalog','texts','studies','academy'].map(k=>fs.readFileSync(path.resolve(__dirname,'..',k+'.js'),'utf8')).join('\n')
-const C=vm.runInNewContext(code+'\n;({routeMap,editions,questions,lessons,curricula,coachText,levels})')
+const {all,ctx}=require('../scripts/build.cjs')
+const code=['course','evidence','catalog','library','academy'].map(k=>fs.readFileSync(path.resolve(__dirname,'..',k+'.js'),'utf8')).join('\n')
+const C=vm.runInNewContext(code+'\n;for(const x of editions){const d=raw[x.id];x.body=d.body;x.refs=d.refs;x.questions.forEach((q,j)=>Object.assign(q,d.questions[j]))};({routeMap,editions,questions,lessons,curricula,coachText,levels,mentorModes})',{raw:Object.fromEntries(all.map(x=>[x.id,x]))})
+test('模块包及进度与实际源文件一致',()=>require('node:child_process').execFileSync(process.execPath,['scripts/build.cjs','--check']))
 test('320 项课程路线，前置关系有序且唯一',()=>{
  a.deepEqual(Array.from(C.curricula,m=>m.items.length),[30,30,25,30,45,35,40,30,25,30])
  const seen=new Set(),titles=new Set()
@@ -37,12 +39,12 @@ test('正式课字数、题目解析、链接结构、提问和引用完整性',
   a.ok(x.body.startsWith('#')&&!bodies.has(x.body));bodies.add(x.body)
   a.ok(x.goal&&x.en&&x.base.length&&x.base.every(k=>ids.has(k)&&k!==x.id))
   a.ok(x.refs.length>=2&&x.refs.every(([n,u])=>n&&new URL(u).protocol==='https:'))
-  a.ok(x.lab>=0&&x.lab<23&&x.questions.length>=5)
-  for(const q of x.questions)a.ok(q.length===4&&q.every(v=>v.trim())&&q[1]!==q[2],x.id)
+  a.ok(x.lab>=0&&x.lab<ctx.labs.length&&x.questions.length>=10)
+  for(const q of x.questions)a.ok(q.question&&q.why&&q.correct&&q.correct!==q.other&&(!q.choices||new Set(q.choices).size===(q.type==='B'?2:4)),x.id)
  }
  for(const x of [...C.lessons,...C.editions]){
-  const prompts=new Set(Array.from({length:12},(_,i)=>C.coachText(x,i)))
-  a.equal(prompts.size,12)
+  const prompts=new Set(Array.from({length:C.mentorModes.length},(_,i)=>C.coachText(x,i)))
+  a.equal(prompts.size,22)
   for(const v of prompts)a.ok(v.includes(x.title)&&!v.includes('undefined'))
  }
  a.equal(new Set(C.questions.map(x=>x.key)).size,C.questions.length)
@@ -69,4 +71,62 @@ test('风险差置信区间及样本量效应',()=>{
 test('医院渠道转化率',()=>{
  const r=S.funnel(120,100,60,48)
  eq(r[3].ratio,.4);eq(r[3].conditional,.8);a.equal(r[2].loss,40)
+})
+const M=require('../advanced.js')
+test('描述统计、阳性预测值与极端患病率',()=>{
+ let v=M.describe(1,2,3,4,10)
+ eq(v.sd,Math.sqrt(12.5));eq(v.mean,4);eq(v.median,3);eq(v.se,Math.sqrt(2.5))
+ eq(M.predict(.01,.9,.95).ppv,90/585)
+ a.equal(M.predict(0,1,1).ppv,null);a.throws(()=>M.predict(-.01,1,1))
+})
+test('二项分布全概率和正态积分',()=>{
+ let v=M.bin(5,.2,2);eq(v[2],10*.04*.8**3);eq(v.reduce((n,x)=>n+x),1)
+ eq(M.bin(5,0,0)[0],1);a.throws(()=>M.bin(5,.4,6));a.throws(()=>M.bin(2,1.1,1))
+ eq(M.normal(0,1,-1,1),.682689492137086);eq(M.normal(2,3,-100,2),.5);a.throws(()=>M.normal(0,0,0,1))
+})
+test('预算约束、半周期修正与概率换算',()=>{
+ a.deepEqual(M.allocate(105,30,20,6,2,2),{B:2,res:5,total:16,loss:6});a.throws(()=>M.allocate(10,30,20,6,2,2))
+ const t=M.cohort(2,.2,100,.8,0)
+ eq(t[1][2]+t[1][3],1);eq(t[1][7],162);eq(t[1][8],1.296)
+ eq(M.cohort(1,1,110,1,.21)[0][7],50);a.throws(()=>M.cohort(0,.1,110,1,.21))
+ eq(M.convert(.36,2,1).risk,.2);a.throws(()=>M.convert(1,2,1))
+})
+test('关联指标、信息价值与情景支付',()=>{
+ const v=M.ratios(.5,.25);eq(v[0],.5);eq(v[1],1/3);eq(v[2],Math.log(.75)/Math.log(.5));a.throws(()=>M.ratios(0,.1))
+ eq(M.info(.5,10,-20),5);a.deepEqual(M.value(.5,20,-10,-10,-20),[2.5,2.5])
+ a.deepEqual(M.daly(2,5,100,2,.25),[10,50]);eq(M.payment(1000,100,.8,500),500);eq(M.payment(100,500,.8,500),0);a.throws(()=>M.payment(-1,0,0,10))
+})
+test('回归、IPTW与固定种子 Bootstrap',()=>{
+ const reg=M.regression(3,5,7,9,11);eq(reg.alpha,3);eq(reg.beta,2)
+ eq(M.didW(2,.25,8,.5,4,.5,6,.75).effect,4-16/3);a.throws(()=>M.didW(1,0,2,.5,3,.5,4,.5))
+ a.deepEqual(M.bootstrap(42,1,2,3,4,5),M.bootstrap(42,1,2,3,4,5));eq(M.bootstrap(7,3,3,3,3,3).lo,3)
+})
+test('外推、双因素敏感性与多适应症加权',()=>{
+ eq(M.extrapolate(.8,2,1,4)(4),.64);a.throws(()=>M.extrapolate(1,1,1,5))
+ const v=M.sensitivity(200,.1,2000,20,.02);eq(v[1][1],0);eq(v[2][0],-60);eq(v[0][2],60)
+ eq(M.pricing(100,2,40,1),80);a.throws(()=>M.pricing(100,0,40,0))
+})
+test('逐项独立复算旧课增加的19道计算题',()=>{
+ const fx={'1_7':[(60-40)/60*100,1/.04],'2_5':[60/240*100],'3_9':[(20/100)/(-4/18),13*900-12000],'4_10':[1800/Math.sqrt(324),1000*.04*5000],'5_12':[.4/4+.8*.75,-.15/3+.6*2/3],'5_17':[.3*50000-9000,-6000/-.2],'7_8':[1000*.7**2,(.6*.9+.3*.5)/2],'8_15':[50-20],'10_1':[10-3+1],'6_9':[.04-1.96*.01,(.03+.07)*100],'9_6':[150/30,70/100*100]}
+ for(let [k,num] of Object.entries(fx)){
+ const qs=all.find(x=>x.id==='unit'+k).questions.filter(q=>q.type==='N')
+ a.equal(qs.length,num.length)
+ for(const [i,v] of num.entries())a.ok(Math.abs(v-qs[i].value)<=qs[i].eps+1e-10,k)
+ }
+})
+test('专业课首批及续批复算脚本均正常退出',()=>{
+ const {execFileSync}=require('node:child_process')
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+})
+test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
+ const script=['course','evidence','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
+ const d=vm.runInNewContext(script+'\n;({summarizeOOP,formulas,progression,milestone,tutorials,closeReads,dictionary,monographs})',{document:{addEventListener(){}}})
+ const z=d.summarizeOOP(2010,2023);eq(z.mean,36.145560946428574);eq(z.median,35.82832718);eq(z.diff,-8.62646866)
+ a.throws(()=>d.summarizeOOP(2011,2010))
+ for(let x of d.formulas){a.ok(ctx.labs[x.lab]);a.ok([...C.lessons,...all].some(v=>v.id===x.course),x.name)}
+ a.equal(new Set(d.formulas.map(t=>t.id)).size,20)
+ a.equal(d.closeReads.length,3)
+ a.ok(d.progression.slice(0,12).every(x=>d.milestone(x).length>0))
+ a.ok(d.tutorials.every(t=>d.monographs['unit'+t[4]]))
+ a.ok(d.dictionary.every(([n,e,t,i])=>n&&e&&t&&C.lessons[i]))
 })

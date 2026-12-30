@@ -1,9 +1,9 @@
 {
  "summary": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "planned": 320,
-  "released": 44,
-  "percent": 13.75,
+  "released": 60,
+  "percent": 18.75,
   "modules": [
    [
     "医学与药学基础",
@@ -27,7 +27,7 @@
    ],
    [
     "药物经济学",
-    7,
+    11,
     45
    ],
    [
@@ -37,12 +37,12 @@
    ],
    [
     "药物经济学建模",
-    5,
+    9,
     40
    ],
    [
     "真实世界研究与因果推断",
-    1,
+    5,
     30
    ],
    [
@@ -52,18 +52,18 @@
    ],
    [
     "文献汇报、论文复现与科研选题",
-    1,
+    5,
     30
    ]
   ],
   "types": {
    "B": 87,
-   "S": 168,
-   "M": 77,
-   "N": 140
+   "S": 236,
+   "M": 109,
+   "N": 200
   },
-  "questions": 472,
-  "hanzi": 95863,
+  "questions": 632,
+  "hanzi": 131469,
   "dictionary": 50,
   "labs": 41
  },
@@ -2403,16 +2403,21 @@
    "catalogPre": [
     "unit5_1"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_1"
+   ],
+   "hanzi": 2222,
+   "questions": 10,
+   "references": 3,
+   "lab": 7,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（2.2.11 至 2.2.17）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_3",
@@ -2447,16 +2452,22 @@
    "catalogPre": [
     "unit5_3"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_3",
+    "l13"
+   ],
+   "hanzi": 2227,
+   "questions": 10,
+   "references": 3,
+   "lab": 17,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（4.2.22 至 4.2.25、4.4.12、4.5.1）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_5",
@@ -2466,16 +2477,22 @@
    "catalogPre": [
     "unit5_4"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_4",
+    "unit5_2"
+   ],
+   "hanzi": 2218,
+   "questions": 10,
+   "references": 3,
+   "lab": 2,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（4.4.1 至 4.4.3、4.4.9 至 4.4.11）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_6",
@@ -2485,16 +2502,22 @@
    "catalogPre": [
     "unit5_5"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_5",
+    "unit3_5"
+   ],
+   "hanzi": 2192,
+   "questions": 10,
+   "references": 4,
+   "lab": 40,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（4.4.9 至 4.4.10）"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_7",
@@ -4121,16 +4144,22 @@
    "catalogPre": [
     "unit7_4"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_4",
+    "unit5_17"
+   ],
+   "hanzi": 2154,
+   "questions": 10,
+   "references": 3,
+   "lab": 2,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（4.2.14 至 4.2.21）"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_6",
@@ -4140,16 +4169,21 @@
    "catalogPre": [
     "unit7_5"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_2",
+    "l20"
+   ],
+   "hanzi": 2183,
+   "questions": 10,
+   "references": 4,
+   "lab": 4,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_7",
@@ -4159,16 +4193,21 @@
    "catalogPre": [
     "unit7_6"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_6",
+    "unit5_10"
+   ],
+   "hanzi": 2208,
+   "questions": 10,
+   "references": 4,
+   "lab": 29,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_8",
@@ -4204,16 +4243,21 @@
    "catalogPre": [
     "unit7_8"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_8",
+    "unit7_7"
+   ],
+   "hanzi": 2280,
+   "questions": 10,
+   "references": 4,
+   "lab": 3,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_10",
@@ -4813,16 +4857,23 @@
     "unit6_23",
     "unit6_18"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "l27",
+    "unit6_1"
+   ],
+   "hanzi": 2349,
+   "questions": 10,
+   "references": 4,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（Definitions 及概述）",
+    "已核读官方文件（Overview 核心原则及框架用途）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_2",
@@ -4927,16 +4978,21 @@
    "catalogPre": [
     "unit8_6"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_1",
+    "unit6_1"
+   ],
+   "hanzi": 2349,
+   "questions": 10,
+   "references": 4,
+   "lab": 23,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_8",
@@ -4965,16 +5021,21 @@
    "catalogPre": [
     "unit8_8"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_7",
+    "unit1_7"
+   ],
+   "hanzi": 2226,
+   "questions": 10,
+   "references": 4,
+   "lab": 18,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_10",
@@ -4984,16 +5045,21 @@
    "catalogPre": [
     "unit8_9"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_9",
+    "unit6_4"
+   ],
+   "hanzi": 2307,
+   "questions": 10,
+   "references": 4,
+   "lab": 36,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_11",
@@ -5898,16 +5964,23 @@
    "catalogPre": [
     "unit10_1"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_1",
+    "unit1_7"
+   ],
+   "hanzi": 2150,
+   "questions": 10,
+   "references": 4,
+   "lab": 30,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读全文（摘要、方法、结果与局限，未复算补充材料）",
+    "已核读官方文件（要点及结局类型）"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_3",
@@ -5917,16 +5990,24 @@
    "catalogPre": [
     "unit10_2"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_2",
+    "l30"
+   ],
+   "hanzi": 2165,
+   "questions": 10,
+   "references": 4,
+   "lab": 15,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读全文（重点为表 1、时间零点与宽限期）",
+    "已核读摘要",
+    "已核读全文（重点为 4.2 至 5.7 节与讨论）",
+    "已核读全文（方法、结果与局限，未核读独立补充文件）"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_4",
@@ -5936,16 +6017,24 @@
    "catalogPre": [
     "unit10_3"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_3",
+    "unit1_3"
+   ],
+   "hanzi": 2156,
+   "questions": 10,
+   "references": 5,
+   "lab": 24,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（短语、字段标签、MeSH Terms 与 Title/Abstract）",
+    "已核读官方文件（主题词条与 Entry Terms）",
+    "已核读官方文件（4.4 中概念结构、敏感度与词汇选择）",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_5",
@@ -5955,16 +6044,23 @@
    "catalogPre": [
     "unit10_4"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_4"
+   ],
+   "hanzi": 2220,
+   "questions": 10,
+   "references": 6,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读官方文件（4.5、4.6 的相关段落）",
+    "已核读官方文件（流程图说明与模板分类）",
+    "已核读官方文件（登记标识、设计与主要结局）"
+   ],
+   "updated": "2026-12-30",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_6",

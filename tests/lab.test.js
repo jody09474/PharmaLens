@@ -116,7 +116,7 @@ test('逐项独立复算旧课增加的19道计算题',()=>{
 })
 test('专业课首批及续批复算脚本均正常退出',()=>{
  const {execFileSync}=require('node:child_process')
- for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  const script=['course','evidence','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')

@@ -1,4 +1,4 @@
-const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
+const fmt=n=>Number(n.toPrecision(14)).toLocaleString('zh-CN',{maximumFractionDigits:2})
 const percent=n=>fmt(n*100)+'%'
 const chart=(content,label)=>'<svg class="chart" viewBox="0 0 340 190" role="img" aria-label="'+label+'">'+content+'</svg>'
 function series(lines,labels,ymax=1){

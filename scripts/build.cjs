@@ -2,7 +2,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(path.resolve(__dirname,'..'))
 const read=f=>fs.readFileSync(f,'utf8')
-const date='2026-12-29'
+const date='2026-12-30'
+// Dates apply to source review. Rebuilding a release must not mark older material as newly read.
+const newIds=new Set('5_2 5_4 5_5 5_6 7_5 7_6 7_7 7_9 8_1 8_7 8_9 8_10 10_2 10_3 10_4 10_5'.split(' '))
+const reviewed=k=>newIds.has(k)?'2026-12-30':'2026-12-29'
 function parse(q) {
  const [type,question,...tail]=q
  const why=tail.pop()
@@ -29,7 +32,7 @@ const updates={}
 function chapter(k,en,goal,base,lab,refs,body,q){
  const key='unit'+k
  assert(!updates[key],key)
- updates[key]={en,goal,base,lab,refs:refs.map(([n,u,d,t,s])=>[n,u,d,t,s,date]),body:body.trim(),questions:lines(q)}
+ updates[key]={en,goal,base,lab,refs:refs.map(([n,u,d,t,s])=>[n,u,d,t,s,reviewed(k)]),body:body.trim(),questions:lines(q)}
 }
 const supplements={}
 function extend(k,q){supplements['unit'+k]=lines(q)}
@@ -100,7 +103,7 @@ for(let m in bundles){
 }
 const rows=routeMap.map(({id,title,m,n,pre})=>{
  const x=monographs[id]
- return {id,title,module:m,sequence:n,catalogPre:pre,links:x?.base||[],hanzi:metadata[id]?.count||0,questions:x?.questions.length||0,references:x?.refs.length||0,lab:x?.lab??null,status:x?'已入库':'目录',math:x?'已测关联实验，正文未独立双审':'待编写',evidence:x?[...new Set(x.refs.map(r=>r[4]))]:[],updated:x?date:null,todo:x?'未完成专家审稿':'编写正文及独立题，验证引用、计算和实验'}
+ return {id,title,module:m,sequence:n,catalogPre:pre,links:x?.base||[],hanzi:metadata[id]?.count||0,questions:x?.questions.length||0,references:x?.refs.length||0,lab:x?.lab??null,status:x?'已入库':'目录',math:x?'已测关联实验，正文未独立双审':'待编写',evidence:x?[...new Set(x.refs.map(r=>r[4]))]:[],updated:x?reviewed(id.slice(4)):null,todo:x?'未完成专家审稿':'编写正文及独立题，验证引用、计算和实验'}
 })
 const summary={date,planned:rows.length,released:all.length,percent:+(100*all.length/rows.length).toFixed(2),modules:curricula.map((m,i)=>[m.name,all.filter(x=>x.m===i+1).length,m.items.length]),types,questions:Object.values(types).reduce((a,b)=>a+b),hanzi:rows.reduce((n,r)=>n+r.hanzi,0),dictionary:dictionary.length,labs:labs.length}
 const manifest='const monographs='+JSON.stringify(metadata)+'\nconst volumes='+JSON.stringify(versions)+'\n'

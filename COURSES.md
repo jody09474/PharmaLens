@@ -1,0 +1,90 @@
+# PharmaLens 3.0 · 课程及题库明细
+
+此清单由 scripts/report.cjs 从实际正文、题库和公开资料生成。入库数不等于发布状态，正式发布记录另见 TEST_REPORT.md。
+
+共 60 / 320 节正式课（18.75%），正文 132,326 个汉字。相较 2.0 净增 49 节和 545 道题，未收录目录项 260 节。
+
+| 模块 | 有正文 | 目标 | 完成率 | 配套题 |
+| --- | ---: | ---: | ---: | ---: |
+| 医学与药学基础 | 11 | 30 | 36.67% | 110 |
+| 药事管理学 | 1 | 30 | 3.33% | 10 |
+| 管理学与微观经济学 | 3 | 25 | 12.00% | 30 |
+| 卫生经济学 | 3 | 30 | 10.00% | 30 |
+| 药物经济学 | 11 | 45 | 24.44% | 110 |
+| 医学统计与流行病学 | 11 | 35 | 31.43% | 110 |
+| 药物经济学建模 | 9 | 40 | 22.50% | 90 |
+| 真实世界研究与因果推断 | 5 | 30 | 16.67% | 50 |
+| 医保政策与卫生技术评估 | 1 | 25 | 4.00% | 10 |
+| 文献汇报、论文复现与科研选题 | 5 | 30 | 16.67% | 50 |
+
+长课 600 题，短课 32 题，总计 632 题。其中二选一 87 道，四选一 236 道，多选 109 道，数值与单位 200 道。另有 12 篇补习短讲，100 条术语，41 组实验，20 条公式，3 篇论文精读，6 个三软件实操。变式不重复计入正式题库。
+
+引用共 221 条，按网址去重后 161 个。覆盖范围随条目标注，未经独立专家审稿。
+
+## 本次新增课程
+
+| 编号 | 课程与原站入口 | 正文汉字 | 解析题 | 引用 |
+| --- | --- | ---: | ---: | ---: |
+| 1.1 | [从主诉到诊断与治疗目标](https://jody09474.github.io/PharmaLens/#item/unit1_1) | 2191 | 10 | 4 |
+| 1.2 | [器官系统与疾病自然史](https://jody09474.github.io/PharmaLens/#item/unit1_2) | 2197 | 10 | 4 |
+| 1.3 | [读懂实验室指标和参考区间](https://jody09474.github.io/PharmaLens/#item/unit1_3) | 2168 | 10 | 4 |
+| 1.4 | [症状、体征与患者报告结局](https://jody09474.github.io/PharmaLens/#item/unit1_4) | 2158 | 10 | 4 |
+| 1.5 | [急性病与慢性病路径](https://jody09474.github.io/PharmaLens/#item/unit1_5) | 2244 | 10 | 5 |
+| 1.6 | [疾病严重程度与分期](https://jody09474.github.io/PharmaLens/#item/unit1_6) | 2204 | 10 | 4 |
+| 1.8 | [生物标志物与临床结局](https://jody09474.github.io/PharmaLens/#item/unit1_8) | 2206 | 10 | 3 |
+| 1.9 | [通用名、商品名与药品分类](https://jody09474.github.io/PharmaLens/#item/unit1_9) | 2198 | 10 | 6 |
+| 1.19 | [不良事件与不良反应](https://jody09474.github.io/PharmaLens/#item/unit1_19) | 2223 | 10 | 4 |
+| 1.28 | [临床试验分期与研究目的](https://jody09474.github.io/PharmaLens/#item/unit1_28) | 2235 | 10 | 5 |
+| 3.4 | [资源稀缺与机会成本](https://jody09474.github.io/PharmaLens/#item/unit3_4) | 2182 | 10 | 3 |
+| 3.5 | [边际分析与沉没成本](https://jody09474.github.io/PharmaLens/#item/unit3_5) | 2237 | 10 | 3 |
+| 4.1 | [健康与医疗服务的区别](https://jody09474.github.io/PharmaLens/#item/unit4_1) | 2198 | 10 | 4 |
+| 4.2 | [健康资本与派生需求](https://jody09474.github.io/PharmaLens/#item/unit4_2) | 2174 | 10 | 5 |
+| 5.1 | [明确决策问题与人群](https://jody09474.github.io/PharmaLens/#item/unit5_1) | 2225 | 10 | 4 |
+| 5.2 | [比较方案及常规治疗](https://jody09474.github.io/PharmaLens/#item/unit5_2) | 2222 | 10 | 3 |
+| 5.3 | [研究视角与成本边界](https://jody09474.github.io/PharmaLens/#item/unit5_3) | 2153 | 10 | 3 |
+| 5.4 | [时间范围与基准年](https://jody09474.github.io/PharmaLens/#item/unit5_4) | 2227 | 10 | 3 |
+| 5.5 | [资源消耗的识别](https://jody09474.github.io/PharmaLens/#item/unit5_5) | 2218 | 10 | 3 |
+| 5.6 | [微观成本法与总量估算](https://jody09474.github.io/PharmaLens/#item/unit5_6) | 2192 | 10 | 4 |
+| 5.10 | [贴现与跨期现值](https://jody09474.github.io/PharmaLens/#item/unit5_10) | 2116 | 10 | 3 |
+| 5.11 | [健康状态与偏好效用](https://jody09474.github.io/PharmaLens/#item/unit5_11) | 2130 | 10 | 4 |
+| 5.33 | [单因素敏感性与旋风图](https://jody09474.github.io/PharmaLens/#item/unit5_33) | 2195 | 10 | 3 |
+| 6.1 | [计数资料和测量尺度](https://jody09474.github.io/PharmaLens/#item/unit6_1) | 2198 | 10 | 3 |
+| 6.2 | [均值、中位数和分位数](https://jody09474.github.io/PharmaLens/#item/unit6_2) | 2181 | 10 | 3 |
+| 6.3 | [方差、标准差与标准误](https://jody09474.github.io/PharmaLens/#item/unit6_3) | 2179 | 10 | 4 |
+| 6.4 | [概率、条件概率与贝叶斯公式](https://jody09474.github.io/PharmaLens/#item/unit6_4) | 2249 | 10 | 3 |
+| 6.5 | [二项分布与事件计数](https://jody09474.github.io/PharmaLens/#item/unit6_5) | 2215 | 10 | 3 |
+| 6.6 | [正态分布与抽样分布](https://jody09474.github.io/PharmaLens/#item/unit6_6) | 2190 | 10 | 4 |
+| 6.7 | [泊松分布和稀有事件](https://jody09474.github.io/PharmaLens/#item/unit6_7) | 2208 | 10 | 4 |
+| 6.8 | [样本量与统计功效](https://jody09474.github.io/PharmaLens/#item/unit6_8) | 2226 | 10 | 4 |
+| 6.10 | [假设检验与错误类型](https://jody09474.github.io/PharmaLens/#item/unit6_10) | 2097 | 10 | 4 |
+| 6.11 | [两组均数比较](https://jody09474.github.io/PharmaLens/#item/unit6_11) | 2231 | 10 | 3 |
+| 7.1 | [模型概念化与决策边界](https://jody09474.github.io/PharmaLens/#item/unit7_1) | 2122 | 10 | 4 |
+| 7.2 | [临床路径转成模型结构](https://jody09474.github.io/PharmaLens/#item/unit7_2) | 2179 | 10 | 4 |
+| 7.3 | [决策树节点和路径概率](https://jody09474.github.io/PharmaLens/#item/unit7_3) | 2222 | 10 | 4 |
+| 7.4 | [决策树回折与期望值](https://jody09474.github.io/PharmaLens/#item/unit7_4) | 2115 | 10 | 3 |
+| 7.5 | [决策树双方案比较](https://jody09474.github.io/PharmaLens/#item/unit7_5) | 2154 | 10 | 3 |
+| 7.6 | [健康状态定义与互斥性](https://jody09474.github.io/PharmaLens/#item/unit7_6) | 2183 | 10 | 4 |
+| 7.7 | [周期长度与时间离散化](https://jody09474.github.io/PharmaLens/#item/unit7_7) | 2208 | 10 | 4 |
+| 7.9 | [矩阵乘法与多周期轨迹](https://jody09474.github.io/PharmaLens/#item/unit7_9) | 2280 | 10 | 4 |
+| 8.1 | [真实世界数据与证据链](https://jody09474.github.io/PharmaLens/#item/unit8_1) | 2349 | 10 | 4 |
+| 8.7 | [暴露窗口与洗脱期](https://jody09474.github.io/PharmaLens/#item/unit8_7) | 2349 | 10 | 4 |
+| 8.9 | [混杂因素与效应修饰](https://jody09474.github.io/PharmaLens/#item/unit8_9) | 2226 | 10 | 4 |
+| 8.10 | [潜在结局和因果效应](https://jody09474.github.io/PharmaLens/#item/unit8_10) | 2307 | 10 | 4 |
+| 10.2 | [摘要中的设计、结果与推断](https://jody09474.github.io/PharmaLens/#item/unit10_2) | 2150 | 10 | 4 |
+| 10.3 | [拆解英文方法学长句](https://jody09474.github.io/PharmaLens/#item/unit10_3) | 2165 | 10 | 4 |
+| 10.4 | [PubMed 主题词和自由词](https://jody09474.github.io/PharmaLens/#item/unit10_4) | 2156 | 10 | 5 |
+| 10.5 | [文献筛选与检索留痕](https://jody09474.github.io/PharmaLens/#item/unit10_5) | 2220 | 10 | 6 |
+
+## 2.0 保留并增补的长课
+
+- 绝对风险、相对风险与治疗获益，2370 字，10 题，3 条引用。
+- 临床试验注册与信息公开，2146 字，10 题，3 条引用。
+- 价格弹性和弧弹性，2296 字，10 题，3 条引用。
+- 健康保险与风险分担，2074 字，10 题，3 条引用。
+- 质量调整生命年与时间加权，2229 字，10 题，3 条引用。
+- 增量成本效果比与净货币收益，2148 字，10 题，3 条引用。
+- 置信区间的解释，2234 字，10 题，3 条引用。
+- 队列 Markov 状态转移，2251 字，10 题，3 条引用。
+- 目标试验模拟与时间零点，2395 字，10 题，3 条引用。
+- 省级药品平台挂网，2244 字，10 题，3 条引用。
+- 从英文题名到可检验的研究问题，2087 字，10 题，3 条引用。

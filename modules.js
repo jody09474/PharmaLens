@@ -1,9 +1,23 @@
 const volCache='study-data-'+new URL('./',location.href).href
 const pendingLoads=new Map()
+const previews=new Map()
+const persistPreview=async m=>{
+ const res=previews.get(m)
+ if(!res||!globalThis.caches)return
+ try{
+  const c=await caches.open(volCache)
+  await c.put(volURL(m),res.clone())
+  previews.delete(m)
+ }catch{toast('本次仅在线阅读，未能保存模块')}
+}
 const volURL=m=>new URL('volume'+m+'.js?v='+volumes[m].hash,location.href).href
 async function ensureModule(m,save=true){
  const v=volumes[m],url=volURL(m)
- if(pendingLoads.has(m))return pendingLoads.get(m)
+ if(pendingLoads.has(m)){
+  await pendingLoads.get(m)
+  if(save)await persistPreview(m)
+  return
+ }
  const reading=(async()=>{
   const cache=await globalThis.caches?.open(volCache).catch(()=>null)
   const saved=await cache?.match(url)
@@ -15,9 +29,10 @@ async function ensureModule(m,save=true){
    content=JSON.parse(raw.slice(1,-1))
    const rows=editions.filter(x=>x.m===m)
    if(rows.some(x=>content[x.id]?.revision!==x.revision||content[x.id]?.questions?.length!==x.keys.length||!content[x.id]?.body))throw Error('课程版本更新中')
+   if(!saved&&!save)previews.set(m,res)
    if(!saved&&save&&cache){
     try{
-     await cache.put(url,res)
+     await cache.put(url,res);previews.delete(m)
      for(const k of await cache.keys())if(k.url!==url&&new URL(k.url).pathname===new URL(url).pathname)await cache.delete(k)
     }catch{toast('缓存空间不足，本次可在线阅读')}
    }
@@ -86,3 +101,22 @@ document.addEventListener('click',async e=>{
  }catch{toast('资源未保存，请检查联网状态及存储空间')}
  finally{t.disabled=false}
 })
+
+// On a new release only refresh modules which have already been downloaded.
+let updatingVolumes=false
+async function refreshDownloads(){
+ if(!navigator.onLine||window.fullVolumes||!globalThis.caches||updatingVolumes)return
+ updatingVolumes=true
+ try{
+  const c=await caches.open(volCache)
+  const old=await c.keys()
+  for(const m of Object.keys(volumes).map(Number)){
+   const url=volURL(m),path=new URL(url).pathname
+   if(old.some(k=>new URL(k.url).pathname===path&&k.url!==url)&&!await c.match(url)){
+    try{await ensureModule(m)}catch{if($('#space'))toast('部分模块更新失败，请联网重试')}
+   }
+  }
+  if($('#space'))await storageInfo()
+ }catch{}finally{updatingVolumes=false}
+}
+window.addEventListener('online',refreshDownloads)

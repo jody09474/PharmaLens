@@ -1,0 +1,40 @@
+from browser import *
+with site() as url,sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ c=b.new_context(viewport=dict(width=320,height=820),permissions=['clipboard-read','clipboard-write'])
+ t=c.new_page()
+ t.set_default_timeout(14000)
+ errors=[]
+ t.on('pageerror',lambda e:errors.append(e))
+ t.goto(url+'#research',wait_until='networkidle',timeout=60000)
+ t.click('a[href="#program"]')
+ t.click('a[href="#program/r"]')
+ for i in range(1,7):
+  t.click('a[href="#program/'+str(i)+'"]')
+  t.wait_for_selector('#variantAnswer')
+  for lang in ['py','r','xl']:
+   bt=t.locator('[data-action=programSave][data-value="'+lang+'"]')
+   bt.evaluate('el=>el.closest("details").open=true')
+   with t.expect_download() as file:bt.click()
+   value=file.value.path().read_text()
+   assert value.strip()==t.evaluate('([i,k])=>workshops[i-1][k].join("\\n").trim()',[i,lang])
+   assert t.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(i,lang)
+  t.fill('#variantAnswer','99999');t.click('[data-action=variantCheck]')
+  assert '检查' in t.inner_text('#variantResult')
+  t.fill('#variantAnswer',str(t.evaluate('n=>workshops[n].variant',i-1)))
+  t.click('[data-action=variantCheck]');assert '一致' in t.inner_text('#variantResult')
+  t.click('a[href="#program/r"]')
+ t.reload(wait_until='networkidle');t.wait_for_selector('a[href="#program/1"]')
+ assert t.inner_text('main').count('已通过变式')==6
+ t.goto(url+'#study/terms')
+ t.fill('#query','sensitivity')
+ t.wait_for_selector('#terms a[href="#item/unit6_4"]')
+ t.click('#terms a[href="#item/unit6_4"]')
+ t.wait_for_selector('#reader')
+ t.locator('.inline[data-action=word]').first.click()
+ t.wait_for_selector('#popup[open]')
+ assert t.evaluate('dictionary.length>=100')
+ t.click('[data-action=dismiss]')
+ assert not errors,errors
+ print('6 practice units, 18 downloads, persistence, terms and popup OK')
+ b.close()

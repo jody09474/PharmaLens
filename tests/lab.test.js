@@ -19,7 +19,7 @@ test('阈值和 CEAC',()=>{eq(m.compare(0,15000,0,.5,30000).nmb,0);let r=m.psa(1
 test('NNT',()=>{a.equal(B.risk(100,12,100,8).count,25);a.equal(B.risk(100,6,100,3).count,34);a.equal(B.risk(20,0,20,2).ratio,null)})
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path')
 const {all,ctx}=require('../scripts/build.cjs')
-const code=['course','evidence','catalog','library','academy'].map(k=>fs.readFileSync(path.resolve(__dirname,'..',k+'.js'),'utf8')).join('\n')
+const code=['course','evidence','glossary','catalog','library','academy'].map(k=>fs.readFileSync(path.resolve(__dirname,'..',k+'.js'),'utf8')).join('\n')
 const C=vm.runInNewContext(code+'\n;for(const x of editions){const d=raw[x.id];x.body=d.body;x.refs=d.refs;x.questions.forEach((q,j)=>Object.assign(q,d.questions[j]))};({routeMap,editions,questions,lessons,curricula,coachText,levels,mentorModes})',{raw:Object.fromEntries(all.map(x=>[x.id,x]))})
 test('模块包及进度与实际源文件一致',()=>require('node:child_process').execFileSync(process.execPath,['scripts/build.cjs','--check']))
 test('320 项课程路线，前置关系有序且唯一',()=>{
@@ -119,7 +119,7 @@ test('专业课首批及续批复算脚本均正常退出',()=>{
  for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
- const script=['course','evidence','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
+ const script=['course','evidence','glossary','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
  const d=vm.runInNewContext(script+'\n;({summarizeOOP,formulas,progression,milestone,tutorials,closeReads,dictionary,monographs})',{document:{addEventListener(){}}})
  const z=d.summarizeOOP(2010,2023);eq(z.mean,36.145560946428574);eq(z.median,35.82832718);eq(z.diff,-8.62646866)
  a.throws(()=>d.summarizeOOP(2011,2010))
@@ -128,5 +128,17 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  a.equal(d.closeReads.length,3)
  a.ok(d.progression.slice(0,12).every(x=>d.milestone(x).length>0))
  a.ok(d.tutorials.every(t=>d.monographs['unit'+t[4]]))
- a.ok(d.dictionary.every(([n,e,t,i])=>n&&e&&t&&C.lessons[i]))
+ a.ok(d.dictionary.every(([n,e,t,i,u])=>n&&e&&t&&C.lessons[i]&&(!u||d.monographs[u])))
+})
+test('编程实训数据完整性，默认 Python 输出核对',()=>{
+ const exercises=require('../programming.js')
+ a.equal(exercises.length,6)
+ for(const x of exercises){
+  a.ok(ctx.labs[x.lab]&&all.some(t=>t.id===x.lesson))
+  a.equal(x.py.length,x.pyHelp.length)
+  a.equal(x.r.length,x.rHelp.length)
+  a.ok(x.xl.at(-1).includes('=')&&x.xlHelp&&x.issue&&x.question)
+  a.ok(Number.isFinite(x.variant)&&x.variant!==x.answer)
+  eq(Number(require('node:child_process').execFileSync('python3',['-c',x.py.join('\n')],{encoding:'utf8'})),x.answer)
+ }
 })

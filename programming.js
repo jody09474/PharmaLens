@@ -1,0 +1,89 @@
+// Independent worked practicals. All inputs here are simulated.
+const workshops=[
+ {name:'缺失费用与真实零值',unit:'元',lesson:'unit6_2',lab:23,
+ goal:'5 个教学观察值中有一个空缺和一个确认的零费用。只对费用已知者求算术均值，同时保留原始顺序。',question:'将缺失值补录为 40 元，其他数据不变。新的完整均值是多少元？',answer:120,variant:104,
+ rationale:'原有效值之和是 480 元，除以 4 得 120。补录后 520÷5 得 104。以是否缺失作条件，不可用真假判断剔除 0。完整案例只描述已记录者，缺失与费用有关时仍可能有偏差。',
+ py:['cost = [120, None, 0, 210, 150]','valid = [v for v in cost if v is not None]','assert valid','print(sum(valid) / len(valid))'],
+ pyHelp:['None 明确标记没有记录。','列表推导逐个检查，0 也会保留。','全部缺失时停止，避免除零。','sum 求和，len 给出实际分母。'],
+ r:['cost <- c(120, NA, 0, 210, 150)','ok <- !is.na(cost)','stopifnot(any(ok))','mean(cost[ok])'],
+ rHelp:['用 NA 保留原向量长度。','给每个位置生成逻辑标记，感叹号表示取反。','至少有一个 TRUE 才继续。','方括号选出非缺失费用并求均值。'],
+ xl:['cost','120','','0','210','150','=IF(COUNT(A2:A6)>0,AVERAGE(A2:A6),NA())'],xlHelp:'A3 留空，A4 输入数字 0。COUNT 仅计数值单元格，AVERAGE 跳过真正空白，但会保留零。修改 A3 后观察 A7。',issue:'若出现 #N/A，检查是否全空或金额被导入为文本。优先修正类型，不要直接用 0 替代。'},
+ {name:'按治疗组筛选并汇总',unit:'元',lesson:'unit5_5',lab:7,
+ goal:'每行是一条模拟使用记录，列为治疗组、使用数、单位成本。计算 B 组所有记录的总成本。',question:'B 组单价为 60 元的记录由 2 次更正为 5 次。更正后的 B 组总成本为多少元？',answer:300,variant:480,
+ rationale:'逐行先乘数量与单价。B 组有 2×60 和 3×60，合计 300。改动第一条 B 组记录增加 3×60。总成本不是人均成本，重复就诊不能直接当作新增患者。',
+ py:["records = [('A', 1, 50), ('B', 2, 60), ('B', 3, 60), ('A', 4, 50)]",'total = 0','for arm, qty, price in records:',"    if arm == 'B':","        total += qty * price",'print(total)'],
+ pyHelp:['每个元组依次存组别、次数和单价。','循环前将累计金额清零。','循环时按位置拆出三个字段。','只让目标组进入下一行。','将当行费用加到累计值中。','取消缩进，输出最终合计。'],
+ r:['d <- data.frame(arm=c("A","B","B","A"), qty=c(1,2,3,4), price=c(50,60,60,50))','d$cost <- d$qty * d$price','sum(d$cost[d$arm == "B"])'],
+ rHelp:['用数据框让列共享同一行序。','向量按位置相乘，生成成本列。','比较运算筛选 B 组，再求和。'],
+ xl:['arm\tqty\tprice\tcost','A\t1\t50\t=B2*C2','B\t2\t60\t=B3*C3','B\t3\t60\t=B4*C4','A\t4\t50\t=B5*C5','\t\tB total\t=SUMIF(A2:A5,"B",D2:D5)'],xlHelp:'将 D2 的乘法公式向下填充，行号随位置变化。D6 依据 A2 到 A5 的组别汇总同一行 D 列。更改 B3 验证。',issue:'B 组为零时检查文本是否含前后空格。SUMIF 条件范围与求和范围必须逐行对应。'},
+ {name:'查表合并与重复编码检查',unit:'元',lesson:'unit5_6',lab:27,
+ goal:'把两个项目的价格表与三条服务量记录按项目编码连接，计算全部费用。价格表中的编码必须唯一。',question:'价格表中咨询费由 50 改为 65 元，检验费不变。费用合计变为多少元？',answer:260,variant:320,
+ rationale:'咨询共 4 次，检验 2 次。原费用 4×50＋2×30＝260。更正后只增加 4×15。一个编码连接多个单价将成倍放大资源量，需要先选定年份与规格。',
+ py:["prices = [('visit', 50), ('test', 30)]","use = [('visit', 1), ('test', 2), ('visit', 3)]",'lookup = dict(prices)','assert len(lookup) == len(prices)','print(sum(lookup[k] * n for k, n in use))'],
+ pyHelp:['构造编码和价格对。','服务记录允许同一编码反复出现。','将编码映射到单价。','重复键会被覆盖，所以比较转换前后的长度。','查单价、乘数量并求和，未知键将抛出 KeyError。'],
+ r:['p <- c(visit=50, test=30)','k <- c("visit","test","visit")','n <- c(1,2,3)','stopifnot(!anyDuplicated(names(p)), all(k %in% names(p)))','sum(p[k]*n)'],
+ rHelp:['为单价向量的元素命名。','保留项目编码的实际顺序。','数量位置与编码一一对应。','检查价表键唯一、所有服务均可连接。','按名称索引取价，然后逐行乘数量。'],
+ xl:['item\tprice\tcode\tqty\tcost','visit\t50\tvisit\t1\t=IF(COUNTIF($A$2:$A$3,C2)=1,INDEX($B$2:$B$3,MATCH(C2,$A$2:$A$3,0))*D2,NA())','test\t30\ttest\t2\t=IF(COUNTIF($A$2:$A$3,C3)=1,INDEX($B$2:$B$3,MATCH(C3,$A$2:$A$3,0))*D3,NA())','\t\tvisit\t3\t=IF(COUNTIF($A$2:$A$3,C4)=1,INDEX($B$2:$B$3,MATCH(C4,$A$2:$A$3,0))*D4,NA())','\t\t\tTotal\t=SUM(E2:E4)'],xlHelp:'用 $ 锁住 A、B 两列价格表。COUNTIF 要求恰好一个匹配，MATCH 的 0 表示精确匹配，INDEX 取单价。改 B2 看 E5。',issue:'若编码重复或缺失，先修正来源表。不能把查无结果当免费，也不能简单去掉所有重复服务行。'},
+ {name:'期末现金流贴现',unit:'元',lesson:'unit5_10',lab:17,
+ goal:'现在支付 500 元，第 1 年末支付 1,100 元，第 2 年末支付 1,210 元。年贴现率暂设 10%，求基准时点总现值。',question:'贴现率改为 0，保持三笔现金流不变，现值是多少元？',answer:2500,variant:2810,
+ rationale:'初始支出无须贴现，后两笔分别除以 1.1 和 1.21，均还原为 1000 元。零贴现时各期因子皆为一。此处利率为演示，不能代替研究指定的参考标准。',
+ py:['cash = [500, 1100, 1210]','rate = 0.10','pv = [v/(1+rate)**t for t,v in enumerate(cash)]','print(round(sum(pv), 2))'],
+ pyHelp:['按发生次序存现金流。','10% 写成小数。','enumerate 从 0 编号，双星号是乘方。','在求和后再对显示值四舍五入。'],
+ r:['cash <- c(500,1100,1210)','rate <- .10','t <- seq_along(cash)-1','sum(cash/(1+rate)^t)'],
+ rHelp:['第一项就是现在的支出。','利率与时间步长均按年。','R 默认从 1 编号，减去 1 对齐起点。','向量化计算现值并求和。'],
+ xl:['year\tcash\trate\tPV','0\t500\t0.1\t=B2/(1+$C$2)^A2','1\t1100\t\t=B3/(1+$C$2)^A3','2\t1210\t\t=B4/(1+$C$2)^A4','\t\tTotal\t=SUM(D2:D4)'],xlHelp:'年序 A 列与现金流 B 列为相对引用。利率绝对引用 $C$2。把 C2 改为 0，检查 D5。',issue:'若三笔现金流都被多贴现一年，检查期初是否从零编号。用 NPV 函数时应将当前支出在函数外单独加回。'},
+ {name:'决策树的概率加权',unit:'元',lesson:'unit7_4',lab:2,
+ goal:'一次决策有三条互斥且穷尽的路径，概率分别为 0.6、0.3、0.1，路径总成本为 200、800、2400 元。求期望成本。',question:'将第一条路径的 0.1 概率转给第三条路径，第二条路径不动。新期望成本是多少元？',answer:600,variant:820,
+ rationale:'将每条互斥路径的费用乘到达概率，三项为 120、240 和 240 元。概率转移带来的变化是 0.1×(2400−200)＝220 元。路径费用若已经包括共同起点费用，不应再次加上。',
+ py:['p = [0.6, 0.3, 0.1]','cost = [200, 800, 2400]','assert len(p)==len(cost) and min(p)>=0 and abs(sum(p)-1)<1e-9','print(sum(w*c for w,c in zip(p,cost)))'],
+ pyHelp:['按临床路径排序概率。','费用采用相同顺序。','检查数组等长、概率非负且总和接近一。','zip 按位置组合，再累加各贡献。'],
+ r:['p <- c(.6,.3,.1)','cost <- c(200,800,2400)','stopifnot(length(p)==length(cost),all(p>=0),abs(sum(p)-1)<1e-9)','sum(p*cost)'],
+ rHelp:['录入概率向量。','录入每条路径的总成本。','防止长度不等时 R 对短向量循环使用。','先逐项相乘再求和。'],
+ xl:['probability\tcost','0.6\t200','0.3\t800','0.1\t2400','Expected\t=IF(AND(MIN(A2:A4)>=0,ABS(SUM(A2:A4)-1)<0.000000001),SUMPRODUCT(A2:A4,B2:B4),NA())'],xlHelp:'SUMPRODUCT 直接计算点积。IF 在概率和异常或概率为负时拒绝计算。把 A2、A4 改为 0.5 和 0.2。',issue:'只改一项会破坏概率约束。若表中包含子节点的条件概率，应先还原联合路径概率。'},
+ {name:'两周期队列追踪',unit:'人',lesson:'unit7_9',lab:28,
+ goal:'1000 人起始均存活，周期死亡概率固定为 0.2，死亡吸收且没有新入组。计算两个周期后的预计存活人数。',question:'若死亡概率降为 0.1，周期数与起始人数不变，期末预计存活多少人？',answer:640,variant:810,
+ rationale:'第一个周期存活 800 人，第二个周期开始的风险集已变成 800 人。重复乘 0.8 后存活 640 人。新情景存活 1000×0.9²＝810 人。这是期望队列，通常不应逐周期取整。',
+ py:['alive, dead = 1000, 0','p = .2','for cycle in range(2):','    flow = alive*p','    alive, dead = alive-flow, dead+flow','    assert abs(alive+dead-1000)<1e-8','print(alive)'],
+ pyHelp:['设定期初状态。','使用每周期死亡概率。','执行两次状态更新。','用更新前的风险集求转移量。','同一个流量从存活中扣除，加入死亡。','检查队列总人数。','在循环结束后读取存活。'],
+ r:['state <- c(1000,0)','p <- .2','P <- matrix(c(1-p,p,0,1),nrow=2,byrow=TRUE)','for(i in 1:2) state <- state %*% P','stopifnot(abs(sum(state)-1000)<1e-8)','as.numeric(state[1])'],
+ rHelp:['顺序为存活、死亡。','概率按周期确定。','按行填充转移矩阵，死亡行是零和一。','行向量右乘矩阵两次。','检查两种状态的合计。','返回第一状态的单一数值。'],
+ xl:['cycle\talive\tdead\tdeath probability\ttotal','0\t1000\t0\t0.2\t=B2+C2','1\t=B2*(1-$D$2)\t=C2+B2*$D$2\t\t=B3+C3','2\t=B3*(1-$D$2)\t=C3+B3*$D$2\t\t=B4+C4','result\t=B4'],xlHelp:'每行只引用上一行的状态。D2 固定，E 列每期必须保持 1000。把 D2 改为 0.1 观察最后一行。',issue:'若总数减少，检查死亡列是否忘了加上以前已死亡的人数。禁止在同一行循环引用。'}
+]
+const programLanguages={py:'Python',r:'R',xl:'Excel'}
+function programView(){
+ const no=Number(id)-1,x=workshops[no]
+ const header=title('编程与数据分析',actionLink('research','科研训练'))+tabsHTML([['program','三种实现'],['program/py','Python'],['program/r','R 语言'],['program/xl','Excel'],['research/code','ICER 复算'],['project','公开数据']],'program'+(id?'/'+id:''))
+ if(!x){
+  const lang=Object.hasOwn(programLanguages,id)?programLanguages[id]:''
+  return '<div class="narrow">'+header+panel('<h2>用同一组数据核对结果</h2><p>每个实操包含 Python、R 与 Excel 三种实现。建议先手算，再在电脑运行所选路线，最后修改输入并核对。手机可以看步骤、答题和下载。网页只校验结果，不运行你输入的代码。</p><small>教学模拟数据 · 不用于真实支付或患者决策</small>'+workshops.map((v,i)=>row('program/'+(i+1),(i+1)+'　'+v.name,(lang||'对照三种实现')+' · '+(me.bookmarks['lpractice'+i]?'已通过变式':'待练习'))).join(''))+'</div>'
+ }
+ const selected=Object.hasOwn(programLanguages,me.bookmarks.lsoftware)?me.bookmarks.lsoftware:'py'
+ return '<div class="narrow">'+header+panel('<small>实操 '+(no+1)+' / '+workshops.length+'　·　教学模拟</small><h2>'+x.name+'</h2><p>'+esc(x.goal)+'</p><div class="inset">默认结果　'+x.answer+' '+x.unit+'</div>'+
+ Object.entries(programLanguages).map(([key,n])=>{
+  const code=x[key].join('\n')
+  const help=key==='xl'?'<p>将下载的 TSV 用制表符分列导入，从 A1 开始，启用公式解析。也可把下方内容复制到空表 A1。</p><p>'+esc(x.xlHelp)+'</p>':
+   '<p>'+(key==='py'?'在电脑安装 Python 3 后，将下载文件放到工作目录。打开该目录的终端，执行 python practice'+(no+1)+'.py。':'安装 R 后在 R 控制台切换至文件所在目录，执行 source("practice'+(no+1)+'.R", echo=TRUE)。')+'</p><ol>'+x[key+'Help'].map((v,j)=>'<li><code>'+esc(x[key][j])+'</code><p>'+esc(v)+'</p></li>').join('')+'</ol>'
+  return '<details '+(key===selected?'open':'')+'><summary>'+n+' · 展开步骤</summary><pre>'+esc(code)+'</pre><div class="actions">'+btn('programSave','下载文件','','',key)+btn('programCopy','复制','','',key)+'</div>'+help+'</details>'
+ }).join('')+'<p><strong>排查错误</strong>　'+esc(x.issue)+'</p><h3>更换参数，再跑一次</h3><label>'+esc(x.question)+'<input type="number" id="variantAnswer" step="any" inputmode="decimal"></label>'+btn('variantCheck','核对答案','primary')+'<p id="variantResult" role="status"></p><details><summary>查看计算思路</summary><p>'+esc(x.rationale)+'</p></details>'+row('item/'+x.lesson,'关联课程',monographs[x.lesson].title)+row('lab/'+x.lab,'延伸实验',labs[x.lab][0])+(no+1<workshops.length?row('program/'+(no+2),'下一项',workshops[no+1].name):row('project','接着分析真实公开数据')))+'</div>'
+}
+if(typeof document!=='undefined')document.addEventListener('click',async e=>{
+ const target=e.target.closest('a,button');if(!target)return
+ const key=target.dataset.value,act=target.dataset.action
+ if(target.hash?.startsWith('#program/')){
+  const k=target.hash.split('/')[1]
+  if(Object.hasOwn(programLanguages,k)){me.bookmarks.lsoftware=k;persist()}
+ }
+ if(route!=='program')return
+ const n=Number(id)-1,x=workshops[n]
+ if(!x)return
+ if(act==='variantCheck'){
+  const pass=Math.abs($('#variantAnswer').valueAsNumber-x.variant)<1e-7
+  $('#variantResult').textContent=pass?'复算一致。'+x.rationale:'请检查改动后的参数和单位。'+x.issue
+  if(pass){me.bookmarks['lpractice'+n]=cnDay();persist()}
+ }
+ if(!Object.hasOwn(programLanguages,key))return
+ const code=x[key].join('\n')
+ if(act==='programSave')downloadText('practice'+(n+1)+'.'+({py:'py',r:'R',xl:'tsv'})[key],code+'\n')
+ if(act==='programCopy')try{await navigator.clipboard.writeText(code);toast('已复制')}catch{toast('请长按代码手动复制')}
+})
+if(typeof module!=='undefined')module.exports=workshops

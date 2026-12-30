@@ -248,7 +248,7 @@ function study(){
 function terms(){
  let q=(filters.query||'').toLowerCase()
  const all=dictionary.filter(line=>line.join(' ').toLowerCase().includes(q))
- $('#terms').innerHTML=all.map(([n,en,def,i])=>panel('<h3>'+esc(n)+'</h3><small>'+esc(en)+'</small><p>'+esc(def)+'</p>'+chips([i?'<a href="#item/l'+(i-1)+'">前置 · '+esc(lessons[i-1].title)+'</a>':'','<a href="#item/l'+i+'">学习本课</a>','<a href="#search/'+encodeURIComponent(n.split(' ')[0])+'">关联资料</a>']))).join('')||empty('尚无该词条')
+ $('#terms').innerHTML=all.map(([n,en,def,i,unit])=>panel('<h3>'+esc(n)+'</h3><small>'+esc(en)+'</small><p>'+esc(def)+'</p>'+chips([unit?actionLink('item/'+unit,'关联长课'):'',i?'<a href="#item/l'+(i-1)+'">前置 · '+esc(lessons[i-1].title)+'</a>':'','<a href="#item/l'+i+'">学习本课</a>','<a href="#search/'+encodeURIComponent(n.split(' ')[0])+'">关联资料</a>']))).join('')||empty('尚无该词条')
 }
 function lab(){
  const [name,lesson,names,values,,note]=labs[id]||labs[0]
@@ -305,8 +305,9 @@ function draw(top=true){
  if(route==='item')target=({'政策':'daily','行业':'daily','论文':'research','课程':'academy','选题':'research'})[current()?.kind]
  if(['academy','study','lab','formula','experiments','path','prep','deck','practice'].includes(route))target='academy'
  if(['offline','diagnose'].includes(route))target='mine'
- if(['project','papers'].includes(route))target='research'
+ if(['project','papers','program'].includes(route))target='research'
  nav.innerHTML=routes.map(([path,label,ico])=>`<a href="#${path}" ${path===target?'class="active" aria-current="page"':''}>${icon(ico)}${label}</a>`).join('')
+ if(route==='item'&&current()?.keys&&current().body)persistPreview(current().m)
  if(route==='item'&&current()?.keys&&!current().body){
    const selected=id
    main.innerHTML=panel('<p id="pendingCourse">正在读取课程与练习…</p>')
@@ -325,7 +326,7 @@ function draw(top=true){
  if($('#reader'))setReader(top)
  notice()
 }
-const views={offline:downloadable,path:pathView,diagnose:diagnoseView,prep:bridgeView,formula:()=>formulaBook(),papers:()=>guidedPapers(),project:()=>projectView(),academy,daily:dailyStudy,practice,deck,progress:progressView,experiments:labIndex,research,home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
+const views={program:programView,offline:downloadable,path:pathView,diagnose:diagnoseView,prep:bridgeView,formula:()=>formulaBook(),papers:()=>guidedPapers(),project:()=>projectView(),academy,daily:dailyStudy,practice,deck,progress:progressView,experiments:labIndex,research,home,find:browse,paper:browse,search:browse,item:()=>detail(current()),study,mine,lab,sources,archive:archives,journals}
 const filterCache=new Map()
 let previous='',depth=0
 function navigate(){
@@ -431,5 +432,6 @@ async function start(){
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(controlled)reg.update().catch(()=>{})}).catch(()=>toast('未能启用离线缓存，请检查网络'))
  }
  if(cached)refresh()
+ refreshDownloads()
 }
 start()

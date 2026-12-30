@@ -63,8 +63,8 @@
    "N": 200
   },
   "questions": 632,
-  "hanzi": 131469,
-  "dictionary": 50,
+  "hanzi": 132326,
+  "dictionary": 100,
   "labs": 41
  },
  "rows": [
@@ -236,9 +236,9 @@
     "l3",
     "l9"
    ],
-   "hanzi": 2164,
+   "hanzi": 2370,
    "questions": 10,
-   "references": 2,
+   "references": 3,
    "lab": 18,
    "status": "已入库",
    "math": "已测关联实验，正文未独立双审",
@@ -246,7 +246,7 @@
     "已核读摘要",
     "已核读公开资料相关章节"
    ],
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "todo": "未完成专家审稿"
   },
   {
@@ -1465,16 +1465,17 @@
     "l5",
     "l7"
    ],
-   "hanzi": 2069,
+   "hanzi": 2296,
    "questions": 10,
-   "references": 2,
+   "references": 3,
    "lab": 11,
    "status": "已入库",
    "math": "已测关联实验，正文未独立双审",
    "evidence": [
-    "已核读公开资料相关章节"
+    "已核读公开资料相关章节",
+    "已核读工作论文摘要"
    ],
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "todo": "未完成专家审稿"
   },
   {
@@ -3510,9 +3511,9 @@
     "unit1_7",
     "l10"
    ],
-   "hanzi": 2036,
+   "hanzi": 2234,
    "questions": 10,
-   "references": 2,
+   "references": 3,
    "lab": 21,
    "status": "已入库",
    "math": "已测关联实验，正文未独立双审",
@@ -3520,7 +3521,7 @@
     "已核读公开资料相关章节",
     "已核读摘要"
    ],
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "todo": "未完成专家审稿"
   },
   {
@@ -5150,16 +5151,16 @@
     "l27",
     "unit1_7"
    ],
-   "hanzi": 2169,
+   "hanzi": 2395,
    "questions": 10,
-   "references": 2,
+   "references": 3,
    "lab": 18,
    "status": "已入库",
    "math": "已测关联实验，正文未独立双审",
    "evidence": [
     "已核读摘要"
    ],
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "todo": "未完成专家审稿"
   },
   {

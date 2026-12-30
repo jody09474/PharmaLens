@@ -105,8 +105,8 @@ document.addEventListener('click',e=>{
  }
  case 'source':dialogs('引用范围',cite(current().refs[+k],+k));break
  case 'word':{
-  const [n,en,d,i]=dictionary[+k]
-  dialogs(n,'<small>'+esc(en)+'</small><p>'+esc(d)+'</p>'+actionLink('deck/'+k,'抽认卡')+actionLink('item/l'+i,'关联短课'));break
+  const [n,en,d,i,unit]=dictionary[+k]
+  dialogs(n,'<small>'+esc(en)+'</small><p>'+esc(d)+'</p>'+actionLink('deck/'+k,'抽认卡')+actionLink('item/l'+i,'关联短课')+(unit?actionLink('item/'+unit,'长课详解'):''));break
  }
  case 'zoomPlot':dialogs('实验结果','<div class="wide enlarged">'+$('#output').innerHTML+'</div>');break
  case 'exportLab':{

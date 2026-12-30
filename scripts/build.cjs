@@ -38,7 +38,7 @@ const supplements={}
 function extend(k,q){supplements['unit'+k]=lines(q)}
 const selected=['foundation','statistics','economics','extensions',...(fs.existsSync('content')?fs.readdirSync('content'):[]).filter(k=>k.endsWith('.js')).map(k=>'content/'+k.slice(0,-3))].filter(x=>fs.existsSync(x+'.js')&&!process.argv.includes('--draft')||x==='extensions'&&fs.existsSync(x+'.js'))
 const load=x=>read(x+'.js')
-const src=['catalog','course','evidence','math','labs','advanced','texts','studies',...selected].filter(n=>fs.existsSync(n+'.js')).map(load).join('\n')
+const src=['catalog','course','evidence','glossary','math','labs','advanced','texts','studies',...selected].filter(n=>fs.existsSync(n+'.js')).map(load).join('\n')
 const ctx=vm.runInNewContext(src+'\n;({monographs,routeMap,curricula,lessons,dictionary,levels,labs})',{chapter,extend})
 const {monographs,routeMap,lessons,curricula,levels,dictionary,labs}=ctx
 const older=JSON.parse(read('references.json'))
@@ -48,6 +48,13 @@ for(const x of Object.values(monographs)){
   const [d,t,s,name]=older[u]||['未注明',x.title,'待核实']
   return [name||n,u,d,t,s,'2026-12-27']
  })
+}
+const annotations=JSON.parse(read('reading-notes.json'))
+for(const [id,r] of Object.entries(annotations)){
+ const x=monographs[id]
+ assert(x&&x.refs.length===2&&r.text.includes('[3]'))
+ x.body+='\n#'+r.name+'\n'+r.text
+ x.refs.push(r.reference)
 }
 for(const [id,x] of Object.entries(updates)){
  const a=routeMap.find(y=>y.id===id)
@@ -82,7 +89,7 @@ for(const x of all){
  }
  parts[id]=grams
  assert(clean.length>=2000,id+' '+clean.length);assert(qs.length>=10||process.argv.includes('--draft'),id+' '+qs.length)
- assert(refs.length>=2&&new Set(refs.map(r=>r[1])).size===refs.length,id+' refs')
+ assert(refs.length>=3&&new Set(refs.map(r=>r[1])).size===refs.length,id+' refs')
  for(let ref of refs){
   assert(ref.length===6&&ref.every(v=>typeof v==='string'&&v.trim())&&new URL(ref[1]).protocol==='https:',id+' '+ref)
  }
@@ -103,7 +110,7 @@ for(let m in bundles){
 }
 const rows=routeMap.map(({id,title,m,n,pre})=>{
  const x=monographs[id]
- return {id,title,module:m,sequence:n,catalogPre:pre,links:x?.base||[],hanzi:metadata[id]?.count||0,questions:x?.questions.length||0,references:x?.refs.length||0,lab:x?.lab??null,status:x?'已入库':'目录',math:x?'已测关联实验，正文未独立双审':'待编写',evidence:x?[...new Set(x.refs.map(r=>r[4]))]:[],updated:x?reviewed(id.slice(4)):null,todo:x?'未完成专家审稿':'编写正文及独立题，验证引用、计算和实验'}
+ return {id,title,module:m,sequence:n,catalogPre:pre,links:x?.base||[],hanzi:metadata[id]?.count||0,questions:x?.questions.length||0,references:x?.refs.length||0,lab:x?.lab??null,status:x?'已入库':'目录',math:x?'已测关联实验，正文未独立双审':'待编写',evidence:x?[...new Set(x.refs.map(r=>r[4]))]:[],updated:x?(annotations[id]?date:reviewed(id.slice(4))):null,todo:x?'未完成专家审稿':'编写正文及独立题，验证引用、计算和实验'}
 })
 const summary={date,planned:rows.length,released:all.length,percent:+(100*all.length/rows.length).toFixed(2),modules:curricula.map((m,i)=>[m.name,all.filter(x=>x.m===i+1).length,m.items.length]),types,questions:Object.values(types).reduce((a,b)=>a+b),hanzi:rows.reduce((n,r)=>n+r.hanzi,0),dictionary:dictionary.length,labs:labs.length}
 const manifest='const monographs='+JSON.stringify(metadata)+'\nconst volumes='+JSON.stringify(versions)+'\n'

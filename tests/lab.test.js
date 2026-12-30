@@ -116,7 +116,7 @@ test('逐项独立复算旧课增加的19道计算题',()=>{
 })
 test('专业课首批及续批复算脚本均正常退出',()=>{
  const {execFileSync}=require('node:child_process')
- for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck','marketcheck','affairscheck','burdencheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  const script=['course','evidence','glossary','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
@@ -126,7 +126,18 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  for(let x of d.formulas){a.ok(ctx.labs[x.lab]);a.ok([...C.lessons,...all].some(v=>v.id===x.course),x.name)}
  a.equal(new Set(d.formulas.map(t=>t.id)).size,20)
  a.equal(d.closeReads.length,3)
- a.ok(d.progression.slice(0,12).every(x=>d.milestone(x).length>0))
+ const visited=new Set()
+ for(const step of d.progression){
+  const entries=d.milestone(step)
+  if(step[3]!=='project')a.ok(entries.length>0)
+  a.ok(['project','papers','prep/0'].includes(step[3])||ctx.labs[+step[3].split('/')[1]],step[0])
+  for(const x of entries){
+   a.ok(!visited.has(x.id),'路径重复 '+x.id)
+   for(const pre of x.base.filter(k=>k.startsWith('unit')))a.ok(visited.has(pre),x.id+' 应在 '+pre+' 之后学习')
+   visited.add(x.id)
+  }
+ }
+ a.equal(visited.size,all.length,'主线缺课')
  a.ok(d.tutorials.every(t=>d.monographs['unit'+t[4]]))
  a.ok(d.dictionary.every(([n,e,t,i,u])=>n&&e&&t&&C.lessons[i]&&(!u||d.monographs[u])))
 })

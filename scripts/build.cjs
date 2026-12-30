@@ -4,7 +4,7 @@ process.chdir(path.resolve(__dirname,'..'))
 const read=f=>fs.readFileSync(f,'utf8')
 const date='2026-12-30'
 // Dates apply to source review. Rebuilding a release must not mark older material as newly read.
-const newIds=new Set('1_10 1_11 1_12 1_13 5_7 5_8 5_9 5_16 6_12 6_13 6_14 6_15 5_2 5_4 5_5 5_6 7_5 7_6 7_7 7_9 8_1 8_7 8_9 8_10 10_2 10_3 10_4 10_5'.split(' '))
+const newIds=new Set('2_1 2_2 2_3 2_4 3_6 3_7 3_8 3_10 4_3 4_4 4_5 4_6 1_10 1_11 1_12 1_13 5_7 5_8 5_9 5_16 6_12 6_13 6_14 6_15 5_2 5_4 5_5 5_6 7_5 7_6 7_7 7_9 8_1 8_7 8_9 8_10 10_2 10_3 10_4 10_5'.split(' '))
 const reviewed=k=>newIds.has(k)?'2026-12-30':'2026-12-29'
 function parse(q) {
  const [type,question,...tail]=q

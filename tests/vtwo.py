@@ -25,10 +25,25 @@ with site() as url,sync_playwright() as pw:
     p.set_viewport_size(dict(width=360,height=816))
     go('academy');p.fill('#courseText','ICER');assert p.locator('#published a').count()>=1
     p.fill('#courseText','');p.select_option('#module',index=5);assert p.locator('#published a').count()>=2
-    for course in p.evaluate("editions.map(x=>x.id).concat(['l3'])"):
+    go('path')
+    order=p.evaluate("learningOrder().map(x=>x.id)")
+    assert len(set(order))==len(order)==p.evaluate('editions.length')
+    steps=p.locator('details').filter(has_text="课程清单与进度")
+    assert steps.count()==p.evaluate('progression.filter(a=>a[2]).length')
+    assert steps.locator('a').evaluate_all("els=>els.map(e=>e.hash.split('/')[1])")==order
+    steps.nth(2).locator('summary').click()
+    steps.nth(2).locator('a').first.click()
+    p.wait_for_selector('#reader')
+    assert p.evaluate('id')==p.evaluate('milestone(progression[2])[0].id')
+    for i,course in enumerate(order+['l3']):
         go('item/'+course)
         if course!='l3':
             assert p.locator('.problem').count()>=10
+            for offset,label in [(1,'下一课'),(-1,'上一课')]:
+                link=p.locator('a.row').filter(has_text=label)
+                if 0<=i+offset<len(order):
+                    assert link.first.get_attribute('href')=='#item/'+order[i+offset],course
+                else:assert not link.count(),course
             assert p.locator('.lessonSection').count()==p.locator('[data-action=heading]').count()
             assert p.locator('article a[href^="#lab/"]').count()>=1
         p.click('#mentor summary')

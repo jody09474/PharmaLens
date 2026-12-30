@@ -150,3 +150,42 @@ test('每日学习只匹配原题名或病种，去掉重复推荐',()=>{
  a.equal(suggest({title:'医保挂网政策'},[])[0].id,'unit3_9')
  a.equal(suggest({title:'General update',tags:['price']},[]).length,0)
 })
+test('双方案项目同独立几何级数及 Python 逐周期输出一致',()=>{
+ const code=fs.readFileSync('project.js','utf8')
+ const {cohortProject,cohortPY}=vm.runInNewContext(code+'\n;({cohortProject,cohortPY})',{Methods:M,document:{addEventListener(){}}})
+ const exp=(p,r,t)=>(1-p/2)/Math.sqrt(1+r)*(1-((1-p)/(1+r))**t)/(1-(1-p)/(1+r))
+ for(const [p,fee,n,r,w] of [[.14,300,10,.03,10000],[.1,0,2,0,12000],[.2,300,10,.03,1],[1,500,10,.1,30000]]){
+  const z=cohortProject(p,fee,n,r,w),ea=exp(.2,r,n),eb=exp(p,r,n)
+  eq(z.dc,eb*(1500+fee)-ea*1500);eq(z.dq,(eb-ea)*.75)
+  eq(z.inmb,w*(eb-ea)*.75-z.dc)
+  if(z.limit>=0)eq(cohortProject(p,z.limit,n,r,w).inmb,0)
+ }
+ a.throws(()=>cohortProject(1.1));a.throws(()=>cohortProject(.5,NaN));a.equal(cohortProject(.2).ratio,null)
+ const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pl-model-'))
+ try{
+ const output=require('node:child_process').execFileSync('python3',['-c',cohortPY],{cwd:tmp,encoding:'utf8'})
+ const cases=[cohortProject(),cohortProject(.14,300,5),cohortProject(.14,300,10,0),cohortProject(.2)]
+ output.trim().split('\n').forEach((s,i)=>{
+ const parts=JSON.parse(s.slice(s.indexOf('(')).replace('(','[').replace(')',']').replace('None','null'))
+ const z=cases[i]
+ eq(parts[0],z.dc);eq(parts[1],z.dq);if(z.ratio!=null)eq(parts[2],z.ratio);else a.equal(parts[2],null);eq(parts[3],z.inmb)
+ })
+ const rows=fs.readFileSync(path.join(tmp,'cycles.csv'),'utf8').trim().split(/\r?\n/).slice(1)
+ a.equal(rows.length,20)
+ rows.forEach(r=>{
+ const [arm,year,start,alive,dead,cost,qaly]=r.split(','),z=cases[0][arm.toLowerCase()][year-1]
+ eq(+start,z[1]);eq(+alive,z[2]);eq(+dead,z[3]);eq(+cost,z[7]);eq(+qaly,z[8])
+ })
+ }finally{fs.rmSync(tmp,{recursive:true})}
+})
+test('Beta、Gamma 与对数正态分布函数的已知值及边界',()=>{
+ eq(M.beta(1,1).cdf(.3),.3);eq(M.beta(2,3).cdf(.5),.6875);eq(M.beta(5,5).cdf(1),1)
+ eq(M.gamma(1,500).cdf(500),1-Math.exp(-1));eq(M.gamma(2,500).cdf(1000),1-3*Math.exp(-2))
+ eq(M.lognormal(0,1).cdf(1),.5);eq(M.lognormal(2,.5).mean,Math.exp(2.125))
+ a.throws(()=>M.beta(.5,1));a.throws(()=>M.gamma(2,-2));a.throws(()=>M.lognormal(0,0))
+})
+test('Cox 模型预测、锐断点局部均值与工具变量边界',()=>{
+ eq(M.cox(.64,Math.log(.5),1).survival,.8);eq(M.cox(.7,0,10).survival,.7);a.throws(()=>M.cox(1.01,0,1))
+ const d=M.discontinuity(100,85,2,1,10);eq(d.tau,-15);eq(d.naive,0);a.throws(()=>M.discontinuity(1,0,1,1,-1))
+ eq(M.wald(.25,.55,12,15).estimate,10);a.throws(()=>M.wald(.25,.25,12,15))
+})

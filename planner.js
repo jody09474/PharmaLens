@@ -26,7 +26,7 @@ function pathView(){
  const target=['lab/19','prep/0','lab/27','lab/21','lab/20','lab/17','lab/0','lab/2','lab/28','lab/39','lab/36','papers','project'][i]
  return panel('<small>第 '+(i+1)+' 步</small><h2>'+a[0]+'</h2><p>'+a[1]+'</p>'+entries.map(jump).join('')+
  (!entries.length&&i===9?row('item/l24','先修短课 · 敏感性分析'):'')+
- (i===12?row('program','先用三种工具复算六个案例','Python · R · Excel'):'' )+row(target,i===12?'公开卫生支出数据 · 下载与复算':i===11?'对照论文原文精读':i===1?'补习分数和比例':'实操 · '+labs[+target.split('/')[1]][0]))
+ (i===12?row('program','先用三种工具复算六个案例','Python · R · Excel')+row('project/model','双方案成本效用复算','C 类，模拟队列'):'' )+row(target,i===12?'公开卫生支出数据 · 下载与复算':i===11?'对照论文原文精读':i===1?'补习分数和比例':'实操 · '+labs[+target.split('/')[1]][0]))
  }).join('')+'</div>'
 }
 const energy=['正常学习','精力充足','比较疲惫','今天只想学一点','考试突击','科研任务优先']

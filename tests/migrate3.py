@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         print('New worker activated',p.evaluate('caches.keys()'))
         p.reload(wait_until='networkidle',timeout=60000)
         p.wait_for_selector('#mentor',state='attached')
-        assert p.evaluate('editions.length>=44&&labs.length===41')
+        assert p.evaluate('editions.length>=44&&labs.length===47')
         assert p.evaluate('read("academy")')==old
         after=p.evaluate('me')
         assert all(after[k]==v for k,v in old.items() if k!='schema')

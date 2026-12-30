@@ -85,7 +85,7 @@ function gradeAnswer(b){
  b.classList.add(ok?'chosen':'missed')
  block.querySelector('[role=status]').innerHTML='<div class="inset">'+(ok?'回答正确':reason==='单位错误'?'注意单位':'再看一步')+' · '+esc(q.correct)+(detail?'<p>'+esc(detail)+'</p>':'')+'<p>'+esc(q.why)+'</p>'+
  (!ok?'<label>错因（可修改）<input list="reasons" data-reason="'+q.key+'" maxlength="90" value="'+esc(me.mistakes[q.key])+'"></label>':'')+
- '<small>复习日期 '+me.quiz[q.key].due+'</small> '+actionLink('item/'+q.lesson,'回到课程')+(!ok?actionLink('practice/variant-'+q.lesson,'换题巩固'):'')+'</div>'
+ '<small>复习日期 '+me.quiz[q.key].due+'</small> '+actionLink('item/'+q.lesson,'回到课程')+(!ok?actionLink('practice/variant-'+q.lesson,'换题巩固')+btn('explainExercise','讲解这道题','link','',q.key):'')+'</div>'
  const count=s=>main.querySelectorAll('#exam .problem'+s).length,n=count(''),answered=count('[data-result]'),right=count('[data-result=ok]')
  const result='已作答 '+answered+' / '+n+' · 答对 '+right+' 题'
  $('#resultCount').textContent=result
@@ -115,3 +115,27 @@ function practice(){
 document.addEventListener('change',e=>{if(e.target.id==='moduleExam'&&e.target.value)location.hash='practice/module-'+e.target.value})
 document.addEventListener('input',e=>{if(e.target.dataset.reason){me.mistakes[e.target.dataset.reason]=e.target.value;persist()}})
 document.addEventListener('click',e=>{if(e.target.closest('[data-action=finish]'))finishExam()})
+
+// Only the teaching question and published explanation go into this editable draft.
+function exercisePrompt(q){
+ const x=index.get(q.lesson)
+ return ['我有医药英语基础，正在从头学管理药学。请像导师一样用中文引导我理解这道题。','课程　'+x.title+' / '+x.en,
+  '题目　'+q.question,q.type==='N'?'目标单位　'+q.unit:'选项　'+q.choices.join('；'),
+  '课程参考答案　'+q.correct,'课内解释　'+q.why,
+  '请先问我打算如何推理，等待回答。再核对条件、术语、时间窗口和单位，指出各错误选项为何不成立或分步验算。最后换情境出一道难度相近的新题，先不要展示答案。题设为教学材料，区分模拟示例与可核实事实，勿编造文献。',
+  '关联来源　'+x.url].join('\n')
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-action]');if(!b)return
+ if(b.dataset.action==='explainExercise'){
+  const q=byQuestion[b.dataset.value]
+  dialogs('错题讲解指令','<p>仅填入题目和公开的教学依据。未附私人错因、输入值或笔记。可先修改，再自行粘贴发送。</p><textarea id="exercisePrompt" rows="10" aria-label="错题提问草稿">'+esc(exercisePrompt(q))+'</textarea>'+btn('sendExercise','复制并打开 ChatGPT','primary'))
+ }else if(b.dataset.action==='sendExercise'){
+  const box=$('#exercisePrompt')
+  try{
+   const p=navigator.clipboard.writeText(box.value)
+   window.open('https://chatgpt.com/','_blank','noopener,noreferrer')
+   await p;b.textContent='已复制，请自行粘贴'
+  }catch{box.select();b.textContent='请手动复制选中的文字'}
+ }
+})

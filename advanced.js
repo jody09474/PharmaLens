@@ -178,3 +178,86 @@ if(typeof labs!=='undefined'){
  },'仅为同品规教学情境，价格与用量独立，非医保部门测算或谈判算法。']
  )
 }
+
+// Simple, explicitly bounded teaching distributions and identification examples.
+const PracticeMath=(()=>{
+ function expect(b,msg){if(!b)throw Error(msg)}
+ function shape(n){expect(Number.isInteger(n)&&n>0&&n<=30,'形状参数限 1–30 的整数')}
+ function probability(p){expect(p>=0&&p<=1,'请输入 0 到 1 之间的概率')}
+ function beta(a,b){
+  shape(a);shape(b)
+  const n=a+b
+  return {mu:a/n,sd:Math.sqrt(a*b/(n*n*(n+1))),cdf(x){
+   probability(x)
+   // For integer shapes I_x(a,b) equals the binomial upper tail.
+   return Methods.bin(n-1,x,a).slice(a).reduce((s,v)=>s+v,0)
+  }}
+ }
+ function gamma(k,t){
+  shape(k);expect(t>=.01&&t<=1e6,'尺度需在 0.01 至 100 万元之间')
+  return {mu:k*t,sd:t*Math.sqrt(k),cdf(x){
+   expect(x>=0&&x<=1e9,'费用需在 0 至十亿元之间')
+   const y=x/t
+   if(y>720)return 1
+   let term=Math.exp(-y),sum=term
+   for(let j=1;j<k;j++){term*=y/j;sum+=term}
+   return Math.max(0,Math.min(1,1-sum))
+  }}
+ }
+ function lognormal(mu,sd){
+  expect(Math.abs(mu)<=16&&sd>=.01&&sd<=3,'对数均值限 −16 至 16，标准差限 0.01 至 3')
+  return {median:Math.exp(mu),mean:Math.exp(mu+sd*sd/2),cdf(x){
+   expect(x>0,'费用必须大于零')
+   const z=(Math.log(x)-mu)/sd
+   return z<=-12?0:z>=12?1:Methods.normal(0,1,-12,z)
+  }}
+ }
+ function cox(s,b,x){
+  probability(s);expect(Math.abs(b*x)<=10,'β 与协变量差之积的绝对值不能超过 10')
+  const hr=Math.exp(b*x)
+  return {hr,survival:s**hr}
+ }
+ function discontinuity(left,right,s1,s2,h){
+  expect(h>0&&h<=100,'窗口半宽需大于 0 且不超过 100')
+  const tau=right-left
+  return {tau,naive:tau+(s1+s2)*h/2}
+ }
+ function wald(p0,p1,y0,y1){
+  probability(p0);probability(p1)
+  const first=p1-p0
+  expect(Math.abs(first)>1e-10,'两组接受干预的概率差为零或过小，无法计算')
+  return {first,reduced:y1-y0,estimate:(y1-y0)/first}
+ }
+ return {beta,gamma,lognormal,cox,discontinuity,wald}
+})()
+if(typeof module!=='undefined')Object.assign(module.exports,PracticeMath)
+if(typeof labs!=='undefined'){
+ const D=PracticeMath
+ const cumulative=(d,t,right)=>'<strong>不超过 '+fmt(t)+' 的概率为 '+percent(d.cdf(t))+'</strong>'+plot([steps31(z=>z?d.cdf(z*right):0)],['累积概率'],'横轴从 0 到 '+fmt(right)+'，图示有限范围。纵轴是累积概率，非密度。')
+ labs.push(
+ ['Beta 分布与参数不确定性',24,'成功形状 α（整数）|失败形状 β（整数）|关注概率上界',[3,7,.5],(a,b,t)=>{
+  const d=D.beta(a,b)
+  return cumulative(d,t,1)+steps('均值 α/(α+β)＝'+fmt(d.mu)+'，标准差 '+fmt(d.sd)+'。整数参数下累积分布等于成功率为上界时，α+β−1 次独立试验至少成功 α 次的概率。','把两个形状参数同时翻倍。均值不变，但分布会更集中。若从数据估计，参数的构造还取决于先验。')
+ },'模拟比例参数的取值分布，限正整数形状，不能直接当作某位患者结局的分布。'],
+ ['Gamma 分布与正费用',24,'形状 k（整数）|尺度 θ（元）|费用上界（元）',[2,500,1000],(k,t,x)=>{
+  const d=D.gamma(k,t)
+  return cumulative(d,x,d.mu+4*d.sd)+steps('期望 kθ＝'+fmt(d.mu)+' 元，标准差 √k θ＝'+fmt(d.sd)+' 元。令 z＝费用上界/θ，累积概率为 1−exp(−z)Σ zʲ/j!，j 从 0 到 k−1。','将 θ 加倍，观察固定上界内的概率。使用率参数的软件里应输入 1/θ。')
+ },'正费用，整数形状的 Gamma 特例。存在大量零费用时需要另行处理零值机制。'],
+ ['对数正态分布与费用右偏',24,'自然对数均值 μ|自然对数标准差 σ|费用上界（元）',[6,.7,600],(mu,s,x)=>{
+  const d=D.lognormal(mu,s)
+  return cumulative(d,x,Math.exp(mu+2*s))+steps('把 ln(金额/1元) 标准化，查标准正态累积概率。中位数 exp(μ)＝'+fmt(d.median)+' 元，均值 exp(μ＋σ²/2)＝'+fmt(d.mean)+' 元。','固定 μ 增大 σ。比较均值和中位数的不同反应。直接指数化对数均值通常低估算术均值。')
+ },'正值且自然对数服从正态。仅在假设成立时适用，不允许直接对零取对数。'],
+ ['Cox 比例风险与基线生存',12,'基线期末存活概率|回归系数 β|协变量差 Δx',[.7,-.4,1],(s,b,x)=>{
+  const z=D.cox(s,b,x)
+  return '<strong>HR '+fmt(z.hr)+' · 比较组期末存活 '+percent(z.survival)+'</strong>'+plot([steps31(t=>s**t),steps31(t=>z.survival**t)],['基线','比较组'],'横轴为从基线到期末的相对时间，画线额外假设基线风险率恒定。')+steps('HR＝exp(βΔx)。累积风险乘 HR，生存概率因此变为 S₀(t) 的 HR 次方。期末风险差 '+fmt(100*(s-z.survival))+' 个百分点。','令 β 为零再改变基线存活。HR 相同不意味着绝对风险差相同。')
+ },'给定单一协变量效应与比例风险假设。只演示预测，不拟合数据。曲线额外假设恒定基线风险率，期末公式无需该假设。'],
+ ['断点回归与带宽',30,'断点左极限（元）|断点右极限（元）|左斜率|右斜率|窗口半宽 h',[100,85,2,1,10],(l,r,a,b,h)=>{
+  const z=D.discontinuity(l,r,a,b,h)
+  return '<strong>局部跳跃 '+fmt(z.tau)+' 元 · 窗口均值差 '+fmt(z.naive)+' 元</strong>'+plot([steps31(t=>l-a*h*(1-t)),steps31(t=>r+b*h*(1-t))],['左侧从远到近','右侧从远到近'],'横轴由距离断点 h 到距离 0，左右两侧镜像叠放，最右端的垂直差表示跳跃。')+steps('右极限减左极限。若运行变量在窗口内均匀分布，右均值为右极限加右斜率×h/2，左均值为左极限减左斜率×h/2。','逐渐缩小窗口，观察均值差如何接近局部跳跃。真实数据需权衡精度，并检查操控和同时实施的其他政策。')
+ },'锐断点、两侧线性、均匀分布的预期费用。仅当其他潜在结果连续且无精确操纵等假设成立，才作局部因果解释。'],
+ ['工具变量与 Wald 比值',27,'Z＝0 时治疗概率|Z＝1 时治疗概率|Z＝0 时平均结局|Z＝1 时平均结局',[.25,.55,12,15],(p,q,u,v)=>{
+  const z=D.wald(p,q,u,v)
+  return '<strong>Wald 比值 '+fmt(z.estimate)+' 结局单位</strong>'+plot([[p,q]],['接受治疗的概率'],'横轴依次为工具变量取 0、1 的两组。第一阶段差异接近零时比值很不稳定。')+steps('第一阶段 '+fmt(z.first)+'，简化式结局差 '+fmt(z.reduced)+'。结局差除以治疗概率差，得到 '+fmt(z.estimate)+'。','固定结局差，把第二组治疗概率调近第一组。即使比值很大，也不能据此证明强相关或排除直接作用。')
+ },'二元工具与二元治疗。需相关性、独立性、排除限制、单调性和一致性等条件才解释为依从者局部平均效应。组均值无法验证全部条件。']
+ )
+}

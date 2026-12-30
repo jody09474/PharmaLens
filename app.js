@@ -274,7 +274,7 @@ function report(){
 }
 function mine(){
  const head=title('我的学习',actionLink('mine/backup','备份与恢复','archive'))+tabsHTML([['mine','收藏'],['offline','离线下载'],['diagnose','学习诊断'],['mine/notes','笔记'],['mine/history','历史'],['progress','日历与进度'],['practice','题库与复习'],['mine/review','旧版复习'],['mine/week','周报'],['mine/plan','计划']],id?'mine/'+id:'mine')
- if(id==='backup')return head+backupTools()+panel(`<h2>设备与隐私</h2><p>只有此浏览器的 IndexedDB 保存个人记录。换机、切换网址、退出无痕浏览或清除网站数据都可能丢失记录。备份为明文 JSON，请私下保管，不要上传到公开仓库。</p>
+ if(id==='backup')return head+panel('<h2>PharmaLens 3.0 · 专业深度研习版</h2><p>当前版本内置 '+editions.length+' 节长课，'+questions.length+' 道题和 '+labs.length+' 组实验。</p><small>公开资料快照　'+when(data.checked_at)+'</small>'+row('sources','查看采集状态与失败原因'))+backupTools()+panel(`<h2>设备与隐私</h2><p>只有此浏览器的 IndexedDB 保存个人记录。换机、切换网址、退出无痕浏览或清除网站数据都可能丢失记录。备份为明文 JSON，请私下保管，不要上传到公开仓库。</p>
  <div class="actions">${btn('export','导出个人备份','primary')+(hasPrevious?btn('original','导出升级前备份'):'')+btn('previmport','找回导入前备份')}${btn('import','选择文件恢复')}<input id="backup" type="file" accept=".json,application/json" style="display:none">${btn('clear','清除个人记录')}</div><div class="rule"></div><h2>添加至手机桌面</h2><p>iPhone 用 Safari 打开网址，点分享，再选“添加到主屏幕”。安卓用 Chrome 打开网址，点右上角菜单，选“安装应用”或“添加到主屏幕”。安装后先联网打开一次。</p>`)
  if(id==='plan')return head+planTools()+panel('<h2>计划时长（分钟）</h2><div class="inputs" id="plan">'+['早晨 · 简报','午间 · 论文','晚间 · 课程','周末 · 复盘'].map((v,i)=>'<label>'+v+'<input type="number" min="1" max="240" value="'+me.plan[i]+'"></label>').join('')+'</div>'+btn('plan','保存计划','primary')+'<p>打开政策或行业详情、研读一篇论文、答对课程练习，分别完成当日三项计划。</p>')
  if(id==='week')return head+'<div class="grid">'+report()+hot()+'</div>'

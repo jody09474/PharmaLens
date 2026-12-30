@@ -78,8 +78,9 @@ function summarizeOOP(from,to){
  return {values:v,mean:v.reduce((a,b)=>a+b)/n,median:(s[Math.floor((n-1)/2)]+s[Math.floor(n/2)])/2,diff:v[n-1]-v[0]}
 }
 function projectView(){
+ if(id==='model')return markovStudy()
  const years=oopSeries.map((_,i)=>String(2010+i))
- return '<div class="narrow">'+title('公开数据实战',actionLink('research','科研档案'))+panel(`<span class="tag">B 类 · 公开数据方法练习</span>
+ return '<div class="narrow">'+title('公开数据实战',actionLink('research','科研档案'))+row('project/model','进入第二个项目 · Markov 成本效用','C 类，模拟双方案与敏感性分析')+panel(`<span class="tag">B 类 · 公开数据方法练习</span>
  <h2>中国居民直接自付支出占比如何变化？</h2>
  <p>一个地区的卫生总支出增长时，即使住户自付金额没有下降，自付占比也可能下降。本练习检验描述性假设「2023 年占比低于 2010 年」，再检查基准年和终点变化是否影响判断。它无法识别单项医保政策的因果效应。</p>
  <p>这是独立分析，未使用某篇论文的原始数据和代码。A 类代表原研究复现，C 类为模拟数据教学复算，D 类仅练习设计。</p>
@@ -127,5 +128,94 @@ document.addEventListener('click',e=>{
   const pass=Math.abs($('#projectAnswer').valueAsNumber-summarizeOOP(2010,2023).diff)<=.005
   $('#projectFeedback').textContent=pass?'一致。再比较剔除最后一年的差值。':'用终点减起点，结果保留负号，至少保留两位小数。'
   if(pass){me.bookmarks.lproject=cnDay();persist()}
+ }
+})
+
+// Two-state simulated cohort. All costs, probabilities and thresholds are teaching assumptions.
+function cohortProject(p=.14,extra=300,periods=10,rate=.03,w=10000){
+ if(![p,extra,periods,rate,w].every(Number.isFinite)||p<0||p>1||rate<0||rate>1||!Number.isInteger(periods)||periods<1||periods>60||extra<0||extra>10000000||w<0||w>1e8)throw Error('死亡概率、贴现率须在 0 至 1，年数须为 1 至 60 的整数。年增费 0 至一千万元，阈值 0 至一亿元。')
+ const a=Methods.cohort(periods,.2,1500,.75,rate),b=Methods.cohort(periods,p,1500+extra,.75,rate)
+ const dc=b.at(-1)[7]-a.at(-1)[7],dq=b.at(-1)[8]-a.at(-1)[8],inmb=w*dq-dc
+ return {a,b,dc,dq,inmb,ratio:dq?dc/dq:null,limit:extra+inmb/(b.at(-1)[8]/.75)}
+}
+const cohortPY=`"""Hypothetical two-state cohort for teaching only. Python 3, no packages."""
+import csv
+def trace(death, annual, years, rate):
+    alive, cost, qaly = 1., 0., 0.
+    rows = []
+    for t in range(years):
+        end = alive * (1 - death)
+        exposure = (alive + end) / 2 / (1 + rate)**(t + .5)
+        cost += annual * exposure
+        qaly += .75 * exposure
+        assert 0 <= end <= alive
+        rows.append((t+1, alive, end, 1-end, cost, qaly))
+        alive = end
+    return rows
+def compare(p=.14, fee=300, years=10, rate=.03, w=10000, save=False):
+    assert 0<=p<=1 and fee>=0 and 0<=rate<=1 and w>=0 and 1<=years<=60
+    a = trace(.20, 1500, years, rate)
+    b = trace(p, 1500+fee, years, rate)
+    if save:
+        with open("cycles.csv", "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["arm","year","start","alive","dead","cum_cost","cum_qaly"])
+            for arm,rows in [("A",a),("B",b)]:
+                for row in rows:
+                    writer.writerow([arm,*row])
+    dc, dq = b[-1][4]-a[-1][4], b[-1][5]-a[-1][5]
+    return dc, dq, dc/dq if dq else None, w*dq-dc
+if __name__ == "__main__":
+    for label, case in [("base",compare(save=True)), ("short",compare(years=5)),
+                        ("undiscounted",compare(rate=0)), ("equal",compare(p=.20))]:
+        print(label, case)
+`
+const cohortLabels=['B 年死亡概率','B 每存活年额外费用（元）','模拟年数','年贴现率（小数）','假设阈值（元/QALY）']
+function cohortOutputs(values){
+ const z=cohortProject(...values)
+ const direction=Math.abs(z.inmb)<1e-6?'两方案净收益基本相同':z.inmb>0?'B 的净货币收益较大':'A 的净货币收益较大'
+ return '<div class="inset"><strong>'+direction+'</strong><p>Δ成本 '+fmt(z.dc)+' 元　Δ效果 '+z.dq.toFixed(4)+' QALY</p><p>ICER '+(z.ratio===null?'无定义（效果相同）':fmt(z.ratio)+' 元/QALY')+'　INMB '+fmt(z.inmb)+' 元</p><p>其他输入固定时，令 INMB 为零的 B 年增费为 '+fmt(z.limit)+' 元。若临界值为负，非负增费下 B 不具净收益优势。</p></div>'+
+ plot([[1,...z.a.map(t=>t[2])],[1,...z.b.map(t=>t[2])]],['A 存活比例','B 存活比例'],'从基线至第 '+values[2]+' 年末，比较状态占比。')+
+ '<details><summary>复核每年状态及贴现后累计值</summary><div class="wide"><table><tr><th>年末</th><th>A 存活</th><th>B 存活</th><th>A 累计费用</th><th>B 累计费用</th><th>A 累计 QALY</th><th>B 累计 QALY</th></tr>'+z.a.map((r,i)=>'<tr><td>'+r[0]+'</td>'+[2,7,8].map(k=>'<td>'+r[k].toFixed(4)+'</td><td>'+z.b[i][k].toFixed(4)+'</td>').join('')+'</tr>').join('')+'</table></div></details>'
+}
+function markovStudy(){
+ const defaults=[.14,300,10,.03,10000]
+ return '<div class="narrow">'+title('成本效用建模实战',actionLink('project','公开数据项目'))+panel(`<span class="tag">C 类 · 自编模拟队列</span>
+ <h2>更低的死亡概率值得更高的年费吗？</h2>
+ <p>把同一组假想患者分别放入两种长期管理策略。假设新增生存带来的价值足以覆盖年增费，也能覆盖多活数年产生的常规费用。先预测方向，再看计算结果。</p>
+ <p>方法背景可查 ${ext('https://pubmed.ncbi.nlm.nih.gov/35770931/','Alarid-Escudero 等的队列模型教程')} 和 ${ext('https://pubmed.ncbi.nlm.nih.gov/22999130/','Siebert 等关于状态转移模型的报告')}。核读范围为摘要。以下全部参数为自设教学情景，无患者数据、外部数据授权或论文复现声明，阈值不代表中国医保决策规则。</p>
+ <h3>一　写出状态与计量规则</h3>
+ <p>采用支付方视角，只考虑不变价直接管理费。初始全部存活，死亡吸收，不考虑新入组。每行对应一个人群平均年度，概率矩阵按「存活、死亡」排列，两行为 [1−p, p] 和 [0, 1]。A 的年死亡概率为 0.20，存活年费 1500 元。B 改变死亡概率和年费。存活效用同为 0.75，死亡后成本与效用均为零。</p>
+ <p>先确认年度概率、货币基准、缺失和单位，再算每年的存活比例 S。S₀＝1，Sₜ₊₁＝Sₜ×(1−p)，死亡比例为 1−Sₜ₊₁。假定周期内均匀退出，平均存活人年近似为 (Sₜ＋Sₜ₊₁)/2，用 (1＋r)^(t＋0.5) 作分母贴现。乘年费或效用后逐年累加。</p>
+ <p>手算第一年。A 年末存活 0.8，平均存活 0.9 人年，未贴现成本 1350 元，未贴现 QALY 为 0.675。B 默认平均存活 0.93 人年，未贴现成本 1674 元。两边还需除以 √1.03 才能与年度表对上。</p>
+ <h3>二　运行双方案并核查矩阵</h3>
+ <div class="inputs" id="modelCase">${defaults.map((v,i)=>'<label>'+cohortLabels[i]+'<input type="number" step="any" value="'+v+'"></label>').join('')}</div>
+ <div class="actions">${btn('reset','恢复示例')+btn('cohortExport','导出当前结果 CSV')}</div>
+ <div id="caseResults" aria-live="polite">${cohortOutputs(defaults)}</div>
+ <h3>三　在电脑上独立复算</h3>
+ <p>下载 Python 文件，在所在目录运行 python cohort.py。代码独立计算默认情形与三个稳健性情形，不读取上方改动。打开生成的 cycles.csv 核对 20 行记录。arm 是方案，year 是年末，start 是期初存活，alive 和 dead 是期末比例，cum_cost 和 cum_qaly 是贴现累计值。</p>
+ ${btn('cohortPython','下载 cohort.py','primary')}<details><summary>查看完整代码</summary><pre>${esc(cohortPY)}</pre></details>
+ <h3>四　复核并挑战假设</h3>
+ <p>默认 10 年累计增量成本 2867.01 元，增加 0.7378 QALY，ICER 3885.70 元/QALY。对比净收益按 10000×ΔQALY−Δ成本计算，使用未舍入值为 4511.34 元。时限减至 5 年后为 1711.94 元，不贴现的 10 年值为 5383.96 元。对照脚本的 short 和 undiscounted 两行，解释差距来自哪里。</p>
+ <p>把 B 死亡概率设为 0.20。两组健康产出相同，ICER 无定义，额外费用使 B 的净货币收益降低 1096.20 元。若把概率增到 0.21，先看两个增量的符号再解释比值。临界费用来自当前年增费加上净收益差除以 B 的贴现存活人年。</p>
+ <p>本模型忽略复发、病情变化、背景死亡率随年龄的变化和参数相关性。常数死亡概率与稳定效用都需外部验证。下一步写一页研究方案，列出估计死亡概率需要的随访数据，并说明为何不能将一个短期相对风险直接作为终身转移概率。</p>
+ ${actionLink('research','建立研究档案')+actionLink('lab/28','拆解单方案')+actionLink('item/unit7_9','复习矩阵乘法')}`)+'</div>'
+}
+const caseInputs=()=>Array.from(main.querySelectorAll('#modelCase input'),t=>t.valueAsNumber)
+document.addEventListener('input',e=>{
+ if(!e.target.closest('#modelCase'))return
+ try{$('#caseResults').innerHTML=cohortOutputs(caseInputs())}
+ catch(err){$('#caseResults').textContent=err.message}
+})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-action]')?.dataset.action
+ if(a==='cohortPython')downloadText('cohort.py',cohortPY)
+ if(a==='cohortExport'){
+  try{
+   const v=caseInputs(),z=cohortProject(...v)
+   const result=['scenario,p_B,fee_B,years,rate,threshold,arm,year,start,alive,dead,discount,cost,qaly,cum_cost,cum_qaly']
+   for(const [arm,rows] of [['A',z.a],['B',z.b]])for(const r of rows)result.push(['teaching',...v,arm,...r.slice(0,9)].join(','))
+   downloadText('model-scenario.csv',result.join('\n'))
+  }catch(err){toast(err.message)}
  }
 })

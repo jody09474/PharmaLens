@@ -25,7 +25,7 @@ with site() as url,sync_playwright() as pw:
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(path,p.evaluate('[innerWidth,document.documentElement.scrollWidth]'))
     for width in [320,375,390,430,768,1024,1280,1440]:
         p.set_viewport_size(dict(width=width,height=812))
-        for path in ['home','path','item/unit1_1','lab/28','papers/43210539','formula/13','project','diagnose','mine/backup','offline']:
+        for path in ['home','path','item/unit1_1','lab/28','papers/43210539','formula/13','project','project/model','diagnose','mine/backup','offline']:
             go(path)
     print('8 sizes OK. first course seconds',round(loads[0],3),'warm median seconds',round(statistics.median(loads[1:]),3),'heap bytes',p.evaluate('performance.memory?.usedJSHeapSize'))
     p.set_viewport_size(dict(width=375,height=800))
@@ -48,6 +48,10 @@ with site() as url,sync_playwright() as pw:
     assert p.locator('[data-result=err]').count()==1
     assert '漏选' in p.inner_text('.problem[data-result=err]')
     p.fill('[data-reason]','private-sample')
+    p.click('[data-action=explainExercise]')
+    assert 'private-sample' not in p.input_value('#exercisePrompt')
+    assert p.evaluate('byQuestion.exerciseunit1_1_2.question') in p.input_value('#exercisePrompt')
+    p.click('[data-action=dismiss]')
     p.evaluate("""()=>{const blocks=[...document.querySelectorAll('.problem')].filter(d=>byQuestion[d.dataset.key].type==='N')
        blocks.forEach((el,i)=>{const q=byQuestion[el.dataset.key];el.querySelector('input').value=q.value
        const u=el.querySelector('select');u.value=i?q.unit:[...u.options].find(o=>o.value&&o.value!==q.unit).value;el.querySelector('button').click()})}""")
@@ -69,6 +73,18 @@ with site() as url,sync_playwright() as pw:
     assert '-9.1723' in p.inner_text('#oopResult')
     p.fill('#projectAnswer','-8.63');p.click('[data-action=projectCheck]')
     assert '一致' in p.inner_text('#projectFeedback')
+    go('project/model')
+    assert '4,511.34' in p.inner_text('#caseResults')
+    p.locator('#modelCase input').first.fill('0.2')
+    assert '无定义' in p.inner_text('#caseResults')
+    with p.expect_download() as f:p.click('[data-action=cohortExport]')
+    lines=f.value.path().read_text().splitlines()
+    assert len(lines)==21 and 'teaching,0.2,' in lines[1]
+    p.locator('#modelCase input').first.fill('2')
+    assert '须在' in p.inner_text('#caseResults')
+    p.click('[data-action=reset]')
+    with p.expect_download() as f:p.click('[data-action=cohortPython]')
+    assert 'def trace' in f.value.path().read_text()
     go('diagnose');assert p.locator('#selfCheck select').count()==13
     p.locator('#selfCheck select').first.select_option(index=1);p.click('[data-action=scoreSelf]')
     assert p.locator('a[href="#item/unit1_1"]').count()>=1

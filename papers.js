@@ -93,6 +93,38 @@ const closeReads=[
   drill:['某人直到第三个月才开始治疗。在“从不启动”和“三个月内启动”的复制设计中，何时删失哪一份？','开始治疗时删去不再符合从不启动策略的那份后续观察，保留此前时间。需评估人为删失的信息性及适当权重。'],
   talk:['提出激素治疗与五年乳腺癌风险问题','用表 1 复原七项方案要素','画一条随访轴，定位错误归组的时间','用三个月宽限期演示早期事件的分配','区别按启动与按遵循方案，质疑未测混杂','提出国内结算数据中的资格核验任务'],
   lab:36,lesson:'l28'
+ },
+ {
+  pmid:'36112849',pmc:'9844995',doi:'10.1177/0272989X221121747',date:'2022-09-16',verified:'2026-12-31',authors:'Fernando Alarid-Escudero, Eline Krijkamp, Eva A. Enns, Alan Yang, M. G. Myriam Hunink, Petros Pechlivanoglou, Hawre Jalal',journal:'Medical Decision Making',
+  title:'年龄和患病时长是两只不同的钟，经济评价应怎样计时？',
+  en:'A Tutorial on Time-Dependent Cohort State-Transition Models in R Using a Cost-Effectiveness Analysis Example',
+  field:'跨疾病经济评价',method:'时间依赖队列状态转移模型',region:'美国寿命表与模拟场景',dataset:'公开寿命表及教学参数',design:'建模方法教程',access:'PMC 免费全文',code:'作者公开 R 脚本',publicData:'公开模型输入',level:'进阶',
+  scope:'核读 PMC 正文中两种时间依赖、案例设定、状态与转移奖励、校正及概率分析段落，核对表 2、表 3、图 5 与图 6 的图注和文中解释。查阅两版作者代码及死亡率输入，运行表 3 的确定性计算段。未重跑概率分析或隧道模型。卷期为 2023 年 43 卷 1 期，页 21–41。',
+  repo:'https://github.com/DARTH-git/cohort-modeling-tutorial-timedep',practice:'project/replication',
+  question:'两个都 50 岁的患者，一个刚患病，一个已连续患病十年。他们面对的背景死亡风险与疾病进展风险，应当分别从哪个时点开始计时？如果按年龄修改转移矩阵，是否已保留全部必要病史？',
+  idea:'先在纸上画两条时间轴。第一条从整队进入模拟开始，所有人一起走。第二条从本次进入某状态开始，退出后再进入就重新计时。前者可用按周期变化的矩阵表示，后者可将状态拆成按停留时间编号的隧道。不能把这两种改动产生的结果写在同一个未标注版本的表里。',
+  population:'假想队列从 25 岁健康状态 H 起步，按年推进到 100 岁，共 75 个周期。S1 为患病、S2 为更重的病情，D 为死亡。队列占比是给定假设下的期望分布，代码没有随访一批真实的 25 岁患者。',
+  compare:'标准照护 SoC 与 A、B、联合 AB 比较。模型假设临床无法区分 S1 和 S2，费用在两种患病状态都发生。A 将 S1 的效用从 0.75 提到 0.95，B 让 S1 至 S2 的转移率乘 0.6。一个提高当前生活质量，另一个减少今后进入重症的机会。',
+  outcome:'核心结局为人均贴现成本及质量调整生命年。每次 H 到 S1 另加 1,000 美元并扣 0.01 效用，转入死亡另加 2,000 美元。只看某年的患病总人数，无法区分刚刚进入和已经停留的人，可能漏记或重复计入一次性负担。',
+  data:'表 2 给出基线参数和不确定性分布。作者代码读取美国 2015 年寿命表 Total 列。死亡率在 S1、S2 分别为健康状态的 3 倍与 10 倍。真实寿命表与假想治疗效果同时存在，不能将后者当作临床证据。',
+  why:'同一出生年龄队列中，模拟时长可以映射到当前年龄。但 S1 有人康复后重新进入。用研究开始后的第几年代理本次患病年数，会把新发者和久病者放进同一暴露层。读论文时先找风险函数的时间原点，再看数据结构能否支持它。',
+  methodText:'表 3 采用随模拟时间变化的模型。第 t 年先按当年死亡率计算各状态的死亡概率，再将生存者按条件概率分流。把起始占比向量的各元素分别乘以转移矩阵对应行，得到该周期的流量表。按列求和得到下一期占比，逐格乘费用再求和得到周期费用。另一部分教程以 Weibull 风险说明如何用隧道保留停留时间，不能把那些参数直接塞回表 3。',
+  result:'原表每人 SoC 为 116,374 美元与 18.879 QALY，B 为 202,536 与 20.199，AB 为 296,300 与 21.097。相邻 ICER 依次为 65,288 和 104,461 美元/QALY。A 为 218,789 与 19.636，成本高于 B、健康收益又低于 B，受到严格支配。',
+  figure:'读图 5 时先辨认横轴健康、纵轴成本。把表 3 中的 A 和 B 标到图上，A 位于 B 的左上方。然后分别连接 SoC 至 B、B 至 AB。第二段更陡，说明最后这部分健康收益的单位追加成本更高。把 AB 直接连回 SoC 会略过一个可行选择。',
+  sensitivity:'作者对 1,000 组抽样参数分别运行四个策略。图 6 同时讨论成为最优的概率和期望净收益。概率只数赢的次数，不问赢多少。复算页固定参数、比较两种周期权重，研究的是代码实现差异，不能据此给出最优概率。',
+  limits:'这个例子没有证明年龄足以概括背景风险，也没有估计真实药物的效应。临床能否辨认重症会影响谁支付治疗费。年度模型把转移集中在离散节点，修订数值积分不能解决全部事件发生时间偏差。',
+  conclusion:'作者展示了如何分别引入随模拟时间及停留时间变化的风险，并从状态转移流量计算经济和流行病学结局。选择结构前，应先陈述疾病机制，再决定需要哪一种记忆。',
+  appraisal:'复算能暴露文字无法揭示的细节。根据原文写出 Simpson 法仍不足以锁定结果。作者后来调整了向量下标和奇数周期的处理。对固定参数比较两版，B 的第一条切换阈值上移约 324 美元/QALY。这是本平台复算发现，不能归到原作者当年的结论中。',
+  redesign:'若改做中国慢病管理研究，先定义初发与复发的观察窗，标注医保结算数据第一次记录与真实发病日的可能偏差。按年龄分层取得背景死亡率，辨别外部数据是否已包含目标病死亡，避免额外风险重复计入。',
+  follow:'在能区分首次入院与复发的队列中，按距上次入院时间分层的再入院率，能否比仅按年龄分层更好地预测下一年度费用？需要独立年份验证，并检查死亡竞争事件与跨机构漏记。',
+  reproduce:'固定两版代码及同一寿命表，先对每一行的总成本和 QALY，再从未舍入值复算斜率。权重之和应以恒定流量作检查。写出匹配论文和解释修订这两个不同目标，保存版本号与脚本。',
+  terms:[['simulation time','从全队起点推进的模拟时间'],['state-residence time','在当前状态连续停留的时间'],['transition dynamics array','记录各周期起点到终点流量的数组'],['within-cycle correction','缓解离散时点近似偏差的周期内校正'],['efficient frontier','由有效方案构成的成本效果前沿']],
+  sentence:'Although both strategies incur treatment costs in the sicker state, only one slows progression to that state.',
+  explain:'把 both strategies 明确限定为 A 与 B 两个单药策略。although 引出共同成本，only one 突出机制差异。to that state 指进入重症的过程，不能译成进入重症后使病情逆转。',
+  qa:[['年龄相同的人为什么还要分隧道？','如果进展率随本次患病时长变化，年龄相同仍可能面对不同的进展概率。若没有这种依赖，增加隧道未必改善外推。'],['为什么不将 A 的费用只放进 S1？','患者是否接受治疗由临床可识别的信息决定。题设中两个患病状态难以区分，按获益者收费会低估资源使用。'],['复算与发表值一致就能证明正确吗？','一致只能说明成功追溯该数值。常数函数的积分仍可暴露权重错误，临床假设也需要独立验证。']],
+  drill:['把 0.105 的年进展率乘以 0.6 后，条件进展概率是否为 6.3%？','0.063 仍是率。按代码转换为 1−exp(−0.063) 约为 6.11%，再乘该年在 S1 的存活概率得到对应转移矩阵元素。'],
+  talk:['让两名同龄患者在不同年份进入 S1','说明表 2 哪些输入来自寿命表','从一格 H 到 S1 的流量解释一次性费用','用表 3 和图 5 剔除 A 再算两段斜率','展示代码权重修订和阈值反转，区分图 6 的参数不确定性','提出年龄与病程分别验证的国内研究方案'],
+  lab:50,lesson:'unit7_14'
  }
 ]
 
@@ -132,14 +164,14 @@ function guidedPapers(focus=id){
  const part=(heading,...pairs)=>panel('<h2>'+esc(heading)+'</h2>'+pairs.map(([h,s])=>'<h3 class="gap">'+esc(h)+'</h3><p>'+esc(s)+'</p>').join(''))
  const reveal=([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="inset">'+esc(a)+'</div></details>'
  return title('英文精读',actionLink('papers','全部精读','back'))+'<div class="narrow stack" id="diveReader" data-pmid="'+p.pmid+'">'+
-  panel('<div class="meta"><span class="tag">'+esc(p.method)+'</span>'+esc(p.journal+' · '+p.date)+'</div><h2 class="gap">'+esc(p.title)+'</h2><p lang="en">'+esc(p.en)+'</p><small>'+esc(p.authors)+'</small><p>'+ext(full,'PMC 全文')+' · '+ext('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid)+' · '+ext('https://doi.org/'+p.doi,'DOI '+p.doi)+'</p><p class="muted">核验于 2026-12-29 · '+esc(p.scope)+' 教学解读未经专家审稿。</p><div class="inset">'+esc(p.question)+'</div><p>'+esc(p.idea)+'</p><div class="actions">'+btn('diveGo','直达汇报提纲','','clock','diveTalk')+btn('diveGo','写笔记','','study','diveNotes')+'</div>')+
+  panel('<div class="meta"><span class="tag">'+esc(p.method)+'</span>'+esc(p.journal+' · '+p.date)+'</div><h2 class="gap">'+esc(p.title)+'</h2><p lang="en">'+esc(p.en)+'</p><small>'+esc(p.authors)+'</small><p>'+ext(full,'PMC 全文')+' · '+ext('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid)+' · '+ext('https://doi.org/'+p.doi,'DOI '+p.doi)+'</p><p class="muted">核验于 '+esc(p.verified||'2026-12-29')+' · '+esc(p.scope)+' 教学解读未经专家审稿。</p><div class="inset">'+esc(p.question)+'</div><p>'+esc(p.idea)+'</p><div class="actions">'+btn('diveGo','直达汇报提纲','','clock','diveTalk')+btn('diveGo','写笔记','','study','diveNotes')+'</div>')+
   part('沿着研究问题读方法',['人群与纳入条件',p.population],['暴露、干预及对照',p.compare],['结局与变量',p.outcome],['数据及参数来源',p.data])+
   part('为什么作者使用这个方法',['需要解决的困难',p.why],['分析结构',p.methodText])+
   panel('<h2>从图表复核结论</h2><p>'+esc(p.figure)+'</p><h3 class="gap">主要发现</h3><p>'+esc(p.result)+'</p><h3 class="gap">先独立作答，再展开核对</h3>'+reveal(p.drill))+
   part('结果有多稳健',['敏感性分析与诊断',p.sensitivity],['局限',p.limits],['作者结论',p.conclusion],['方法学评价',p.appraisal])+
   panel('<h2>读懂英文限定语</h2>'+p.terms.map(([term,x])=>'<p><strong lang="en">'+esc(term)+'</strong>　'+esc(x)+'</p>').join('')+'<p class="muted">原创汇报句练习</p><p class="inset" lang="en">'+esc(p.sentence)+'</p><p>'+esc(p.explain)+'</p>')+
   part('如果我是研究者，我会怎样设计',['在中国重设问题',p.redesign],['可延伸的假设 · 有待核查',p.follow],['硕士复现可行性 · '+p.level,p.reproduce])+
-  panel('<h2>如果老师提问，我会如何回答</h2>'+p.qa.map(reveal).join('')+'<div class="actions gap">'+actionLink('item/'+p.lesson,'补习相关概念','study')+actionLink('lab/'+p.lab,'相关方法实验','lab')+(p.repo?ext(p.repo,'作者代码与数据入口'):'')+'</div><small>实验使用独立教学数据，不能替代论文复现。</small>')+
+  panel('<h2>如果老师提问，我会如何回答</h2>'+p.qa.map(reveal).join('')+'<div class="actions gap">'+actionLink('item/'+p.lesson,'补习相关概念','study')+actionLink('lab/'+p.lab,'相关方法实验','lab')+(p.practice?actionLink(p.practice,'复算表 3'):'')+(p.repo?ext(p.repo,'作者代码与数据入口'):'')+'</div><small>实验使用独立教学数据，不能替代论文复现。</small>')+
   panel('<div id="diveNotes"><label for="note"><strong>我的精读笔记</strong></label><p class="muted">写一句结论和一个无法从原文回答的问题。与同一 PMID 的文献笔记共用，避免填写身份信息。</p><textarea id="note" maxlength="12000">'+esc(me.notes[p.pmid]||'')+'</textarea><small id="noteState">仅在本机自动保存，请定期备份。</small></div>')+
   panel('<div id="diveTalk"><h2>文献汇报结构生成器</h2><p>选时长生成分段提纲。十五分钟版增加原文核查提示，二十分钟版展开方法与讨论。</p><div class="actions">'+[10,15,20].map(m=>btn('diveDuration',m+' 分钟',m===10?'active':'','',m).replace('<button ','<button aria-pressed="'+(m===10)+'" ')).join('')+'</div><div id="diveOutline" aria-live="polite" data-minutes="10">'+talkContent(p,10)+'</div><div class="actions gap">'+btn('diveExport','导出提纲和笔记','primary','save')+btn('diveDone',me.bookmarks['dive'+p.pmid]?'取消已研读':'标记已研读','','check')+'</div></div>')+
   row('papers','返回英文精读')+'</div>'

@@ -9,11 +9,11 @@ with site() as url,sync_playwright() as pw:
  p.goto(url+'#papers',wait_until='networkidle',timeout=30000)
  p.wait_for_selector('#diveList')
  p.fill('#diveSearch','BART');assert p.locator('#diveList .row').count()==1
- p.click('[data-action=diveReset]');assert p.locator('#diveList .row').count()==3
+ p.click('[data-action=diveReset]');assert p.locator('#diveList .row').count()==4
  p.click('main details summary');assert p.locator('select[data-read-key]').count()==11
  p.select_option('select[data-read-key=year]','2016');assert p.locator('#diveList .row').count()==1
  p.click('[data-action=diveReset]')
- for pmid in ['43210539','42816954','26994063']:
+ for pmid in ['43210539','42816954','26994063','36112849']:
   p.click('[href="#papers/'+pmid+'"]')
   p.wait_for_selector('#diveTalk')
   print('PMID',pmid)
@@ -34,4 +34,4 @@ with site() as url,sync_playwright() as pw:
   p.click('main .title a[href="#papers"]')
   p.wait_for_selector('#diveList')
  assert not errors
- print('3 papers 320px search/filter/persistence/export/profile PASSED')
+ print('4 papers 320px search/filter/persistence/export/profile PASSED')

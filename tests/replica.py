@@ -1,0 +1,31 @@
+from browser import *
+import csv
+with site() as url,sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which("chromium"))
+ p=b.new_page(viewport=dict(width=320,height=750),accept_downloads=True)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.goto(url+'#papers/36112849',wait_until='networkidle',timeout=60000)
+ p.click('[href="#project/replication"]')
+ p.wait_for_selector('#darthW')
+ assert '旧版优选 B，修订版优选 SoC' in p.inner_text('#darthResult')
+ p.fill('#darthW','')
+ assert '请输入' in p.inner_text('#darthResult')
+ p.click('[data-action=darthPick][data-value="104300"]')
+ assert '旧版优选 B，修订版优选 AB' in p.inner_text('#darthResult')
+ with p.expect_download() as d:p.click('[data-action=darthCSV]')
+ rows=list(csv.DictReader(d.value.path().read_text().splitlines()))
+ assert len(rows)==8 and float(rows[2]['INMB_vs_SoC_USD'])<float(rows[1]['INMB_vs_SoC_USD'])
+ assert float(rows[6]['INMB_vs_SoC_USD'])>float(rows[5]['INMB_vs_SoC_USD'])
+ with p.expect_download() as d:p.click('[data-action=darthR]')
+ assert d.value.path().read_text()==p.evaluate('darthR')
+ p.click('main details summary')
+ assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+ p.evaluate('navigator.serviceWorker.ready.then(()=>true)')
+ p.context.set_offline(True)
+ p.reload()
+ p.wait_for_selector('#darthW')
+ p.click('[href="#papers/36112849"]')
+ p.wait_for_selector('#diveTalk')
+ assert not errors,errors
+ print('320px PMID 36112849, WTP, decisions, CSV, R, offline OK')

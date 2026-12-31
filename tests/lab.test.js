@@ -125,7 +125,7 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  a.throws(()=>d.summarizeOOP(2011,2010))
  for(let x of d.formulas){a.ok(ctx.labs[x.lab]);a.ok([...C.lessons,...all].some(v=>v.id===x.course),x.name)}
  a.equal(new Set(d.formulas.map(t=>t.id)).size,20)
- a.equal(d.closeReads.length,3)
+ a.equal(d.closeReads.length,4)
  const visited=new Set()
  for(const step of d.progression){
   const entries=d.milestone(step)
@@ -281,5 +281,20 @@ test('续约与首发价格课八道数值题复算，先修及题名匹配',()=
   qs.forEach((q,i)=>a.ok(Math.abs(q.value-expected[i])<=q.eps+1e-9,q.question))
   a.ok(x.refs.every((r,i)=>r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
   a.equal(suggest({title:x.title},[])[0].id,x.id)
+ }
+})
+test('PMID 36112849 表 3 与修订版的决策边界及输入',()=>{
+ const {darthRuns:r,darthDecision:decide}=vm.runInNewContext(fs.readFileSync('replication.js','utf8')+'\n;({darthRuns,darthDecision})',{document:{addEventListener(){}}})
+ const expected=[[116374,18.879],[202536,20.199],[296300,21.097],[218789,19.636]]
+ expected.forEach(([c,q],i)=>{eq(Math.round(r[0][i][0]),c);eq(+r[0][i][1].toFixed(3),q)})
+ for(const [w,o,n] of [[0,'SoC','SoC'],[65400,'B','SoC'],[100000,'B','B'],[104300,'B','AB'],[105000,'AB','AB']]){
+  a.equal(decide(r[0],w).best,o);a.equal(decide(r[1],w).best,n)
+ }
+ for(const w of [NaN,-1,300001,Infinity])a.throws(()=>decide(r[1],w))
+ for(const [i,x,y] of [[0,65288,104461],[1,65611,104125]]){
+  const z=decide(r[i],0)
+  eq(Math.round(z.icers[0]),x);eq(Math.round(z.icers[1]),y)
+  a.equal(decide(r[i],z.icers[0]).best,'SoC 与 B')
+  a.equal(decide(r[i],z.icers[1]).best,'B 与 AB')
  }
 })

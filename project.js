@@ -78,9 +78,10 @@ function summarizeOOP(from,to){
  return {values:v,mean:v.reduce((a,b)=>a+b)/n,median:(s[Math.floor((n-1)/2)]+s[Math.floor(n/2)])/2,diff:v[n-1]-v[0]}
 }
 function projectView(){
+ if(id==='replication')return darthView()
  if(id==='model')return markovStudy()
  const years=oopSeries.map((_,i)=>String(2010+i))
- return '<div class="narrow">'+title('公开数据实战',actionLink('research','科研档案'))+row('project/model','进入第二个项目 · Markov 成本效用','C 类，模拟双方案与敏感性分析')+panel(`<span class="tag">B 类 · 公开数据方法练习</span>
+ return '<div class="narrow">'+title('公开数据实战',actionLink('research','科研档案'))+row('project/replication','论文表 3 · 周期权重修订','C 类，复算四策略并改动支付意愿')+row('project/model','进入第二个项目 · Markov 成本效用','C 类，模拟双方案与敏感性分析')+panel(`<span class="tag">B 类 · 公开数据方法练习</span>
  <h2>中国居民直接自付支出占比如何变化？</h2>
  <p>一个地区的卫生总支出增长时，即使住户自付金额没有下降，自付占比也可能下降。本练习检验描述性假设「2023 年占比低于 2010 年」，再检查基准年和终点变化是否影响判断。它无法识别单项医保政策的因果效应。</p>
  <p>这是独立分析，未使用某篇论文的原始数据和代码。A 类代表原研究复现，C 类为模拟数据教学复算，D 类仅练习设计。</p>

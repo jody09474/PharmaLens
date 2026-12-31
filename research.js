@@ -108,6 +108,12 @@ function coding(){
 
 // English and Chinese aliases matching title/registry text only. Never infer research findings.
 const dailyConcepts=[
+ [/extended dominance|扩展支配/i,'5_18','增量排序','检查是否剔除被支配方案并重算相邻增量。'],
+ [/cost.effectiveness frontier|成本效果前沿/i,'5_19','效率前沿','核对阈值改变时最优方案如何切换。'],
+ [/cost.minimi[sz]ation|成本最小化/i,'5_20','等效证据','回到原研究，查临床终点、预设界值与置信区间。'],
+ [/tunnel state|隧道状态/i,'7_15','病史记忆','检查是按入组时间还是进入状态后的时长查风险。'],
+ [/record linkage|data linkage|数据联结/i,'8_5','联结质量','分别寻找错联与漏联的评估证据。'],
+ [/phenotyp(e|ing)|表型验证/i,'8_8','事件验证','核对参照标准、验证抽样和识别误差。'],
  [/目录调整|形式审查|药品申报/i,'9_2','申报资格','先辨别在哪个评审阶段，再看统计单位。'],
  [/药品目录|医保目录|限定支付|NRDL/i,'9_1','限定支付','核实适用目录版本、险种和限定证据。'],
  [/医保谈判|参照药|budget impact|预算影响/i,'9_3','准入评价','辨别临床比较与实际替代人群的差异。'],

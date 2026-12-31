@@ -1,5 +1,5 @@
 # 下一批任务
 
-当前 96 节。先完成 5_18 至 5_20、7_13 至 7_15、8_5、8_6、8_8，新增多方案前沿和隧道状态。继续 9_4、9_5 的正式文件复核及课程。扩充编程与数据复算。
-
-按 CONTENT_STANDARDS.md 核读、编写、测试，维护 scripts/build.cjs 逐课日期、planner.js 主线、research.js 题名匹配。运行构建、报告、Node 与 Python 测试、浏览器迁移离线测试。发布前后均核对原站资源与学习记录兼容性。
+- 已入库 105 节。优先完成 9_4 协议期与续约条款、9_5 首发价格形成机制。核对通知、附件、年度实施问答和施行日期，保留 9_6 省级挂网原有内容及记录。
+- 之后依次补 6_16 至 6_19、8_11 至 8_14、10_6 至 10_8，继续扩充关联公式实操与论文精读。
+- 按 CONTENT_STANDARDS.md 验收。依次执行 node scripts/build.cjs、node scripts/report.cjs、node --test tests/lab.test.js、python3 -m unittest discover -s tests 和各浏览器流程。每次核对原站发布、缓存升级及学习数据兼容性。

@@ -2,8 +2,8 @@
  "summary": {
   "date": "2026-12-31",
   "planned": 320,
-  "released": 96,
-  "percent": 30,
+  "released": 105,
+  "percent": 32.81,
   "modules": [
    [
     "医学与药学基础",
@@ -27,7 +27,7 @@
    ],
    [
     "药物经济学",
-    18,
+    21,
     45
    ],
    [
@@ -37,12 +37,12 @@
    ],
    [
     "药物经济学建模",
-    12,
+    15,
     40
    ],
    [
     "真实世界研究与因果推断",
-    8,
+    11,
     30
    ],
    [
@@ -58,12 +58,12 @@
   ],
   "types": {
    "B": 87,
-   "S": 387,
-   "M": 181,
-   "N": 337
+   "S": 423,
+   "M": 199,
+   "N": 373
   },
-  "questions": 992,
-  "hanzi": 217132,
+  "questions": 1082,
+  "hanzi": 240709,
   "dictionary": 100,
   "labs": 52
  },
@@ -2923,16 +2923,24 @@
    "catalogPre": [
     "unit5_17"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_16",
+    "unit5_17"
+   ],
+   "hanzi": 2950,
+   "questions": 10,
+   "references": 4,
+   "lab": 50,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方手册第 4.2.16 和 4.10.8 节",
+    "已核读摘要，未复算所评述的原研究",
+    "已核读摘要",
+    "已核读摘要，不据此重建未列明的策略明细"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_19",
@@ -2942,16 +2950,22 @@
    "catalogPre": [
     "unit5_18"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_18"
+   ],
+   "hanzi": 3009,
+   "questions": 10,
+   "references": 4,
+   "lab": 50,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读正文经济评价方法、表 3、图 1 相关结果与效用情景说明，未重跑微观模拟",
+    "已核读摘要，未复算原研究各项策略",
+    "已核读摘要"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_20",
@@ -2961,16 +2975,25 @@
    "catalogPre": [
     "unit5_19"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit5_19",
+    "unit6_9",
+    "unit6_10"
+   ],
+   "hanzi": 2490,
+   "questions": 10,
+   "references": 4,
+   "lab": 21,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 题录和摘要，未复算原文试验或模拟数据",
+    "核读摘要，作为辨认设计的报告指南入口，非当前全部规范的综述",
+    "核读摘要目的、方法、人数及作者结论，未核查该文引用的等效试验",
+    "核读 4.2.18 至 4.2.21，适用 NICE 评估语境"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit5_21",
@@ -4540,16 +4563,24 @@
    "catalogPre": [
     "unit7_12"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_12",
+    "unit5_12"
+   ],
+   "hanzi": 3061,
+   "questions": 10,
+   "references": 4,
+   "lab": 3,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读全文相关章节（转移动力学数组、Applying State and Transition Rewards 及 Box 2）",
+    "已核读全文第 5.1 节及 R 代码",
+    "已核读全文案例设定及转移奖励说明",
+    "已核读全文相关章节（模型结构、Costs and Resource Use 与讨论中的费用局限）"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_14",
@@ -4559,16 +4590,24 @@
    "catalogPre": [
     "unit7_13"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_13",
+    "unit5_10",
+    "unit5_17"
+   ],
+   "hanzi": 2644,
+   "questions": 10,
+   "references": 4,
+   "lab": 28,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要",
+    "已核读全文第 5.2 节及对应 R 代码",
+    "已核读摘要与全文模型结构段落，未核验补充材料的具体权重"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_15",
@@ -4578,16 +4617,24 @@
    "catalogPre": [
     "unit7_14"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit7_13",
+    "unit7_14",
+    "unit7_10"
+   ],
+   "hanzi": 2621,
+   "questions": 10,
+   "references": 3,
+   "lab": 51,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读引言、隧道状态扩展规则与转移概率数组相关段落",
+    "核读模型示意及一周期隧道的假设，未复算效果与价格",
+    "核读模型中非转移性复发分支及隧道内出口，未评价具体治疗优劣"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit7_16",
@@ -5188,16 +5235,25 @@
    "catalogPre": [
     "unit8_4"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_4",
+    "unit6_4"
+   ],
+   "hanzi": 2234,
+   "questions": 10,
+   "references": 5,
+   "lab": 49,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方法律文本（第6、13、28、29、51、55、73、74条）",
+    "已核读官方技术文章（联结方法、表1、错误影响和质量评估举例）",
+    "已核读摘要（Europe PMC，PMID 26297363）",
+    "已核读官方文件（数据来源与跨源联结相关段落）",
+    "已核读全文中的第 1.3、6.3、12.3 项及对应说明"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_6",
@@ -5207,16 +5263,26 @@
    "catalogPre": [
     "unit8_5"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_5",
+    "unit1_9",
+    "unit1_13"
+   ],
+   "hanzi": 2263,
+   "questions": 10,
+   "references": 5,
+   "lab": 15,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读官方文件（Introduction、Find ICD-10-CM codes）",
+    "已核读官方技术文档（名称归并、规范名、RXCUI 与 RXAUI）",
+    "已核读官方说明（Structure、More than one ATC code for a medicinal substance、Other general principles）",
+    "已核读摘要（Europe PMC，PMID 23794587）",
+    "已核读全文中的第 6.2、7.1 项及说明"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_7",
@@ -5250,16 +5316,25 @@
    "catalogPre": [
     "unit8_7"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_6",
+    "unit8_7",
+    "unit6_13"
+   ],
+   "hanzi": 2305,
+   "questions": 10,
+   "references": 4,
+   "lab": 21,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "已核读摘要（Europe PMC，PMID 25369203）",
+    "已核读摘要（Europe PMC，PMID 37868152）",
+    "已核读官方文件（Data quality、Completeness、Accuracy 相关段落）",
+    "已核读全文中的第 6.2、7.1 项及说明"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_9",

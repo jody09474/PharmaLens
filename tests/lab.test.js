@@ -251,3 +251,35 @@ test('隧道模型的逐期人数与独立生存乘积一致',()=>{
  }
  a.throws(()=>M.tunnel(20,.1,.2,.2,.5));a.throws(()=>M.tunnel(1,1.1,0,0,6))
 })
+test('协议到期按月预算与独立等差数列对照，含零过渡、节约和非法值',()=>{
+ for(const n of [1,120,311]){
+  for(const k of [0,1,2,3,4,5,6]){
+   const v=M.transition(n,800,600,k),old=k?n*(k+1)/2:0
+   eq(v.monthsOld,old);eq(v.total,600*n*12+old*200);eq(v.difference,old*200)
+   for(const r of v.months)eq(r.old+r.replaced,n)
+   eq(M.transition(n,600,800,k).difference,-v.difference)
+  }
+ }
+ a.throws(()=>M.transition(3,.1,-1,3));a.throws(()=>M.transition(1,2,3,7));a.throws(()=>M.transition(1,2,3,1.5))
+ a.match(ctx.labs[52][4](120,800,600,6),/94[8],000 元/)
+ a.match(ctx.labs[52][4](120,800,600,3),/48,000 元/)
+})
+test('操作指引第一章分档的边界及无效分项',()=>{
+ for(const [p,c,e,b] of [[0,0,0,'低'],[20,20,19,'低'],[20,20,20,'较高'],[35,30,24,'较高'],[35,30,25,'高'],[60,50,40,'高']]){
+  a.equal(M.band(p,c,e).level,b)
+  a.ok(ctx.labs[53][4](p,c,e).includes('自评点数'+b))
+ }
+ a.throws(()=>M.band(61,20,20));a.throws(()=>M.band(20,20,-1));a.throws(()=>M.band(10,60,40))
+})
+test('续约与首发价格课八道数值题复算，先修及题名匹配',()=>{
+ const cases={'9_4':[180+120+60,(60+30)*150,200-120,90*700*12],'9_5':[90-38-21-27,960*36/24,Math.ceil(45/20)*750,100*(1200/900-1)]}
+ const source=['library','research'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
+ const suggest=vm.runInNewContext(source+'\ndailyLessons')
+ for(const [id,expected] of Object.entries(cases)){
+  const x=all.find(y=>y.id==='unit'+id),qs=x.questions.filter(q=>q.type==='N')
+  a.equal(qs.length,4)
+  qs.forEach((q,i)=>a.ok(Math.abs(q.value-expected[i])<=q.eps+1e-9,q.question))
+  a.ok(x.refs.every((r,i)=>r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
+  a.equal(suggest({title:x.title},[])[0].id,x.id)
+ }
+})

@@ -368,3 +368,43 @@ if(typeof labs!=='undefined'){
     '<details><summary>逐期核对人数（含第 0 期）</summary>'+trace.map(([a,b,c,d],i)=>'<p>'+i+' 期 · 首期 '+fmt(a)+'，次期 '+fmt(b)+'，长期 '+fmt(c)+'，死亡 '+fmt(d)+'。合计 '+fmt(a+b+c+d)+'。</p>').join('')+'</details>'
  },'封闭队列同时起病，无复发、康复和新增患者。按进入状态后的时长更新死亡概率，死亡后不能返回。显示的是期望人数，计算时不逐期取整。'])
 }
+
+// Policy teaching scenarios. These functions do not determine individual benefits or any real drug price.
+const PolicyPractice=(()=>{
+ function transition(n,oldCost,newCost,k){
+  if(!Number.isInteger(n)||n<1||n>1e7)throw Error('人数须为 1 至一千万的整数')
+  if(![oldCost,newCost].every(x=>Number.isFinite(x)&&x>=0&&x<=1e7))throw Error('每人每月支出须在 0 至一千万元之间')
+  if(!Number.isInteger(k)||k<0||k>6)throw Error('过渡期月数限 0 至 6 的整数')
+  const months=Array.from({length:12},(_,i)=>{
+   const old=k&&i<k?n*(k-i)/k:0
+   return {old,replaced:n-old,cost:old*oldCost+(n-old)*newCost}
+  })
+  const total=months.reduce((s,x)=>s+x.cost,0)
+  return {months,total,monthsOld:months.reduce((s,x)=>s+x.old,0),difference:total-12*n*newCost}
+ }
+ function band(p,c,e){
+  if(![p,c,e].every((x,i)=>Number.isFinite(x)&&x>=0&&x<=[60,50,40][i]))throw Error('请依次输入 0–60、0–50、0–40 内的教学点数')
+  const sum=+(p+c+e).toFixed(8)
+  return {sum,level:sum>=90?'高':sum>=60?'较高':'低',gap:sum>=90?0:+((sum>=60?90:60)-sum).toFixed(8)}
+ }
+ return {transition,band}
+})()
+if(typeof module!=='undefined')Object.assign(module.exports,PolicyPractice)
+if(typeof labs!=='undefined'){
+ const {transition,band}=PolicyPractice
+ labs.push(
+ ['协议到期与过渡期预算',18,'基线人数|原方案基金支出（元/人月）|替代方案基金支出（元/人月）|模拟过渡期月数',[120,800,600,6],(n,a,b,k)=>{
+   const x=transition(n,a,b,k)
+   return '<strong>全年基金支出 '+fmt(x.total)+' 元</strong><p>原方案 '+fmt(x.monthsOld)+' 人月 · 相对立即切换的增支 '+fmt(x.difference)+' 元</p>'+
+    plot([x.months.map(z=>z.cost),x.months.map(()=>b*n)],['逐月切换','立即切换'],'横轴为第 1 至 12 月，纵轴为月支出（元）。差额为负表示节约。')+
+    steps('每月费用＝原方案人数×原方案月支出＋已转用人数×替代月支出。十二个月逐月相加，再减去全员立即转用的全年支出。','改变月数或交换两种支出，观察差额符号。过渡期为零时两个情景重合。')+
+    '<details><summary>检查每月人数和支出</summary>'+x.months.map((z,j)=>'<p>'+(j+1)+' 月 · 原方案 '+fmt(z.old)+' 人，替代 '+fmt(z.replaced)+' 人，共 '+fmt(z.cost)+' 元</p>').join('')+'</details>'
+ },'假设固定队列，年初起算，过渡期内每月末等量转用，允许小数期望人数。月均支出为模拟基金金额，忽略退出和新增。这是情景比较，实际安排以对应文件为准。'],
+ ['企业自评点数与分档边界',0,'药学基础点数（0–60）|临床需求点数（0–50）|循证证据点数（0–40）',[35,30,24],(p,c,e)=>{
+   const z=band(p,c,e)
+   return '<strong>教学合计 '+fmt(z.sum)+' 点 · 自评点数'+z.level+'</strong>'+
+    chart('<rect x="20" y="66" width="120" height="28" fill="#8c94aa"/><rect x="140" y="66" width="60" height="28" fill="#b97723"/><rect x="200" y="66" width="120" height="28" fill="#15877a"/><path d="M'+(20+z.sum*2)+' 48v60" stroke="currentColor" stroke-width="4"/><text x="16" y="126">0</text><text x="132" y="126">60</text><text x="192" y="126">90</text><text x="298" y="126">150</text><text x="54" y="152">低</text><text x="150" y="152">较高</text><text x="254" y="152">高</text>','总点数 '+z.sum+'，竖线标出当前分档位置')+
+    steps('三项相加。低于 60 为低，60 至不足 90 为较高，90 至 150 为高。'+(z.gap?'距更高一档的数值边界还差 '+fmt(z.gap)+' 点。':'已进入最高一档。'),'保持前两项，把第三项依次改为 24、25。跨过边界会改变分档，不会确定价格、医保支付资格或治疗效果。')+
+    '<a target="_blank" rel="noopener noreferrer" href="https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html">核查试行操作指引第一章 ↗</a>'
+ },'2027 年 1 月 1 日起试行的操作指引。仅演示三个汇总数的分档，未模拟单项选择、组内互斥、减点、书证审核或品种适用性。假设输入已核定，不用于企业正式申报。'])
+}

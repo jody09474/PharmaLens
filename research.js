@@ -108,6 +108,8 @@ function coding(){
 
 // English and Chinese aliases matching title/registry text only. Never infer research findings.
 const dailyConcepts=[
+ [/首发价|launch pric/i,'9_5','首发价格','核查试行日期、自评分档与首发价格的口径。'],
+ [/续约|协议期|支付标准有效期/i,'9_4','协议衔接','核对正式目录及过渡期，区分调出和转常规管理。'],
  [/extended dominance|扩展支配/i,'5_18','增量排序','检查是否剔除被支配方案并重算相邻增量。'],
  [/cost.effectiveness frontier|成本效果前沿/i,'5_19','效率前沿','核对阈值改变时最优方案如何切换。'],
  [/cost.minimi[sz]ation|成本最小化/i,'5_20','等效证据','回到原研究，查临床终点、预设界值与置信区间。'],

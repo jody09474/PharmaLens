@@ -125,6 +125,8 @@ function setRange(){
  const range=Math.max(2,Math.abs(v)*2)
  dial.min=prob?0:v<0?-range:0;dial.max=prob?1:range
  dial.step=prob?.005:Number.isInteger(v)?1:range/100
+ if(+id===53){dial.max=[60,50,40][j];dial.step=1}
+ if(+id===52&&j===3){dial.max=6;dial.step=1}
  dial.dataset.ready='1'
  updateSliders(Array.from(main.querySelectorAll('#labForm input'),x=>x.valueAsNumber))
 }

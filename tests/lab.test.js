@@ -200,3 +200,29 @@ test('Cox 模型预测、锐断点局部均值与工具变量边界',()=>{
  const d=M.discontinuity(100,85,2,1,10);eq(d.tau,-15);eq(d.naive,0);a.throws(()=>M.discontinuity(1,0,1,1,-1))
  eq(M.wald(.25,.55,12,15).estimate,10);a.throws(()=>M.wald(.25,.25,12,15))
 })
+test('两种原因别风险的竞争，积分、无事件与极小风险',()=>{
+ const v=M.competing(.2,.1,1)
+ const integral=rate=>Array.from({length:10000},(_,j)=>rate*Math.exp(-.3*(j+.5)/10000)/10000).reduce((x,y)=>x+y,0)
+ eq(v.first,integral(.2));eq(v.second,integral(.1))
+ for(const r of [[0,0,1],[0,2,1],[.1,0,.1],[100,100,100],[10,10,0],[.2,.1,1]]){
+  const w=M.competing(...r)
+  eq(w.stay+w.first+w.second,1);eq(w.exit,1-w.stay)
+ }
+ a.ok(M.competing(1e-20,1e-20,1).first>0)
+ a.ok(M.competing(.2,.2,1).first<v.first)
+ a.throws(()=>M.competing(-1,.2,3));a.throws(()=>M.competing(.3,NaN,1))
+})
+test('两种效用测量的无差异点与解释边界',()=>{
+ const x=M.elicit(10,7,.8)
+ eq(x.tto,.7);eq(x.sg,.8);eq(x.delta,-1);eq(x.diff,-.1)
+ eq(M.elicit(20,12,.6).delta,0);eq(M.elicit(10,0,1).diff,-1)
+ for(const r of [[0,0,1],[10,12,1],[4,-1,0],[10,4,1.1]])a.throws(()=>M.elicit(...r))
+})
+test('限定条款核查的最宽可行区间与极端缺失',()=>{
+ const v=M.evidenceBounds(200,120,30)
+ eq(v.lower,.6);eq(v.upper,.75);eq(v.observed,12/17);a.equal(v.no,50)
+ const w=M.evidenceBounds(200,121,29)
+ eq(w.upper,v.upper);eq(w.lower-v.lower,.005)
+ a.equal(M.evidenceBounds(200,0,200).observed,null)
+ a.throws(()=>M.evidenceBounds(10,7,4));a.throws(()=>M.evidenceBounds(0,0,0));a.throws(()=>M.evidenceBounds(6,.5,1))
+})

@@ -228,7 +228,23 @@ const PracticeMath=(()=>{
   expect(Math.abs(first)>1e-10,'两组接受干预的概率差为零或过小，无法计算')
   return {first,reduced:y1-y0,estimate:(y1-y0)/first}
  }
- return {beta,gamma,lognormal,cox,discontinuity,wald}
+ function competing(a,b,t){
+  expect([a,b,t].every(x=>Number.isFinite(x)&&x>=0&&x<=100),'两个原因别风险率和年数都需介于 0 与 100 之间')
+  const total=a+b,stay=Math.exp(-total*t),exit=total*t===0?0:-Math.expm1(-total*t)
+  return {stay,first:total?exit*(a/total):0,second:total?exit*(b/total):0,total,exit}
+ }
+ function elicit(years,full,p){
+  expect(Number.isFinite(years)&&years>0&&years<=100,'健康状态持续时间需大于 0 且不超过 100 年')
+  expect(full>=0&&full<=years,'等价完全健康年数需在 0 与总年数之间')
+  probability(p)
+  return {tto:full/years,sg:p,diff:full/years-p,delta:full-years*p}
+ }
+ function evidenceBounds(n,yes,unknown){
+  expect([n,yes,unknown].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9)&&n>0,'请填写非负整数，总数必须大于零且不超过十亿')
+  expect(yes+unknown<=n,'已确认符合和证据不足的合计不能超过总数')
+  return {no:n-yes-unknown,lower:yes/n,upper:(yes+unknown)/n,observed:n===unknown?null:yes/(n-unknown)}
+ }
+ return {beta,gamma,lognormal,cox,discontinuity,wald,competing,elicit,evidenceBounds}
 })()
 if(typeof module!=='undefined')Object.assign(module.exports,PracticeMath)
 if(typeof labs!=='undefined'){
@@ -258,6 +274,26 @@ if(typeof labs!=='undefined'){
  ['工具变量与 Wald 比值',27,'Z＝0 时治疗概率|Z＝1 时治疗概率|Z＝0 时平均结局|Z＝1 时平均结局',[.25,.55,12,15],(p,q,u,v)=>{
   const z=D.wald(p,q,u,v)
   return '<strong>Wald 比值 '+fmt(z.estimate)+' 结局单位</strong>'+plot([[p,q]],['接受治疗的概率'],'横轴依次为工具变量取 0、1 的两组。第一阶段差异接近零时比值很不稳定。')+steps('第一阶段 '+fmt(z.first)+'，简化式结局差 '+fmt(z.reduced)+'。结局差除以治疗概率差，得到 '+fmt(z.estimate)+'。','固定结局差，把第二组治疗概率调近第一组。即使比值很大，也不能据此证明强相关或排除直接作用。')
- },'二元工具与二元治疗。需相关性、独立性、排除限制、单调性和一致性等条件才解释为依从者局部平均效应。组均值无法验证全部条件。']
+ },'二元工具与二元治疗。需相关性、独立性、排除限制、单调性和一致性等条件才解释为依从者局部平均效应。组均值无法验证全部条件。'],
+ ['竞争风险与首次事件',20,'事件 A 风险率（每人年）|事件 B 风险率（每人年）|观察年数',[.2,.1,1],(a,b,t)=>{
+  const v=D.competing(a,b,t),single=-Math.expm1(-a*t)
+  const curve=key=>steps31(x=>D.competing(a,b,x*t)[key])
+  return '<strong>先发生 A '+percent(v.first)+' · 先发生 B '+percent(v.second)+'</strong><p>期末均未发生 '+percent(v.stay)+'，至少一种发生 '+percent(v.exit)+'。</p>'+
+   plot([curve('first'),curve('second')],['A 的累积发生概率','B 的累积发生概率'],'横轴从 0 到 '+fmt(t)+' 年，纵轴为概率。风险率相同时两条曲线重合。')+
+   steps('先合计风险率 λ＝'+fmt(v.total)+' /人年。离开概率为 1−exp(−λt)。'+(v.total?'按原因别风险率占比分配，A 占 '+percent(a/v.total)+'，B 占 '+percent(b/v.total)+'。':'没有出口，所有人均留在起始状态。')+'三项概率相加为 '+fmt(v.first+v.second+v.stay)+'。','若只用 A 的风险率计算，得到 '+percent(single)+'，比有竞争时高 '+fmt(100*(single-v.first))+' 个百分点。保持 A 不变，增加 B，检查 A 的累积发生概率。')
+ },'教学模拟。两类事件相互竞争，只记录先发生的一种。两种原因别风险率恒定，起点相同。不能直接套用于重复事件、变化的风险率或周期中途再次转移。'],
+ ['时间权衡与标准赌局',14,'目标状态持续年数 T|等价完全健康年数 x|赌局无差异概率 p',[10,7,.8],(t,x,p)=>{
+  const v=D.elicit(t,x,p)
+  return '<strong>时间权衡 '+fmt(v.tto)+' · 标准赌局 '+fmt(v.sg)+'</strong>'+
+   chart('<path stroke="currentColor" d="M35 12V149H318" fill="none"/><path stroke="#138d82" stroke-width="3" d="M35 149L315 25"/><path d="M35 '+(149-124*v.tto)+'h280" stroke="#5989e3" stroke-width="3" stroke-dasharray="6 3"/><circle cx="'+(35+p*280)+'" cy="'+(149-124*p)+'" r="5" fill="currentColor"/><text x="3" y="24">'+fmt(t)+'</text><text x="30" y="170">0</text><text x="302" y="170">1</text>','概率与等价年数。无差异点 p 对应 '+fmt(t*p)+' 年。')+
+   '<p class="muted">横轴为完全健康概率，纵轴为健康等价年数。斜线为赌局期望，圆点标记输入的 p。水平虚线为 x，交点的横坐标为 x/T。</p>'+
+   steps('在两次独立的无差异回答下，时间权衡 u＝x/T＝'+fmt(v.tto)+'。标准赌局 u＝p×1＋(1−p)×0＝'+fmt(v.sg)+'。将两种效用分别乘以 T，前者减后者相差 '+fmt(v.delta)+' QALY。','若令 p 等于 x/T，两种方法的结果相同。保持 x 不变、改动 p，观察差异。两者不一致时应探究风险态度、时间偏好和提问方式，不能简单求平均。')
+ },'教学模拟。完全健康为 1，死亡为 0。限不劣于死亡的状态、时长线性、不贴现，赌局假定满足期望效用。输入是假设受访者给出的无差异点，未使用真实量表。'],
+ ['限定支付与证据缺失',0,'待核对的药品费用记录数|确认符合的记录数|证据不足的记录数',[200,120,30],(n,k,u)=>{
+  const v=D.evidenceBounds(n,k,u)
+  return '<strong>全部记录的符合比例介于 '+percent(v.lower)+' 与 '+percent(v.upper)+' 之间</strong><p>已确认不符合 '+v.no+' 条。仅看证据完备记录，符合比例为 '+(v.observed==null?'无法计算':percent(v.observed))+'。</p>'+
+   plot([steps31(z=>(k+u*z)/n)],['全部记录的符合比例'],'横轴是假定的缺失组符合比例，从 0 到 1。纵轴是该情景下全部记录的符合比例。')+
+   steps('下界＝确认符合数 ÷ 总数。上界＝（确认符合数＋证据不足数）÷ 总数。上下界相差 '+fmt(100*u/n)+' 个百分点。','若补到一份证明确实符合的材料，应同时给符合数加一、证据不足数减一。留意哪个界限改变。')
+ },'同一险种、同一时段、同一限定条款。每条记录属于且只属于一种审核状态。界限来自缺失信息，不代表统计置信区间或个人报销承诺。']
  )
 }

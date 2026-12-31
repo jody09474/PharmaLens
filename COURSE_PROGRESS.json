@@ -1,6 +1,6 @@
 {
  "summary": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "planned": 320,
   "released": 84,
   "percent": 26.25,
@@ -65,7 +65,7 @@
   "questions": 872,
   "hanzi": 184557,
   "dictionary": 100,
-  "labs": 47
+  "labs": 50
  },
  "rows": [
   {

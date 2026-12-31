@@ -2,8 +2,8 @@
  "summary": {
   "date": "2026-12-31",
   "planned": 320,
-  "released": 109,
-  "percent": 34.06,
+  "released": 111,
+  "percent": 34.69,
   "modules": [
    [
     "医学与药学基础",
@@ -32,7 +32,7 @@
    ],
    [
     "医学统计与流行病学",
-    17,
+    19,
     35
    ],
    [
@@ -58,14 +58,14 @@
   ],
   "types": {
    "B": 87,
-   "S": 439,
-   "M": 207,
-   "N": 389
+   "S": 447,
+   "M": 211,
+   "N": 397
   },
-  "questions": 1122,
-  "hanzi": 249739,
+  "questions": 1142,
+  "hanzi": 253898,
   "dictionary": 100,
-  "labs": 55
+  "labs": 56
  },
  "rows": [
   {
@@ -3928,16 +3928,24 @@
    "catalogPre": [
     "unit6_17"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_17",
+    "unit6_5"
+   ],
+   "hanzi": 2015,
+   "questions": 10,
+   "references": 4,
+   "lab": 13,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 题录和摘要，未使用个体资料或回归表",
+    "核读 Europe PMC 摘要，未将近似校正用于调整后的总体效应",
+    "核读 R stats 的调用参数、拟合说明及警告",
+    "核读 R stats 关于 binomial 和 logit 的说明"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_19",
@@ -3947,16 +3955,24 @@
    "catalogPre": [
     "unit6_18"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_18",
+    "unit6_17"
+   ],
+   "hanzi": 2144,
+   "questions": 10,
+   "references": 4,
+   "lab": 55,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 收录的论文摘要，未复核全文算法",
+    "核读 Europe PMC 摘要及题录，未审查实际零费用编码和全文诊断",
+    "核读 R stats 手册的参数、用法与例子",
+    "核读 R stats 手册的说明、参数和返回对象"
+   ],
+   "updated": "2026-12-31",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_20",

@@ -320,3 +320,24 @@ test('统计 16 至 17 的练习复算与引文登记',()=>{
   x.refs.forEach((r,i)=>a.ok(r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
  }
 })
+test('二项模型从优势回到风险，核对两部预算两种顺序和边界',()=>{
+ const alpha=Math.log(.25),b=Math.log(12/7)
+ eq(B.logistic(alpha,b,0),.2);eq(B.logistic(alpha,b,1),.3)
+ const z=M.twoPartBudget(1000,.4,2000,.5,1800)
+ eq(z.delta,100);eq(z.total,100000);eq(z.coverage,200);eq(z.intensity,-100);eq(z.first,-80);eq(z.second,180)
+ for(const p of [0,.3,1])for(const q of [0,.75,1]){
+  const w=M.twoPartBudget(240,p,600,q,400)
+  eq(w.coverage+w.intensity,w.first+w.second);eq(w.total,240*(w.alt-w.base))
+ }
+ for(const v of [[0,.2,1,0,2],[1.2,.5,1,0,2],[1,.1,0,0,1],[10,.3,20,1.1,20],[10,-.1,50,.1,60]])a.throws(()=>M.twoPartBudget(...v))
+})
+test('逐题复核统计学 18、19 课的八项计算及引文',()=>{
+ const cases={'6_18':[(60/40)/(40/60),1/(1+Math.exp(-Math.log(.25/.75)-Math.log(3))),100*((.2+.6)-(.1+.5))/2,Math.sqrt(4/100)],
+  '6_19':[Math.exp((Math.log(400)+Math.log(1600))/2),.35*2400,(.4*3000-.25*4000)*500,.45*(1600-2000)]}
+ for(const [k,nums] of Object.entries(cases)){
+  const x=all.find(v=>v.id==='unit'+k),qs=x.questions.filter(q=>q.type==='N')
+  a.equal(nums.length,qs.length)
+  qs.forEach((q,i)=>a.ok(Math.abs(q.value-nums[i])<=q.eps+1e-10))
+  x.refs.forEach((r,i)=>a.ok(r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
+ }
+})

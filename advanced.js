@@ -430,3 +430,19 @@ if(typeof labs!=='undefined')labs.push(['基线调整与残差诊断',11,'常规
  steps('组内交叉和 '+fmt(z.b*16)+' ÷ 16 得共同斜率 '+fmt(z.b)+'。随访均值差 − 2 × 斜率得到调整差。','残差平方和 '+fmt(z.sse)+'，除以 3 估计残差方差，再乘 11/12 后开方得组别标准误。试着只调基线为 4 的常规组患者。')+
  '<div class="wide"><table><tr><th>组别</th><th>基线</th><th>随访</th><th>拟合</th><th>残差</th></tr>'+y.map((v,i)=>'<tr><td>'+(i<3?'常规':'教育')+'</td><td>'+z.x[i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(z.fitted[i])+'</td><td>'+fmt(z.res[i])+'</td></tr>').join('')+'</table></div>'
 },'教学模拟。请填写六名患者的随访分数（0–20）。假设独立同方差、斜率相同。直线可能超出量表范围，零残差不代表真实误差为零。'])
+
+function twoPartBudget(n,p,a,q,b){
+ if(!Number.isInteger(n)||n<1||n>1e7)throw Error('人数请填 1 至 10000000 的整数。')
+ if(![p,q].every(x=>x>=0&&x<=1))throw Error('费用发生概率在 0 到 1 之间。')
+ if(![a,b].every(x=>x>0&&x<=1e8))throw Error('正费用均值须大于 0，不超过一亿元。')
+ const base=p*a,alt=q*b,delta=alt-base
+ return {base,alt,delta,total:n*delta,coverage:(q-p)*a,intensity:q*(b-a),first:p*(b-a),second:(q-p)*b}
+}
+if(typeof module!=='undefined')module.exports.twoPartBudget=twoPartBudget
+if(typeof labs!=='undefined')labs.push(['两部模型与覆盖变化',18,'参保人数|常规 · 费用发生概率|常规 · 正费用均值（元）|新方案 · 费用发生概率|新方案 · 正费用均值（元）',[1000,.4,2000,.5,1800],(...v)=>{
+ const [n,p,a,q,b]=v,z=twoPartBudget(...v)
+ return '<strong>全体人均差 '+fmt(z.delta)+' 元 · 总预算差 '+fmt(z.total)+' 元</strong><p>常规 '+fmt(z.base)+' 元/人，新方案 '+fmt(z.alt)+' 元/人。正值为增支。</p>'+
+ plot([[z.base,q*a,z.alt],[z.base,p*b,z.alt]],['先改发生概率','先改正费用均值'],'横轴依次为常规、只替换一项、新方案，纵轴为全体人均费用（元）。两条线的首尾相同。')+
+ steps('每人差额＝'+fmt(q)+' × '+fmt(b)+' − '+fmt(p)+' × '+fmt(a)+'。再乘 '+n+' 人。','先改变覆盖，分项为 '+fmt(z.coverage)+' 与 '+fmt(z.intensity)+' 元。先改变强度，分项为 '+fmt(z.first)+' 与 '+fmt(z.second)+' 元。顺序改变分项归属，总差相同。')+
+ '<p>'+(z.base>b?'即使新方案全员发生费用，预算仍低于常规。':'两方案期望支出相等时，新方案发生概率为 '+(100*z.base/b).toFixed(3)+'%。')+'</p>'
+},'同质教学人群，费用定义及观察窗一致。正费用均值为给定参数，发生概率为零时不是可从该组估算的均值。演示两部模型的合成与分解，不拟合实际数据。'])

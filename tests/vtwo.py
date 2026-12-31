@@ -16,7 +16,7 @@ with site() as url,sync_playwright() as pw:
         p.evaluate("x=>location.hash=x",path)
         p.wait_for_function("x=>route==x.split('/')[0] && id===(x.split('/')[1]||'') && !document.querySelector('#pendingCourse,#awaitQuiz')",arg=path)
         check()
-    assert p.evaluate("me.minutes===45 && editions.length>=11 && routeMap.length===320 && labs.length===55 && questions.length===editions.reduce((t,x)=>t+x.keys.length,32)")
+    assert p.evaluate("me.minutes===45 && editions.length>=11 && routeMap.length===320 && labs.length===56 && questions.length===editions.reduce((t,x)=>t+x.keys.length,32)")
     assert p.locator('nav a').count()==5
     for width in [320,790,980,1280]:
         p.set_viewport_size(dict(width=width,height=890))

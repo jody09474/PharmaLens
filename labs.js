@@ -62,7 +62,8 @@ labs.push(
  },'两个事件时点，删失发生在中间。假定独立删失，无竞争事件。'],
  ['Logistic 回归',11,'截距 α|回归系数 β|自变量 x',[-2,.6,3],(a,b,x)=>{
   if(Math.abs(b)>50)throw Error('本演示限制斜率绝对值不超过 50')
-  return '预测概率 '+percent(Bench.logistic(a,b,x))+plot([steps31(z=>Bench.logistic(a,b,x-5+10*z))],['预测概率'],'横轴从 x−5 至 x+5，中点为当前值')+steps('η = α + βx = '+fmt(a+b*x)+'，p = 1/(1+e⁻η)','每增加一个单位，优势乘以 '+Number(Math.exp(b).toPrecision(4))+'。这是优势比，不能直接解释为风险比。')
+  const current=Bench.logistic(a,b,x),next=Bench.logistic(a,b,x+1)
+  return '预测概率 '+percent(current)+'<p>将 x 增加 1 后为 '+percent(next)+'，概率差 '+fmt(100*(next-current))+' 个百分点。'+(current>1e-10?'预测风险比 '+Number((next/current).toPrecision(5))+'。':'当前概率太小，省略比值。')+'</p>'+plot([steps31(z=>Bench.logistic(a,b,x-5+10*z))],['预测概率'],'横轴从 x−5 至 x+5，中点为当前值')+steps('η = α + βx = '+fmt(a+b*x)+'，p = 1/(1+e⁻η)','每增加一个单位，优势乘以 '+Number(Math.exp(b).toPrecision(4))+'。这是优势比，不能直接解释为风险比。')
  },'二分类结局，给定系数演示模型预测，不对样本拟合。'],
  ['倾向评分匹配',27,'治疗个体评分|对照 A|对照 B|对照 C|评分尺度卡钳',[.45,.3,.48,.7,.05],(...v)=>{
   const r=Bench.match(...v)

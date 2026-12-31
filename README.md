@@ -66,3 +66,10 @@ PubMed 以 23 种重点期刊的 ISSN、别名和专业词检索，每次最多�
 - 手动运行 `python3 scripts/update.py all`，也可选 policy、industry、papers、news、archive。旧版 pubmed.py 和测试保留供兼容使用，新网站以 feed.json 为准。修改 scripts/sources.json 的末列可暂停单个来源，增加新站需增加解析、域名校验和测试。scripts/journals.txt 配置刊名、别名、ISSN。移除来源前需处理存量记录。可在工作流取消每小时补充资讯一行的注释，先确认访问规则和额度。
 - feed.json 包含 schema、checked_at、updated_at、sources、items、today、archive、journals。items 通用字段为 id、kind、source、title、date、url、tags、added，扩展字段可缺省。每源保留最近 300 条，论文 1500 条，另保留教学锚点与最近 180 日归档引用，修订最多 6 次。历史全站检索仅覆盖保留范围。网站只部署白名单静态资源和两份公开 JSON。
 - 测试用 `python3 -m unittest discover -s tests` 和 `node --test tests/lab.test.js`。另装有 Playwright 和 Chromium 的开发环境还可运行 `python3 tests/browser.py`、`python3 tests/upgrade.py`、`python3 tests/vtwo.py`。改界面后请更新 sw.js 的版本。公开仓库的 main 推送会触发部署，勿上传笔记、个人备份、密钥和限制再分发的全文。
+
+## 本轮学习入口
+
+- [连续学习路径](https://jody09474.github.io/PharmaLens/#path) 包含可直接学习的正式课程，未写条目不计入进度。
+- [回归分析第一课](https://jody09474.github.io/PharmaLens/#item/unit6_16) 可连续读到两部费用模型。每课后可去实验、软件实操和解析题。
+- [四策略模型英文精读](https://jody09474.github.io/PharmaLens/#papers/36112849) 可进入 [表 3 复算](https://jody09474.github.io/PharmaLens/#project/replication)。比较论文同期与作者修订代码，公开模型参数用于方法教学。
+- [课程与题库清单](COURSES.md) · [进度](PROGRESS.md) · [测试记录](TEST_REPORT.md) · [下批具体任务](NEXT_TASKS.md)。

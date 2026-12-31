@@ -38,6 +38,8 @@ function longLesson(x){
  <details id="contents"><summary>本课目录</summary><input type="search" placeholder="搜索章节及正文" aria-label="搜索章节及正文" id="chapterSearch"><div class="stack">${names.map((t,j)=>btn('heading',(marked.has(String(j))?'★ ':'')+t,'link','',j)).join('')}</div></details>
  <div id="reader">${html.join('')}</div>
  <h2 class="lessonSection">交互练习</h2>${row('lab/'+x.lab,labs[x.lab][0],'调整教学参数，再回到本课',tile('lab'))}
+ ${workshops.map((w,i)=>w.lesson===x.id?row('program/'+(i+1),w.name,'Python、R 和 Excel 实操'):'').join('')}
+ ${closeReads.filter(p=>p.lesson===x.id).map(p=>row('papers/'+p.pmid,p.title,'相关英文精读 · '+p.journal)).join('')}
  <h2>参考与证据</h2>${x.refs.map(cite).join('')}<small>课内自设数字仅用于教学。文献及原始数据请按标示范围核查。</small>
  <h2>课后练习</h2>${quizHTML(forUnit(x))}
  <div class="gap">${prev?row('item/'+prev.id,'上一课',prev.title):''}${next?row('item/'+next.id,'下一课',next.title):''}${actionLink('path','返回学习路径')}</div>`

@@ -1,5 +1,23 @@
-# 下一批任务
+# 下批任务与恢复步骤
 
-- 已入库 111 节。已核对表 3 并完成第 4 篇精读及第 3 个实战。
-- 之后依次补 统计回归的四项软件练习、8_11 至 8_14、10_6 至 10_8，继续扩充关联公式实操与论文精读。
-- 按 CONTENT_STANDARDS.md 验收。依次执行 node scripts/build.cjs、node scripts/report.cjs、node --test tests/lab.test.js、python3 -m unittest discover -s tests 和各浏览器流程。每次核对原站发布、缓存升级及学习数据兼容性。
+当前账本为 111/320 节长课，尚缺 209 节。1,110 道长课解析题、32 道短课题。其余教学活动单独计数。正式版本和发布证据见 TEST_REPORT.md。
+
+## 下一批从这里开始
+
+1. 接续 8_10，按顺序写 8_11 有向无环图与调整集、8_12 碰撞偏倚和中介变量、8_13 可交换性、一致性和正值性、8_14 新使用者与活性对照设计。连接已发布的 8_15 目标试验与 6_17 的基线调整。使用公开方法论文演示同一协变量在不同图中扮演不同角色。新题至少 40 道，计算题逐道独立复核，补同一小人群在选择前后风险变化的实验。
+2. 再写 10_6 证据提取表设计、10_7 图表精读与单位还原、10_8 偏倚风险与证据边界。使用 PMID 36112849 表 3 的舍入问题，核读另一篇开放原文并增加对照。保留原表数值、复算值和差异解释三列。
+3. 对照现有进度继续统计 6_20 发病密度和患病率、6_21 标准化率与人口结构及后续生存分析、支付政策和药事管理等未覆盖课。扩充目标为 100 篇精读、20 项实战、每条软件路线至少 30 节。现有 4 篇、3 项和每条 14 个练习，不能将不同语言实现重复计为不同研究项目。下一实战优先选带明确许可的公开数据，核对可复用范围再纳入实际拟合。
+4. 继续查验可用的官方监管订阅和机构数据。对 4 条暂停源复查新地址或授权接口。不要把手工入口计作成功采集。保留旧来源历史与失败回退。扩充术语、预科、公式、长文批注和科研写作练习。真实 Android 与 iPhone 仍需要实机核查。
+5. 课程保存在 content 下，质量标准见 CONTENT_STANDARDS.md。不可覆盖已存在键或重排旧题。新课须登记实际核读日期、按顺序加入 planner.js、补研究匹配及实验。修改静态资源后更新 sw.js 版本。仅元数据更新勿改旧正文修订号。
+
+## 复测与交付
+
+- 从 GitHub main 取回定时采集提交，检查差异并创建 git archive。课程更新不接触手机上的私人档案。
+- 运行 node scripts/build.cjs、node scripts/report.cjs、node --test tests/lab.test.js、python3 -m unittest discover -s tests。更新数量断言，保留边界与迁移断言。
+- 本地用 Playwright 与 Chromium 运行 tests 中 vthree、vtwo、regression、reading、replica、program、handbook、browser、upgrade、migrate3、incremental 等 Python 脚本。按需增强缓存升级样本。检查每节前后导航、答题、备份与离线。单文件生成后运行 tests/standalone.py。
+- 软件检查用 WebR 0.6.1、HyperFormula 3.1.0 的 GPL 测试环境运行 node tests/programcheck.cjs。论文复算用 node tests/replica.cjs 加寿命表路径。来源与散列在复算页及测试文件。依赖只供测试，运行网站不需要。
+- 提交进度、课源、生成物与测试。保留远端机器更新，按原 GitHub Actions 发布。复核两个作业、自动提交及各源状态后，用 tests/online.py 比较正式文件，再用 BASE_URL 指向原地址运行浏览器流程。主站确认后写报告，再生成源码和离线版。禁止把手机导出档或个人材料提交到仓库。
+
+## 可直接发送的续开发指令
+
+继续开发 PharmaLens 3.0。读取 jody09474/PharmaLens 的最新 main、PLAN、ROADMAP、PROGRESS、COURSE_PROGRESS.json、NEXT_TASKS 和 TEST_REPORT，核对原站和最新正式课程数，先备份。从尚未完成的 8_11 至 8_14、10_6 至 10_8 继续，连通已发布路径，再扩充实战和软件训练。沿用正文、来源、题目与测试标准，禁止占位和重复计数。每批实际测试、更新进度和提交，通过后发布到原网址并验证线上与离线。保留原学习数据、PWA 和零新增费用。

@@ -108,6 +108,10 @@ function coding(){
 
 // English and Chinese aliases matching title/registry text only. Never infer research findings.
 const dailyConcepts=[
+ [/logistic regression|odds ratios?|逻辑回归|优势比/i,'6_18','二分类结局','核对正事件的编码，再找基线风险，比较优势与概率。'],
+ [/two.part model|health ?care (costs?|expenditures?)|medical (costs?|expenditures?)|两部模型|医疗费用|医疗支出/i,'6_19','费用模型','分别寻找零费用、人均费用和观察窗的定义。不能根据题名推定具体模型。'],
+ [/ANCOVA|analysis of covariance|multiple linear regression|协方差分析|多元线性回归/i,'6_17','基线调整','识别组别与测量时点，检查是否用了干预后的变量。'],
+ [/pearson.{0,5}correlation|simple linear regression|皮尔逊相关|一元线性回归/i,'6_16','相关与预测','核对分析单位、离群点与关联的方向。'],
  [/首发价|launch pric/i,'9_5','首发价格','核查试行日期、自评分档与首发价格的口径。'],
  [/续约|协议期|支付标准有效期/i,'9_4','协议衔接','核对正式目录及过渡期，区分调出和转常规管理。'],
  [/extended dominance|扩展支配/i,'5_18','增量排序','检查是否剔除被支配方案并重算相邻增量。'],

@@ -9,7 +9,7 @@ with site() as url,sync_playwright() as pw:
  t.goto(url+'#research',wait_until='networkidle',timeout=60000)
  t.click('a[href="#program"]')
  t.click('a[href="#program/r"]')
- for i in range(1,11):
+ for i in range(1,15):
   t.click('a[href="#program/'+str(i)+'"]')
   t.wait_for_selector('#variantAnswer')
   for lang in ['py','r','xl']:
@@ -25,7 +25,16 @@ with site() as url,sync_playwright() as pw:
   t.click('[data-action=variantCheck]');assert '一致' in t.inner_text('#variantResult')
   t.click('a[href="#program/r"]')
  t.reload(wait_until='networkidle');t.wait_for_selector('a[href="#program/1"]')
- assert t.inner_text('main').count('已通过变式')==10
+ assert t.inner_text('main').count('已通过变式')==14
+ for i in range(16,20):
+  t.evaluate("i=>location.hash='item/unit6_'+i",i)
+  t.click('main a[href="#program/'+str(i-5)+'"]')
+  t.wait_for_selector('#variantAnswer')
+  t.click('main a[href="#item/unit6_'+str(i)+'"]')
+  t.wait_for_selector('#reader')
+ t.evaluate("location.hash='item/unit7_14'")
+ t.click('main a[href="#papers/36112849"]')
+ t.wait_for_selector('#diveTalk')
  t.goto(url+'#study/terms')
  t.fill('#query','sensitivity')
  t.wait_for_selector('#terms a[href="#item/unit6_4"]')
@@ -36,5 +45,5 @@ with site() as url,sync_playwright() as pw:
  assert t.evaluate('dictionary.length>=100')
  t.click('[data-action=dismiss]')
  assert not errors,errors
- print('10 practice units, 30 downloads, persistence, terms and popup OK')
+ print('14 practice units, 42 downloads, persistence, terms and popup OK')
  b.close()

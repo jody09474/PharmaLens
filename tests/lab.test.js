@@ -143,7 +143,7 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
 })
 test('编程实训数据完整性，默认 Python 输出核对',()=>{
  const exercises=require('../programming.js')
- a.equal(exercises.length,10)
+ a.equal(exercises.length,14)
  for(const x of exercises){
   a.ok(ctx.labs[x.lab]&&all.some(t=>t.id===x.lesson))
   a.equal(x.py.length,x.pyHelp.length)
@@ -340,4 +340,13 @@ test('逐题复核统计学 18、19 课的八项计算及引文',()=>{
   qs.forEach((q,i)=>a.ok(Math.abs(q.value-nums[i])<=q.eps+1e-10))
   x.refs.forEach((r,i)=>a.ok(r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
  }
+})
+test('中英文动态研习连接回归四课并排除已有推荐',()=>{
+ const daily=vm.runInNewContext(['library','research'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')+'\ndailyLessons')
+ for(const [i,title] of ['Pearson correlation','协方差分析','adjusted odds ratios','Health care costs'].entries()){
+  const id='unit6_'+(16+i)
+  a.equal(daily({title},[])[0].id,id)
+  a.equal(daily({title},[id]).length,0)
+ }
+ a.equal(daily({title:'回归校园'},[]).length,0)
 })

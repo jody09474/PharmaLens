@@ -1,0 +1,31 @@
+"""Test the generated public single file served alone, then disconnect for interaction checks."""
+from browser import *
+assert not os.environ.get('BASE_URL')
+with site() as url,sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ c=b.new_context(viewport=dict(width=375,height=800),accept_downloads=True)
+ p=c.new_page()
+ errors=[];requests=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
+ p.goto(url+'dist/PharmaLens.html',wait_until='domcontentloaded')
+ c.set_offline(True)
+ p.wait_for_selector('.hero')
+ assert p.evaluate('editions.length===111 && questions.length===1142 && workshops.length===14 && labs.length===56 && closeReads.length===4')
+ for n in range(1,11):
+  lesson=p.evaluate("n=>editions.find(x=>x.m===n).id",n)
+  p.evaluate('key=>location.hash="item/"+key',lesson)
+  p.wait_for_function('key=>id===key&&!!document.querySelector("#reader")&&!!document.querySelector(".problem")',arg=lesson)
+ p.evaluate("location.hash='item/unit6_19'")
+ p.click('main a[href="#program/14"]')
+ p.fill('#variantAnswer','-230')
+ p.click('[data-action=variantCheck]')
+ assert '一致' in p.inner_text('#variantResult')
+ p.evaluate("location.hash='project/replication'")
+ p.fill('#darthW','65400')
+ assert '旧版优选 B，修订版优选 SoC' in p.inner_text('#darthResult')
+ p.click('[href="#papers/36112849"]')
+ p.wait_for_selector('#diveTalk')
+ assert requests==[url+'dist/PharmaLens.html'] and not errors,(requests,errors)
+ print('Standalone file: offline 10 volumes, workshop 14, PMID 36112849, no supporting requests. Public records:',p.evaluate('data.items.length'))
+ b.close()

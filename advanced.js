@@ -297,3 +297,74 @@ if(typeof labs!=='undefined'){
  },'同一险种、同一时段、同一限定条款。每条记录属于且只属于一种审核状态。界限来自缺失信息，不代表统计置信区间或个人报销承诺。']
  )
 }
+// Finite strategy set. Collinear options are retained as ties at their common switching value.
+const StrategyMath=(()=>{
+ function frontier(...input){
+  const w=input.pop()
+  if(input.length!==8||!Number.isFinite(w)||w<0||w>1e9)throw Error('请输入四组方案和 0 至十亿元的支付意愿')
+  const rows=Array.from('ABCD',(name,i)=>{
+   const [c,q]=input.slice(i*2,i*2+2)
+   if(!Number.isFinite(c)||!Number.isFinite(q)||c<0||c>1e9||Math.abs(q)>150)throw Error('成本限 0 至十亿元，QALY 限 −150 至 150')
+   return {name,c,q,reason:'前沿',icer:null,nmb:w*q-c}
+  })
+  for(const x of rows){
+   if(rows.some(y=>y.q===x.q&&y.c===x.c&&y.name<x.name))x.reason='完全相同'
+   else if(rows.some(y=>y.q>x.q&&y.c<x.c))x.reason='严格支配'
+   else if(rows.some(y=>y.q===x.q&&y.c<x.c||y.c===x.c&&y.q>x.q))x.reason='弱支配'
+  }
+  const hull=[]
+  for(const z of rows.filter(x=>x.reason==='前沿').sort((x,y)=>x.q-y.q)){
+   while(hull.length>=2){
+    const x=hull.at(-2),y=hull.at(-1)
+    const l=(y.c-x.c)*(z.q-y.q),r=(z.c-y.c)*(y.q-x.q)
+    if(l<=r+Number.EPSILON*64*Math.max(1,l,r))break
+    y.icer=null;hull.pop().reason='扩展支配'
+   }
+   const prev=hull.at(-1)
+   if(prev)z.icer=(z.c-prev.c)/(z.q-prev.q)
+   hull.push(z)
+  }
+  const max=Math.max(...rows.map(x=>x.nmb))
+  return {edge:hull.map(x=>x.name),rows,best:rows.filter(x=>Math.abs(max-x.nmb)<=Number.EPSILON*8*Math.max(1,Math.abs(x.c),Math.abs(x.q*w))).map(x=>x.name)}
+ }
+ function tunnel(n,r1,r2,r3,t){
+  if(!Number.isInteger(n)||n<1||n>1e7||!Number.isInteger(t)||t<1||t>120)throw Error('人数限 1 至一千万的整数，周期限 1 至 120 的整数')
+  if([r1,r2,r3].some(p=>!(p>=0&&p<=1)))throw Error('每个死亡概率必须在 0 与 1 之间')
+  const rows=[[n,0,0,0]]
+  for(let i=1;i<=t;i++){
+   const [a,b,c,d]=rows.at(-1)
+   rows.push([0,a*(1-r1),b*(1-r2)+c*(1-r3),d+a*r1+b*r2+c*r3])
+  }
+  return rows
+ }
+ return {frontier,tunnel}
+})()
+if(typeof module!=='undefined')Object.assign(module.exports,StrategyMath)
+if(typeof labs!=='undefined'){
+ const {frontier,tunnel}=StrategyMath
+ labs.push(
+ ['多方案成本效果前沿',16,'A 成本（元）|A QALY|B 成本（元）|B QALY|C 成本（元）|C QALY|D 成本（元）|D QALY|支付意愿（元/QALY）',[10000,1,22000,1.2,27000,1.5,51000,2,45000],(...v)=>{
+   const {edge,rows,best}=frontier(...v)
+   const scaler=(k,b,z)=>{
+    const vals=rows.map(x=>x[k]),lo=Math.min(...vals),hi=Math.max(...vals)
+    return x=>hi===lo?(b+z)/2:b+(x[k]-lo)/(hi-lo)*(z-b)
+   }
+   const X=scaler('q',45,299),Y=scaler('c',140,26)
+   const shape=edge.map(key=>rows.find(r=>r.name===key)).map((r,i)=>(i?'L':'M')+X(r)+' '+Y(r)).join('')
+   const points=rows.map(r=>'<circle cx="'+X(r)+'" cy="'+Y(r)+'" r="'+(best.includes(r.name)?7:4)+'" fill="'+(edge.includes(r.name)?'#138d82':'#d18027')+'"/><text x="'+(X(r)+8)+'" y="'+(Y(r)-7)+'">'+r.name+'</text>').join('')
+   return '<strong>前沿 '+edge.join(' → ')+' · 净收益最高 '+best.join('、')+'</strong>'+
+    chart('<path d="M28 15V156H319" fill="none" stroke="currentColor"/><path d="'+shape+'" fill="none" stroke="#138d82" stroke-width="2.5"/>'+points+'<text x="1" y="12">元</text><text x="257" y="179">QALY</text>','四个成本效果坐标及前沿。大圆标出最大净货币收益。')+
+    '<small>从左到右效果增加，向上成本增加。轴按输入缩放，坐标相同的点重合。大圆为当前支付意愿下的最优解。</small>'+
+    rows.map(x=>'<p><b>'+x.name+' · '+x.reason+'</b>　'+fmt(x.c)+' 元 / '+fmt(x.q)+' QALY<br>净货币收益 '+fmt(x.nmb)+' 元'+(x.icer==null?'':'，与上一前沿方案相比 ICER '+fmt(x.icer)+' 元/QALY')+'</p>').join('')+
+    steps('按效果排序，先去除被单个方案支配的选择。若相邻两段的增量成本效果比下降，中间点位于连线之上，剔除后重新计算，直到斜率不再下降。','保持坐标不变，只调整支付意愿 λ。逐项比较 λ×效果−成本，观察推荐方案在哪个增量比处改变。')
+ },'四个互斥方案，同一人群、视角、时限及币值。成本和效果均为人均期望值。相同坐标只保留一个代表，斜率相同的共线点保留。代表点状态和净收益并列分别展示。'],
+ ['隧道状态与病程记忆',20,'初始人数|首周期死亡概率|第二周期死亡概率|第三周期起死亡概率|周期数',[1000,.2,.1,.05,6],(...v)=>{
+   const [n,p,q,r,t]=v,trace=tunnel(...v),last=trace.at(-1)
+   const alive=trace.map(row=>row[0]+row[1]+row[2])
+   const flat=trace.map((_,j)=>n*(1-r)**j)
+   return '<strong>期末存活 '+fmt(alive[t])+' 人 · 累计死亡 '+fmt(last[3])+' 人</strong>'+
+    plot([alive,flat],['分段死亡概率','全程按长期死亡概率'],'纵轴为预期存活人数，横轴为周期末，含起点。曲线重叠可通过下表判断。')+
+    steps('每周期把第一状态的存活者全部移入第二状态；第二状态的存活者进入长期状态，与该状态原有存活者合并。各状态死亡人数相加后累计。','只把首周期死亡概率改成长期死亡概率，比较两条曲线。若三个概率相等，结果与全程固定概率相同。')+
+    '<details><summary>逐期核对人数（含第 0 期）</summary>'+trace.map(([a,b,c,d],i)=>'<p>'+i+' 期 · 首期 '+fmt(a)+'，次期 '+fmt(b)+'，长期 '+fmt(c)+'，死亡 '+fmt(d)+'。合计 '+fmt(a+b+c+d)+'。</p>').join('')+'</details>'
+ },'封闭队列同时起病，无复发、康复和新增患者。按进入状态后的时长更新死亡概率，死亡后不能返回。显示的是期望人数，计算时不逐期取整。'])
+}

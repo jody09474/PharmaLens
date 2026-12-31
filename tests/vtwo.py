@@ -16,7 +16,7 @@ with site() as url,sync_playwright() as pw:
         p.evaluate("x=>location.hash=x",path)
         p.wait_for_function("x=>route==x.split('/')[0] && id===(x.split('/')[1]||'') && !document.querySelector('#pendingCourse,#awaitQuiz')",arg=path)
         check()
-    assert p.evaluate("me.minutes===45 && editions.length>=11 && routeMap.length===320 && labs.length===50 && questions.length===editions.reduce((t,x)=>t+x.keys.length,32)")
+    assert p.evaluate("me.minutes===45 && editions.length>=11 && routeMap.length===320 && labs.length===52 && questions.length===editions.reduce((t,x)=>t+x.keys.length,32)")
     assert p.locator('nav a').count()==5
     for width in [320,790,980,1280]:
         p.set_viewport_size(dict(width=width,height=890))
@@ -67,7 +67,7 @@ with site() as url,sync_playwright() as pw:
     assert len(links)>=3
     for path in links:
         go(path);assert '待验证假设' in p.inner_text('main') and '原' in p.inner_text('main')
-    for i in range(50):
+    for i in range(52):
         go('lab/'+str(i))
         t=p.inner_text('#output')
         assert t and not any(w in t for w in ['undefined','NaN','Infinity','not a function','not defined','Cannot']), (i,t)
@@ -75,7 +75,7 @@ with site() as url,sync_playwright() as pw:
         p.locator('#labForm input').first.fill('')
         assert '有效数字' in p.inner_text('#output')
         p.click('button[data-action=reset]');assert p.inner_text('#output')==t
-    print('quiz, calendar, daily, flash, 50 labs OK')
+    print('quiz, calendar, daily, flash, 52 labs OK')
     go('research/code')
     assert '6000' in p.inner_text('#repResult').replace(',','')
     p.fill('#repAnswer','6000');p.click('[data-action=checkCode]');assert '一致' in p.inner_text('#repFeedback')

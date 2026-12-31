@@ -33,7 +33,7 @@ function pathView(){
  return panel('<small>第 '+(i+1)+' 步'+(entries.length?' · 全题通过 '+done+' / '+entries.length+' 节':'')+'</small><h2>'+a[0]+'</h2><p>'+a[1]+'</p>'+
  (next?row('item/'+next.id,'接着学',next.title,tile('paper')):'')+
  (entries.length?'<details><summary>课程清单与进度（'+entries.length+' 节）</summary>'+entries.map(jump).join('')+'</details>':'')+
- (target==='project'?row('program','先用三种工具复算六个案例','Python · R · Excel')+row('project/model','双方案成本效用复算','C 类，模拟队列'):'')+row(target,label))
+ (target==='project'?row('program','用三种工具复算十个案例','Python · R · Excel')+row('project/model','双方案成本效用复算','C 类，模拟队列'):'')+row(target,label))
  }).join('')+'</div>'
 }
 const energy=['正常学习','精力充足','比较疲惫','今天只想学一点','考试突击','科研任务优先']

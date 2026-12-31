@@ -143,7 +143,7 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
 })
 test('编程实训数据完整性，默认 Python 输出核对',()=>{
  const exercises=require('../programming.js')
- a.equal(exercises.length,6)
+ a.equal(exercises.length,10)
  for(const x of exercises){
   a.ok(ctx.labs[x.lab]&&all.some(t=>t.id===x.lesson))
   a.equal(x.py.length,x.pyHelp.length)
@@ -227,4 +227,27 @@ test('限定条款核查的最宽可行区间与极端缺失',()=>{
  eq(w.upper,v.upper);eq(w.lower-v.lower,.005)
  a.equal(M.evidenceBounds(200,0,200).observed,null)
  a.throws(()=>M.evidenceBounds(10,7,4));a.throws(()=>M.evidenceBounds(0,0,0));a.throws(()=>M.evidenceBounds(6,.5,1))
+})
+test('排序后剔除扩展支配，保留共线方案与净货币收益并列',()=>{
+ const data=[10000,1,22000,1.2,27000,1.5,51000,2]
+ const f=M.frontier(...data,45000)
+ a.deepEqual(f.edge,['A','C','D']);a.deepEqual(f.best,['C'])
+ a.equal(f.rows[1].reason,'扩展支配');a.equal(f.rows[1].icer,null);eq(f.rows[2].icer,34000);eq(f.rows[3].icer,48000)
+ a.deepEqual(M.frontier(...data,48000).best,['C','D'])
+ const col=M.frontier(3,3,1,1,2,2,4,4,1)
+ a.deepEqual(col.edge,['B','C','A','D']);a.equal(col.best.length,4)
+ const x=M.frontier(3,1,2,2,2,2,4,2,5)
+ a.deepEqual(x.edge,['B']);a.equal(x.rows[0].reason,'严格支配');a.equal(x.rows[2].reason,'完全相同');a.equal(x.rows[3].reason,'弱支配')
+ a.deepEqual(M.frontier(0,-2,2,-1,3,0,5,1,0).best,['A'])
+ a.throws(()=>M.frontier(...data,-1))
+})
+test('隧道模型的逐期人数与独立生存乘积一致',()=>{
+ for(const [p,q,r] of [[.2,.1,.05],[0,0,0],[.2,.2,.2],[1,0,0],[0,1,0],[0,0,1]]){
+   const states=M.tunnel(1000,p,q,r,12)
+   for(const [t,s] of states.entries()){
+    eq(s.reduce((x,y)=>x+y),1000)
+    eq(1000-s[3],1000*(t?1-p:1)*(t>1?1-q:1)*(1-r)**Math.max(0,t-2))
+   }
+ }
+ a.throws(()=>M.tunnel(20,.1,.2,.2,.5));a.throws(()=>M.tunnel(1,1.1,0,0,6))
 })

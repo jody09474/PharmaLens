@@ -116,7 +116,7 @@ test('逐项独立复算旧课增加的19道计算题',()=>{
 })
 test('专业课首批及续批复算脚本均正常退出',()=>{
  const {execFileSync}=require('node:child_process')
- for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck','marketcheck','affairscheck','burdencheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck','marketcheck','affairscheck','burdencheck','preferencescheck','transitionscheck','recordscheck','accesscheck'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  const script=['course','evidence','glossary','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
@@ -159,6 +159,8 @@ test('每日学习只匹配原题名或病种，去掉重复推荐',()=>{
  const a1=suggest({title:'Cost estimates using Markov and QALY models'},['unit5_12'])
  a.equal(a1.length,1);a.equal(a1[0].id,'unit7_8')
  a.equal(suggest({title:'医保挂网政策'},[])[0].id,'unit3_9')
+ a.equal(suggest({title:'药品目录调整的形式审查'},[])[0].id,'unit9_2')
+ a.equal(suggest({title:'EQ-5D in electronic health records'},['unit5_13'])[0].id,'unit8_2')
  a.equal(suggest({title:'General update',tags:['price']},[]).length,0)
 })
 test('双方案项目同独立几何级数及 Python 逐周期输出一致',()=>{

@@ -2,7 +2,7 @@
 
 此清单由 scripts/report.cjs 从实际正文、题库和公开资料生成。入库数不等于发布状态，正式发布记录另见 TEST_REPORT.md。
 
-共 84 / 320 节正式课（26.25%），正文 184,557 个汉字。相较 2.0 净增 73 节和 785 道题，未收录目录项 236 节。
+共 96 / 320 节正式课（30%），正文 217,132 个汉字。相较 2.0 净增 85 节和 905 道题，未收录目录项 224 节。
 
 | 模块 | 有正文 | 目标 | 完成率 | 配套题 |
 | --- | ---: | ---: | ---: | ---: |
@@ -10,16 +10,16 @@
 | 药事管理学 | 5 | 30 | 16.67% | 50 |
 | 管理学与微观经济学 | 7 | 25 | 28.00% | 70 |
 | 卫生经济学 | 7 | 30 | 23.33% | 70 |
-| 药物经济学 | 15 | 45 | 33.33% | 150 |
+| 药物经济学 | 18 | 45 | 40.00% | 180 |
 | 医学统计与流行病学 | 15 | 35 | 42.86% | 150 |
-| 药物经济学建模 | 9 | 40 | 22.50% | 90 |
-| 真实世界研究与因果推断 | 5 | 30 | 16.67% | 50 |
-| 医保政策与卫生技术评估 | 1 | 25 | 4.00% | 10 |
+| 药物经济学建模 | 12 | 40 | 30.00% | 120 |
+| 真实世界研究与因果推断 | 8 | 30 | 26.67% | 80 |
+| 医保政策与卫生技术评估 | 4 | 25 | 16.00% | 40 |
 | 文献汇报、论文复现与科研选题 | 5 | 30 | 16.67% | 50 |
 
-长课 840 题，短课 32 题，总计 872 题。其中二选一 87 道，四选一 339 道，多选 157 道，数值与单位 289 道。另有 12 篇补习短讲，100 条术语，50 组实验，20 条公式，3 篇论文精读，6 个三软件实操。变式不重复计入正式题库。
+长课 960 题，短课 32 题，总计 992 题。其中二选一 87 道，四选一 387 道，多选 181 道，数值与单位 337 道。另有 12 篇补习短讲，100 条术语，50 组实验，20 条公式，3 篇论文精读，6 个三软件实操。变式不重复计入正式题库。
 
-引用共 318 条，按网址去重后 230 个。覆盖范围随条目标注，未经独立专家审稿。
+引用共 372 条，按网址去重后 278 个。覆盖范围随条目标注，未经独立专家审稿。
 
 ## 本次新增课程
 
@@ -66,6 +66,9 @@
 | 5.9 | [生产力损失计量](https://jody09474.github.io/PharmaLens/#item/unit5_9) | 2193 | 10 | 4 |
 | 5.10 | [贴现与跨期现值](https://jody09474.github.io/PharmaLens/#item/unit5_10) | 2116 | 10 | 3 |
 | 5.11 | [健康状态与偏好效用](https://jody09474.github.io/PharmaLens/#item/unit5_11) | 2130 | 10 | 4 |
+| 5.13 | [EQ-5D 描述系统与价值集](https://jody09474.github.io/PharmaLens/#item/unit5_13) | 3070 | 10 | 5 |
+| 5.14 | [时间权衡法与标准赌局](https://jody09474.github.io/PharmaLens/#item/unit5_14) | 3085 | 10 | 4 |
+| 5.15 | [效用映射及其局限](https://jody09474.github.io/PharmaLens/#item/unit5_15) | 3178 | 10 | 5 |
 | 5.16 | [增量分析与成本效果平面](https://jody09474.github.io/PharmaLens/#item/unit5_16) | 2200 | 10 | 4 |
 | 5.33 | [单因素敏感性与旋风图](https://jody09474.github.io/PharmaLens/#item/unit5_33) | 2195 | 10 | 3 |
 | 6.1 | [计数资料和测量尺度](https://jody09474.github.io/PharmaLens/#item/unit6_1) | 2198 | 10 | 3 |
@@ -90,10 +93,19 @@
 | 7.6 | [健康状态定义与互斥性](https://jody09474.github.io/PharmaLens/#item/unit7_6) | 2183 | 10 | 4 |
 | 7.7 | [周期长度与时间离散化](https://jody09474.github.io/PharmaLens/#item/unit7_7) | 2208 | 10 | 4 |
 | 7.9 | [矩阵乘法与多周期轨迹](https://jody09474.github.io/PharmaLens/#item/unit7_9) | 2280 | 10 | 4 |
+| 7.10 | [吸收态与状态停留时间](https://jody09474.github.io/PharmaLens/#item/unit7_10) | 3160 | 10 | 4 |
+| 7.11 | [发生率到概率的换算](https://jody09474.github.io/PharmaLens/#item/unit7_11) | 3043 | 10 | 4 |
+| 7.12 | [多出口竞争转移](https://jody09474.github.io/PharmaLens/#item/unit7_12) | 3134 | 10 | 4 |
 | 8.1 | [真实世界数据与证据链](https://jody09474.github.io/PharmaLens/#item/unit8_1) | 2349 | 10 | 4 |
+| 8.2 | [电子病历的字段和粒度](https://jody09474.github.io/PharmaLens/#item/unit8_2) | 2387 | 10 | 5 |
+| 8.3 | [医保结算数据的结构](https://jody09474.github.io/PharmaLens/#item/unit8_3) | 2297 | 10 | 7 |
+| 8.4 | [登记研究与随访覆盖](https://jody09474.github.io/PharmaLens/#item/unit8_4) | 2342 | 10 | 5 |
 | 8.7 | [暴露窗口与洗脱期](https://jody09474.github.io/PharmaLens/#item/unit8_7) | 2349 | 10 | 4 |
 | 8.9 | [混杂因素与效应修饰](https://jody09474.github.io/PharmaLens/#item/unit8_9) | 2226 | 10 | 4 |
 | 8.10 | [潜在结局和因果效应](https://jody09474.github.io/PharmaLens/#item/unit8_10) | 2307 | 10 | 4 |
+| 9.1 | [医保目录结构与限定支付](https://jody09474.github.io/PharmaLens/#item/unit9_1) | 2380 | 10 | 3 |
+| 9.2 | [目录调整的申报流程](https://jody09474.github.io/PharmaLens/#item/unit9_2) | 2225 | 10 | 4 |
+| 9.3 | [医保谈判证据包](https://jody09474.github.io/PharmaLens/#item/unit9_3) | 2274 | 10 | 4 |
 | 10.2 | [摘要中的设计、结果与推断](https://jody09474.github.io/PharmaLens/#item/unit10_2) | 2150 | 10 | 4 |
 | 10.3 | [拆解英文方法学长句](https://jody09474.github.io/PharmaLens/#item/unit10_3) | 2165 | 10 | 4 |
 | 10.4 | [PubMed 主题词和自由词](https://jody09474.github.io/PharmaLens/#item/unit10_4) | 2156 | 10 | 5 |

@@ -108,6 +108,15 @@ function coding(){
 
 // English and Chinese aliases matching title/registry text only. Never infer research findings.
 const dailyConcepts=[
+ [/目录调整|形式审查|药品申报/i,'9_2','申报资格','先辨别在哪个评审阶段，再看统计单位。'],
+ [/药品目录|医保目录|限定支付|NRDL/i,'9_1','限定支付','核实适用目录版本、险种和限定证据。'],
+ [/医保谈判|参照药|budget impact|预算影响/i,'9_3','准入评价','辨别临床比较与实际替代人群的差异。'],
+ [/EQ[- ]?5D/i,'5_13','效用值来源','检查版本和价值集，辨认量表分数与效用。'],
+ [/标准赌局|时间权衡|time trade.off|standard gamble/i,'5_14','偏好测量','核实受访者和无差异点。'],
+ [/competing (risk|event)|竞争风险/i,'7_12','竞争转移','查明首次事件的定义和在险人群。'],
+ [/电子病历|electronic health record/i,'8_2','数据粒度','检查一行代表的是一次就诊还是一个事件。'],
+ [/医保结算|claims data/i,'8_3','结算记录','查找冲销和重结，区分金额字段。'],
+ [/registry|registries|登记研究/i,'8_4','登记队列','核实覆盖地域、随访方式和失访记录。'],
  [/biosimilar|生物类似药/i,'1_12','生物类似药','检查参照产品与比较证据的层次。'],
  [/generic drug|bioequivalence|仿制药|生物等效/i,'1_11','仿制药与等效性','核实审评语境和药品规格。'],
  [/dose|dosing|剂量|规格/i,'1_13','剂量和规格','先核对给药途径及计量单位。'],

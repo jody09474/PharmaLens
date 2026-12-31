@@ -41,3 +41,4 @@ def verify_update(base,mod,old,new):
 
 verify_update('c4d4316',7,'7_8','7_10')
 verify_update('7f28ca0',9,'9_6','9_5')
+verify_update('7f08dd1',6,'6_15','6_17')

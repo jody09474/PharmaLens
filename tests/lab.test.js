@@ -298,3 +298,25 @@ test('PMID 36112849 表 3 与修订版的决策边界及输入',()=>{
   a.equal(decide(r[i],z.icers[1]).best,'B 与 AB')
  }
 })
+test('相关系数与带截距回归、两组平行线和残差',()=>{
+ const ordinary=M.regression(1,4,4,6,10)
+ eq(ordinary.r,20/Math.sqrt(440));eq(ordinary.r2,40/44);eq(ordinary.sse,4)
+ a.equal(M.regression(3,3,3,3,3).r,null)
+ eq(M.regression(1,4,9,6,10).beta,2);eq(M.regression(1,4,4,6,15).beta,3)
+ const z=M.trialANCOVA(5,6,10,9,13,14)
+ eq(z.b,1.25);eq(z.a,2);eq(z.c,2.5);eq(z.se,Math.sqrt(11/12));eq(z.sse,3)
+ a.deepEqual(z.res,[.5,-1,.5,-.5,1,-.5])
+ const alt=M.trialANCOVA(5,9,10,9,13,14)
+ eq(alt.b,z.b);eq(alt.c,1.5)
+ a.throws(()=>M.trialANCOVA(5,6,10,9,13,25))
+})
+test('统计 16 至 17 的练习复算与引文登记',()=>{
+ const cases={'6_16':[-12/Math.sqrt(16*25),30/12,11-2*3,1-18/60],'6_17':[9-.75*4,(8+13)/(6+8),80/(23-3),4-.3*(10-6)]}
+ for(const [k,nums] of Object.entries(cases)){
+  const x=all.find(v=>v.id==='unit'+k)
+  const qs=x.questions.filter(q=>q.type==='N')
+  a.equal(nums.length,qs.length)
+  qs.forEach((q,i)=>a.ok(Math.abs(q.value-nums[i])<=q.eps+1e-10))
+  x.refs.forEach((r,i)=>a.ok(r[5]==='2026-12-31'&&x.body.includes('['+(i+1)+']')))
+ }
+})

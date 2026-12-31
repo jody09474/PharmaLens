@@ -68,7 +68,9 @@ const Methods=(()=>{
  }
  function regression(a,b,c,d,e){
   const v=[a,b,c,d,e],mean=sums(v)/5,beta=sums(v.map((y,i)=>(i-2)*y))/10
-  return {beta,alpha:mean-2*beta,pred:v.map((_,i)=>mean+beta*(i-2))}
+  const pred=v.map((_,i)=>mean+beta*(i-2))
+  const syy=sums(v.map(y=>(y-mean)**2)),sse=sums(v.map((y,i)=>(y-pred[i])**2))
+  return {beta,alpha:mean-2*beta,pred,sse,r:syy?beta*Math.sqrt(10/syy):null,r2:syy?1-sse/syy:null}
  }
  function didW(y1,p1,y2,p2,y3,p3,y4,p4){
   const ps=[p1,p2,p3,p4]
@@ -154,7 +156,7 @@ if(typeof labs!=='undefined'){
  },'单次结算教学假设。无目录外费用，非官方待遇计算。'],
  ['线性回归最小二乘',11,'x=0 时 y|x=1 时 y|x=2 时 y|x=3 时 y|x=4 时 y',[1,4,4,6,10],(...v)=>{
    const r=M.regression(...v)
-   return block('截距 '+fmt(r.alpha)+' · 斜率 '+fmt(r.beta),'固定 x 的均值为 2，离均差平方和为 10。交叉离均差之和除以 10 求斜率，再由均值求截距。',plot([v,r.pred],['观察值','拟合值'],'横轴 0 至 4。'),'改变中间点与末点，比较杠杆作用。此处不进行因果推断。')
+   return block('截距 '+fmt(r.alpha)+' · 斜率 '+fmt(r.beta),'固定 x 的均值为 2，离均差平方和为 10。交叉离均差之和除以 10 求斜率，再由均值求截距。',plot([v,r.pred],['观察值','拟合值'],'横轴 0 至 4。'),'改变中间点与末点，比较杠杆作用。此处不进行因果推断。')+'<p>残差平方和 '+fmt(r.sse)+' · '+(r.r===null?'结局没有变异，r 和 R² 无定义。':'相关系数 '+fmt(r.r)+' · R² '+fmt(r.r2))+'</p>'
  },'仅五个观测，含截距，拟合条件均值。'],
  ['逆概率加权 IPTW',27,'治疗1结局|治疗1评分|治疗2结局|治疗2评分|对照1结局|对照1评分|对照2结局|对照2评分',[2,.25,6,.75,3,.5,5,.5],(...v)=>{
   const r=M.didW(...v)
@@ -408,3 +410,23 @@ if(typeof labs!=='undefined'){
     '<a target="_blank" rel="noopener noreferrer" href="https://www.nhsa.gov.cn/art/2026/12/23/art_104_23732.html">核查试行操作指引第一章 ↗</a>'
  },'2027 年 1 月 1 日起试行的操作指引。仅演示三个汇总数的分档，未模拟单项选择、组内互斥、减点、书证审核或品种适用性。假设输入已核定，不用于企业正式申报。'])
 }
+
+// Six-subject parallel lines experiment with a fixed, overlapping baseline design.
+function trialANCOVA(...y){
+ if(y.length!==6||y.some(v=>!Number.isFinite(v)||v<0||v>20))throw Error('六个随访分数均须在 0 到 20 之间。')
+ const x=[2,4,6,4,6,8],g=i=>i<3?0:1
+ const mean=[(y[0]+y[1]+y[2])/3,(y[3]+y[4]+y[5])/3]
+ const cross=y.reduce((s,v,i)=>s+(x[i]-(4+2*g(i)))*(v-mean[g(i)]),0)
+ const b=cross/16,raw=mean[1]-mean[0],c=raw-2*b,a=mean[0]-4*b
+ const fitted=x.map((v,i)=>a+b*v+c*g(i)),res=y.map((v,i)=>v-fitted[i])
+ const sse=res.reduce((s,e)=>s+e*e,0),se=Math.sqrt(sse/3*(2/3+4/16))
+ return {x,mean,b,c,a,raw,fitted,res,sse,se}
+}
+if(typeof module!=='undefined')module.exports.trialANCOVA=trialANCOVA
+if(typeof labs!=='undefined')labs.push(['基线调整与残差诊断',11,'常规组 · 基线 2|常规组 · 基线 4|常规组 · 基线 6|教育组 · 基线 4|教育组 · 基线 6|教育组 · 基线 8',[5,6,10,9,13,14],(...y)=>{
+ const z=trialANCOVA(...y)
+ return '<strong>调整差 '+fmt(z.c)+' 分 · 标准误 '+fmt(z.se)+' 分</strong><p>随访均值差 '+fmt(z.raw)+' 分 · 变化量均值差 '+fmt(z.raw-2)+' 分</p>'+
+ plot([[4,5,6].map(x=>z.a+z.b*x),[4,5,6].map(x=>z.a+z.b*x+z.c)],['常规','教育'],'横轴为重叠的基线区间 4 至 6 分，纵轴为拟合均值。两条线的垂直差即组别系数。')+
+ steps('组内交叉和 '+fmt(z.b*16)+' ÷ 16 得共同斜率 '+fmt(z.b)+'。随访均值差 − 2 × 斜率得到调整差。','残差平方和 '+fmt(z.sse)+'，除以 3 估计残差方差，再乘 11/12 后开方得组别标准误。试着只调基线为 4 的常规组患者。')+
+ '<div class="wide"><table><tr><th>组别</th><th>基线</th><th>随访</th><th>拟合</th><th>残差</th></tr>'+y.map((v,i)=>'<tr><td>'+(i<3?'常规':'教育')+'</td><td>'+z.x[i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(z.fitted[i])+'</td><td>'+fmt(z.res[i])+'</td></tr>').join('')+'</table></div>'
+},'教学模拟。请填写六名患者的随访分数（0–20）。假设独立同方差、斜率相同。直线可能超出量表范围，零残差不代表真实误差为零。'])

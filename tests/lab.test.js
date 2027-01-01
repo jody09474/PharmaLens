@@ -350,3 +350,27 @@ test('中英文动态研习连接回归四课并排除已有推荐',()=>{
  }
  a.equal(daily({title:'回归校园'},[]).length,0)
 })
+test('病例选择前后四格，独立选择和不可比人群',()=>{
+ const z=M.selection(.1,.8,.8,.9)
+ eq(z.u0,2000/2250);eq(z.u1,2250/4250);eq(z.diff,(2250/4250-2000/2250)*100)
+ eq(M.selection(.25,.5,.5,1).diff,0);eq(M.selection(1,0,0,1).diff,100)
+ a.throws(()=>M.selection(.1,0,0,0));a.throws(()=>M.selection(1.01,1,0,1))
+})
+test('论文粗 RR 舍入、反向和零分母',()=>{
+ const z=M.rrAudit(12,110,20,120,.65,2)
+ eq(z.rr,36/55);eq(z.rd,-190/33);a.ok(z.match)
+ a.ok(!M.rrAudit(12,110,20,120,.66,2).match)
+ a.ok(M.rrAudit(1,8,1,1,.13,2).match);a.ok(M.rrAudit(0,1,1,1,0,2).match)
+ for(const x of [[3,2,1,2,1,2],[1,2,0,2,1,2],[1,2,1,2,1.25,1],[1,2,1,2,1,7]])a.throws(()=>M.rrAudit(...x))
+})
+test('独立分母、人时和患病率边界',()=>{
+ const z=M.rates(24,800,72,900)
+ eq(z.rate,30);eq(z.prev,8);eq(M.rates(0,.5,1,1).prev,100)
+ a.throws(()=>M.rates(3,0,0,1));a.throws(()=>M.rates(2,.5,4,3))
+})
+test('直接标化和人口权重反转',()=>{
+ const z=M.standard(10,80,20,90,.8,.2,.4)
+ eq(z.ca,66);eq(z.cb,34);eq(z.sa,38);eq(z.sb,48)
+ for(const x of [0,1])eq(M.standard(10,80,20,90,.8,.2,x).sa,x?80:10)
+ a.throws(()=>M.standard(-1,80,20,90,.8,.2,.4));a.throws(()=>M.standard(0,80,20,90,.8,.2,1.1))
+})

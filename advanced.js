@@ -446,3 +446,78 @@ if(typeof labs!=='undefined')labs.push(['两部模型与覆盖变化',18,'参保
  steps('每人差额＝'+fmt(q)+' × '+fmt(b)+' − '+fmt(p)+' × '+fmt(a)+'。再乘 '+n+' 人。','先改变覆盖，分项为 '+fmt(z.coverage)+' 与 '+fmt(z.intensity)+' 元。先改变强度，分项为 '+fmt(z.first)+' 与 '+fmt(z.second)+' 元。顺序改变分项归属，总差相同。')+
  '<p>'+(z.base>b?'即使新方案全员发生费用，预算仍低于常规。':'两方案期望支出相等时，新方案发生概率为 '+(100*z.base/b).toFixed(3)+'%。')+'</p>'
 },'同质教学人群，费用定义及观察窗一致。正费用均值为给定参数，发生概率为零时不是可从该组估算的均值。演示两部模型的合成与分解，不拟合实际数据。'])
+
+// Four independent evidence exercises. All proportions are fractions, not percentages.
+const EvidenceLab=(()=>{
+ const check=(p,msg)=>{if(!p)throw RangeError(msg)}
+ const count=(x,positive=false)=>check(Number.isSafeInteger(x)&&x>=(positive?1:0)&&x<=1e9,'人数请填'+(positive?'正':'非负')+'整数，不超过十亿。')
+ const probability=p=>check(Number.isFinite(p)&&p>=0&&p<=1,'比例或概率应在 0 至 1 之间。')
+ function selection(a,b,c,d){
+  ;[a,b,c,d].forEach(probability)
+  check(a+b>0&&c+d>0,'至少一组无人入选，无法比较。')
+  const u0=b/(a+b),u1=d/(c+d)
+  return {u0,u1,diff:100*(u1-u0),kept:[a,b,c,d].map(p=>2500*p)}
+ }
+ function rrAudit(a,n,b,m,reported,digits){
+  count(a);count(b);count(n,true);count(m,true)
+  check(a<=n&&b<=m,'事件人数不能超过该组样本量。')
+  check(b>0,'对照组风险为零，风险比没有定义。')
+  check(Number.isFinite(reported)&&reported>=0&&reported<=1e9&&Number.isInteger(digits)&&digits>=0&&digits<=6,'原文 RR 须在 0 至十亿，保留位数为 0 至 6 的整数。')
+  const scale=10**digits,shown=Math.round(reported*scale)
+  check(Math.abs(shown/scale-reported)<1e-8,'请检查原文 RR 与小数位数。')
+  // Round the nonnegative ratio as a rational number, ties away from zero.
+  const top=BigInt(a)*BigInt(m)*BigInt(scale),bottom=BigInt(n)*BigInt(b)
+  const rounded=Number((2n*top+bottom)/(2n*bottom))
+  const rr=(a*m)/(n*b)
+  return {rr,rd:100*(a/n-b/m),match:rounded===shown,delta:rr-reported}
+ }
+ function rates(k,py,c,n){
+  count(k);count(c);count(n,true)
+  check(Number.isFinite(py)&&py>=.001&&py<=1e10,'观察人年应在 0.001 至一百亿之间。')
+  check(c<=n,'截面患病人数不能超过调查人数。')
+  return {rate:1000*k/py,prev:100*c/n}
+ }
+ function standard(a,b,c,d,x,y,z){
+  ;[a,b,c,d].forEach(t=>check(Number.isFinite(t)&&t>=0&&t<=1000,'每千人的风险须在 0 至 1000。'))
+  ;[x,y,z].forEach(probability)
+  const mix=(l,h,w)=>l*(1-w)+h*w
+  return {ca:mix(a,b,x),cb:mix(c,d,y),sa:mix(a,b,z),sb:mix(c,d,z)}
+ }
+ return {selection,rrAudit,rates,standard}
+})()
+if(typeof module!=='undefined')Object.assign(module.exports,EvidenceLab)
+if(typeof labs!=='undefined'){
+ const bars=(labels,values,unit)=>{
+  const max=Math.max(...values)||1
+  return chart(values.map((v,i)=>{
+   const y=12+i*160/values.length
+   return `<text x="4" y="${y+17}">${labels[i]}</text><rect x="92" y="${y}" width="${146*v/max}" height="21" rx="3" fill="${i%2?'#5989e3':'#138d82'}"/><text x="246" y="${y+17}">${fmt(v)}</text>`
+  }).join(''),labels.map((s,i)=>s+' '+fmt(values[i])).join('，')+'，单位'+unit)+'<small>单位为'+unit+'，各条从零起算。</small>'
+ }
+ labs.push(
+ ['碰撞点与样本选择',27,'A0 U0 选择概率|A0 U1 选择概率|A1 U0 选择概率|A1 U1 选择概率',[.1,.8,.8,.9],(...v)=>{
+  const z=EvidenceLab.selection(...v)
+  return '<strong>入选后 U 阳性率差（A1 减 A0） '+fmt(z.diff)+' 个百分点</strong>'+
+   bars(['总体 A0','总体 A1','入选 A0','入选 A1'],[50,50,100*z.u0,100*z.u1],'%')+
+   steps('A → 入选 ← U。每格原有 2500 人，按输入顺序乘入选概率，期望入选人数为 '+z.kept.map(fmt).join('、')+'。两组分别用第二格除以前两格之和、第四格除以后两格之和。','因两组入选时对 U 的筛选强度不同，条件关联可能偏离总体。若 U 也影响结局，单看入选者可能误判治疗关联。将四个概率改成相同值，再只提高第三格，解释方向。')
+ },'模拟一万人，暴露 A 和风险特征 U 独立且各占一半。选择样本后还能维持独立吗？期望人数允许小数。'],
+ ['从原表核对风险比',11,'干预组事件人数|干预组总人数|对照组事件人数|对照组总人数|原文 RR（教学示例）|保留小数位数',[12,110,20,120,.65,2],(a,n,b,m,r,d)=>{
+  const z=EvidenceLab.rrAudit(a,n,b,m,r,d)
+  return '<strong>粗 RR '+z.rr.toPrecision(7)+' · 风险差 '+fmt(z.rd)+' 个百分点</strong>'+
+   bars(['干预','对照'],[100*a/n,100*b/m],'%')+
+   steps('RR = ('+a+' / '+n+') ÷ ('+b+' / '+m+')。复算减原文为 '+Number(z.delta.toPrecision(6))+'。'+(z.match?'按给定位数四舍五入一致。':'四舍五入无法解释差异。'),'风险差是两组比例相减再乘 100。把示例 RR 改为 0.66，检查方向、事件口径、分析人群及调整变量。不能把粗比与校正比不等直接判为论文错误。')
+ },'相同随访期的二分类结局，干预相对对照。舍入能否解释差异？不适用于优势比、风险率比或含删失的时间分析。'],
+ ['人时与截面分母',11,'随访新病例数|累计在险人年|截面患病人数|截面调查人数',[24,800,72,900],(k,py,c,n)=>{
+  const z=EvidenceLab.rates(k,py,c,n)
+  return '<strong>'+fmt(z.rate)+' 例/千人年 · 患病率 '+fmt(z.prev)+'%</strong>'+
+   plot([[.5,1,1.5,2].map(x=>z.rate/x)],['发病密度'],'固定新发数，横轴依次为当前人年的 0.5、1、1.5、2 倍，纵轴为例/千人年。')+
+   steps('新发 '+k+' ÷ '+py+' 人年 × 1000。截面 '+c+' ÷ '+n+' 人 × 100%。','把累计人年翻倍，观察截面患病率是否改变。相同存量可以对应不同发病速度和病程，不能把每千人年的率直接当成一年风险。')
+ },'分开统计同一疾病的随访新发事件和截面现患人数。人年按实际在险时间求和，两份资料分母独立。'],
+ ['年龄结构与直接标准化',11,'甲年轻层每千人|甲老年层每千人|乙年轻层每千人|乙老年层每千人|甲老年比例|乙老年比例|标准老年比例',[10,80,20,90,.8,.2,.4],(...v)=>{
+  const z=EvidenceLab.standard(...v)
+  return '<strong>甲减乙 · 粗差 '+fmt(z.ca-z.cb)+'，标化差 '+fmt(z.sa-z.sb)+' /千人</strong>'+
+   bars(['甲粗','乙粗','甲标化','乙标化'],[z.ca,z.cb,z.sa,z.sb],'例/千人')+
+   steps('每地年轻层风险 × (1−老年比例) ＋ 老年层风险 × 老年比例。粗值用各地权重，标化时都用 '+v[6]+'。甲标化为 '+v[0]+' × '+fmt(1-v[6])+' ＋ '+v[1]+' × '+v[6]+'。','把标准老年比例分别改为 0 和 1，再将甲乙老年比例设成相同值。粗值反映实际人口负担，标化值回答人群结构相同时的比较问题。')
+ },'两地区两年龄层同一观察期的风险。分层风险给定，零权重是外部情景，标化不处理层内混杂。']
+ )
+}

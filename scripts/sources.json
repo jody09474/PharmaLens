@@ -6,11 +6,11 @@
  ["ema","行业","EMA · 监管新闻","https://www.ema.europa.eu/en/news.xml",true],
  ["epar","行业","EMA · 人用药品评估与意见","https://www.ema.europa.eu/en/new-human-medicine-new.xml",true],
  ["usapp","行业","openFDA · Drugs@FDA 批准记录","https://www.accessdata.fda.gov/scripts/cder/daf/",true],
- ["press","行业","美国 FDA · 新闻公告","https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",true],
- ["fda","行业","美国 FDA · 肿瘤与血液药品","https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications",true],
+ ["press","行业","美国 FDA · 新闻公告","https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",false],
+ ["fda","行业","美国 FDA · 肿瘤与血液药品","https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications",false],
  ["ct","行业","ClinicalTrials.gov · 药物试验","https://clinicaltrials.gov/",true],
- ["lilly","行业","礼来 · 企业公告","https://investor.lilly.com/rss/news-releases.xml",true],
- ["biogen","行业","渤健 · 企业公告","https://investors.biogen.com/rss/news-releases.xml",true],
+ ["lilly","行业","礼来 · 企业公告","https://investor.lilly.com/rss/news-releases.xml",false],
+ ["biogen","行业","渤健 · 企业公告","https://investors.biogen.com/rss/news-releases.xml",false],
  ["dive","行业","BioPharma Dive · 行业报道","https://www.biopharmadive.com/feeds/news/",true],
  ["pm","论文","PubMed · 重点期刊","https://pubmed.ncbi.nlm.nih.gov/",true]
 ]

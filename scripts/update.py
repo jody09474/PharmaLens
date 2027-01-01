@@ -105,11 +105,11 @@ def refresh(db,groups,loader=fetch,now=None,sources=SOURCES):
             rows=[normalize(x,src) for x in loader(code,url)]
             if not rows or (info.get('received',0)>=10 and len(rows)<info['received']*.2): raise ValueError('列表结构变化')
             items,added,changed=merge(items,rows,stamp)
-            info.update(success=stamp,new=added,revised=changed,received=len(rows),error='')
+            info.update(lastPublication=max(x['date'] for x in rows),failures=0,success=stamp,new=added,revised=changed,received=len(rows),error='')
             print(code,len(rows),'new',added,'revised',changed)
         except Exception as e:
             reason='HTTP '+str(e.code) if isinstance(e,HTTPError) else '网络超时或连接失败' if isinstance(e,OSError) else '空响应或格式校验失败'
-            info.update(error=reason)
+            info.update(error=reason,failures=info.get('failures',0)+1)
             errors.append(code)
             print('::warning::',code,reason,type(e).__name__)
     # Keep the newest records, plus cited records that anchor teaching and archive entries.

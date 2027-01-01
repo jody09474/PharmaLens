@@ -84,11 +84,11 @@ function hot(){
  return panel(`<div class="line"><h2 class="flex">${icon('hot')}本周热点</h2><small>近 7 天</small></div>`+(t.length?t.map(([n,c],i)=>`<div class="rank"><em>0${i+1}</em><a href="#search/${encodeURIComponent(n)}">${esc(n)}</a><small>${c} 条</small></div>`).join(''):empty('近期无可统计的主题')))
 }
 function summary(){
- let a=Object.values(data.sources).filter(s=>s.enabled),err=a.filter(s=>s.error).length
+ let a=Object.values(data.sources).filter(s=>s.enabled),err=a.filter(s=>s.error).length,ok=a.filter(s=>s.success&&!s.error).length
  let count=data.items.filter(x=>x.added?.startsWith(cnDay())).length
  let stale=!data.checked_at||Date.now()-Date.parse(data.checked_at)>36*3600000
  return panel(`<div class="line"><h2>数据更新</h2>${btn('refresh','刷新快照','link','reload')}</div>
- <p class="status">${a.length-err} / ${a.length} 个启用来源正常 · ${data.items.length} 条记录<br>${Object.values(data.sources).filter(s=>!s.enabled).length||0} 个来源暂停，详见记录<br>${count?'今日入库 '+count+' 条':err?'部分来源失败，其余暂无新增':stale?'快照可能过期':'今日暂无新增'}<br>快照 ${when(data.updated_at)}（北京时间）</p>
+ <p class="status">${ok} / ${a.length} 个启用来源最近采集成功 · ${data.items.length} 条记录<br>${Object.values(data.sources).filter(s=>!s.enabled).length||0} 个来源暂停，详见记录<br>${count?'今日入库 '+count+' 条':err?'部分来源失败，其余暂无新增':stale?'快照可能过期':'今日暂无新增'}<br>快照 ${when(data.updated_at)}（北京时间）</p>
  ${err||stale?'<p class="warning">'+(stale?'请检查云端任务，快照未及时更新。':err+' 个来源采集失败，保留原内容。')+'</p>':''}${row('sources','查看来源与更新记录')}`)
 }
 function home(){
@@ -108,7 +108,7 @@ function home(){
 function sources(){
  return title('来源与更新',btn('refresh','刷新快照','', 'reload'))+
  '<p class="muted">北京时间。手机只读取已发布快照。云端采集由 GitHub Actions 定时运行，维护者可在 Actions 中手动运行。</p><div class="stack gap">'+
- Object.entries(data.sources).map(([k,s])=>panel(`<div class="line"><h3>${ext(s.url,s.name)}</h3>${tag(s.kind)}</div><p>${!s.enabled?'已暂停 · '+esc(s.error||'手动停用')+'，仅保留历史记录':s.error?'失败 · '+esc(s.error)+'，保留上次结果':s.success?(s.new?'新增 '+Number(s.new)+' 条':'无新增')+' · 修订 '+Number(s.revised)+' 条':'尚未采集'} · 共 ${data.items.filter(x=>x.source===k).length} 条</p><small>上次尝试 ${when(s.attempt)}　上次成功 ${when(s.success)}</small>`)).join('')+
+ Object.entries(data.sources).map(([k,s])=>panel(`<div class="line"><h3>${ext(s.url,s.name)}</h3>${tag(s.kind)}</div><p>${!s.enabled?'已暂停 · '+esc(s.error||'手动停用')+'，仅保留历史记录':s.error?'失败 · '+esc(s.error)+'，保留上次结果':s.success?(s.new?'新增 '+Number(s.new)+' 条':'无新增')+' · 修订 '+Number(s.revised)+' 条':'尚未采集'} · 共 ${data.items.filter(x=>x.source===k).length} 条</p><small>上次尝试 ${when(s.attempt)}　上次成功 ${when(s.success)}${s.failures?' · 连续失败 '+Number(s.failures)+' 次':''}${s.lastPublication?'<br>上次成功批次中最新资料日期 '+esc(s.lastPublication):''}</small>`)).join('')+
  panel('<h2>更多原始来源</h2><p>下列站点仅提供查询链接。</p>'+portals.map(([n,url,t])=>'<div class="row">'+ext('https://'+url,n)+'<small>'+esc(t||'仅链接')+'</small></div>').join(''))+'</div>'
 }
 function archives(){

@@ -24,10 +24,13 @@ class TestFeed(unittest.TestCase):
             self.assertEqual(self.db['items'],old['items'])
             self.assertEqual(self.db['updated_at'],old['updated_at'])
             self.assertTrue(state['error'])
+            self.assertEqual(state['failures'],old['sources']['nhsa']['failures']+1)
+            self.assertEqual(state['lastPublication'],'2026-08-08')
             self.assertGreater(state['attempt'],state['success'])
         self.assertFalse(self.runFeed([self.row]))
         self.assertEqual(state['new'],0)
         self.assertFalse(state['error'])
+        self.assertEqual(state['failures'],0)
         self.assertEqual(state['success'],state['attempt'])
     def test_revisions(self):
         self.runFeed([dict(self.row,id='n456',url=self.src[3]+'2',title='修订')])

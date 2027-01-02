@@ -111,7 +111,34 @@ const workshops=[
  pyHelp:['给出低风险层的目标权重。','各行按权重、常规概率、常规强度、新概率、新强度排列。','在每一层内求人均差并乘该层权重。','两层相加，仍然以参保人为分母。'],
  r:['low <- 0.7','w <- c(low,1-low)','old <- c(.2,.8)*c(1000,3000)','new_cost <- c(.25,.75)*c(1200,2600)','weighted.mean(new_cost-old,w)'],
  rHelp:['先设低风险层比例。','高风险层用一减低风险层。','计算常规下两个层的人均支出。','在同一层次顺序上代入新方案。','按目标构成对层内差加权。'],
- xl:['weight\tp_old\tmean_old\tp_new\tmean_new\tcontribution','0.7\t0.2\t1000\t0.25\t1200\t=A2*(D2*E2-B2*C2)','=1-A2\t0.8\t3000\t0.75\t2600\t=A3*(D3*E3-B3*C3)','delta\t=SUM(F2:F3)'],xlHelp:'A2 设低风险比例，A3 自动求补。核对 F 列是各层对总体差的贡献，B4 返回其和。'}
+ xl:['weight\tp_old\tmean_old\tp_new\tmean_new\tcontribution','0.7\t0.2\t1000\t0.25\t1200\t=A2*(D2*E2-B2*C2)','=1-A2\t0.8\t3000\t0.75\t2600\t=A3*(D3*E3-B3*C3)','delta\t=SUM(F2:F3)'],xlHelp:'A2 设低风险比例，A3 自动求补。核对 F 列是各层对总体差的贡献，B4 返回其和。'},
+ {name:'把两地发生率放在同一年龄结构下',unit:'例/千人年',lesson:'unit6_21',lab:59,
+ goal:'用年轻层六成、老年层四成的标准人时构成比较两地。每千人年甲地两层为 10、80，乙地为 20、90。求甲减乙的标化率差。',question:'甲地老年层改为每千人年 100 例，标化率差为多少？',answer:-10,variant:-2,
+ rationale:'甲地新值 0.6×10＋0.4×100＝46，乙地 48。老年层差值由负转正，但合并差仍为负。',issue:'两个地区都用标准权重，年龄行顺序必须相同。数值已按千人年报告，不再乘千。',
+ data:'age,w,A,B\nyoung,0.6,10,20\nold,0.4,80,90',
+ py:['a = [10,80]','b = [20,90]','w = [.6,.4]','assert len(a)==len(b)==len(w) and abs(sum(w)-1)<1e-9','print(sum(p*(x-y) for p,x,y in zip(w,a,b)))'],
+ pyHelp:['甲地从年轻到年老。','乙地用相同顺序。','权重用小数。','防止 zip 截断多余行或权重误填为百分数。','先求层内率差再加权，与分别标化后相减相同。'],
+ r:['a <- c(10,80)','b <- c(20,90)','w <- c(.6,.4)','stopifnot(length(a)==length(b),abs(sum(w)-1)<1e-9)','weighted.mean(a-b,w)'],
+ rHelp:['录入甲地。','录入乙地。','标准人时分配。','禁止不等长相减及错误的权重和。','求差的加权平均。'],
+ xl:['age\tw\tA\tB\tcontribution','young\t0.6\t10\t20\t=B2*(C2-D2)','old\t0.4\t80\t90\t=B3*(C3-D3)','delta\t=IF(ABS(SUM(B2:B3)-1)<0.000000001,SUM(E2:E3),NA())'],xlHelp:'改 C3。E 列保留带符号的贡献。在 B4 先查权重，再汇总。'},
+ {name:'重分配随访中开始治疗的人时',unit:'倍',lesson:'unit8_16',lab:58,
+ goal:'队列原表按最终是否用药分组。最终用药组 120 人月内 3 例，未用药组 150 人月内 6 例。前一组包含 30 个尚未开始治疗且没有事件的人月。按当前状态纠正分母，求暴露与未暴露的发生率比。',question:'若用药前其实有 60 人月，纠正后的发生率比是多少？',answer:1,variant:1.75,
+ rationale:'暴露人时 120−60，未暴露人时 150＋60，故 (3/60)÷(6/210)＝1.75。这个比值没有调整随时间变化的病情。',issue:'只在用药前无事件的设定下保持分子不动。总人时应始终为 270，若只减未加就漏掉随访。',
+ data:'group,months,events,before_start\never,120,3,30\nnever,150,6,0',
+ py:['wait = 30','on,off = 120-wait,150+wait','assert 0<=wait<120 and on+off==270','print((3/on)/(6/off))'],
+ pyHelp:['待重新归类的人时。','一减一加得到新的分母。','检查暴露时间为正且总量不变。','先按人月计算两个率，再相除消去单位。'],
+ r:['wait <- 30','months <- c(120,150)+c(-wait,wait)','stopifnot(wait>=0,all(months>0),sum(months)==270)','rates <- c(3,6)/months','rates[1]/rates[2]'],
+ rHelp:['设定等待时间。','按当前暴露状态分配。','检查分母和总量。','事件除以人时。','用暴露率除以未暴露率。'],
+ xl:['group\tmonths\tevents\twait\tcorrected','ever\t120\t3\t30\t=B2-D2','never\t150\t6\t0\t=B3+D2','IRR\t=IF(AND(D2>=0,E2>0),(C2/E2)/(C3/E3),NA())'],xlHelp:'修改 D2。E2 和 E3 同时引用它，B4 计算发生率比。'},
+ {name:'筛选如何改变两组病情构成',unit:'个百分点',lesson:'unit8_12',lab:56,
+ goal:'治疗和对照各有 1000 名重症、1000 名轻症。治疗组重轻症入选率为 0.8、0.2，对照为 0.6、0.4。只在入选者中计算重症比例的治疗减对照差。',question:'仅将治疗组轻症入选率改为 0.8，比例差是多少？',answer:20,variant:-10,
+ rationale:'治疗组入选重症和轻症各 800 人，重症占 50%。对照重症仍占 60%，相减为 −10 个百分点。不能据此判断治疗降低了严重程度。',issue:'比较入选构成要用本组入选人数作分母，原组总数只用于生成入选数。分母为零时没有定义。',
+ data:'group,severe,mild,p_severe,p_mild\ntreated,1000,1000,0.8,0.2\ncontrol,1000,1000,0.6,0.4',
+ py:['mild = 0.2','groups = [(0.8,mild),(0.6,0.4)]','risk = [1000*s/(1000*s+1000*m) for s,m in groups]','print(100*(risk[0]-risk[1]))'],
+ pyHelp:['指定治疗组轻症入选概率。','每行按重症、轻症排序。','入选人数等于原人数乘入选概率，在组内求占比。','从概率差转为百分点。'],
+ r:['mild <- 0.2','selected <- 1000*rbind(c(.8,mild),c(.6,.4))','share <- selected[,1]/rowSums(selected)','100*(share[1]-share[2])'],
+ rHelp:['修改治疗组轻症的入选概率。','两组各占一行，第一列为重症。','各行重症数除以行和。','按题设方向相减。'],
+ xl:['group\tsevere\tmild\tp_severe\tp_mild\tshare','treated\t1000\t1000\t0.8\t0.2\t=B2*D2/(B2*D2+C2*E2)','control\t1000\t1000\t0.6\t0.4\t=B3*D3/(B3*D3+C3*E3)','points\t=100*(F2-F3)'],xlHelp:'仅改 E2。F2、F3 都是小数，B4 输出普通数字，勿再设为百分比格式。'}
 ]
 const programLanguages={py:'Python',r:'R',xl:'Excel'}
 function programView(){
@@ -123,6 +150,7 @@ function programView(){
  }
  const selected=Object.hasOwn(programLanguages,me.bookmarks.lsoftware)?me.bookmarks.lsoftware:'py'
  return '<div class="narrow">'+header+panel('<small>实操 '+(no+1)+' / '+workshops.length+'　·　教学模拟</small><h2>'+x.name+'</h2><p>'+esc(x.goal)+'</p><div class="inset">默认结果　'+x.answer+' '+x.unit+'</div>'+
+ (x.data?'<div class="actions">'+btn('practiceData','下载模拟数据 CSV')+'</div><p>脚本内已写入同一组数值。用 CSV 逐列核对初始值，再按题意修改脚本或工作表。</p>':'')+
  Object.entries(programLanguages).map(([key,n])=>{
   const code=x[key].join('\n')
   const help=key==='xl'?'<p>将下载的 TSV 用制表符分列导入，从 A1 开始，启用公式解析。也可把下方内容复制到空表 A1。</p><p>'+esc(x.xlHelp)+'</p>':
@@ -140,6 +168,7 @@ if(typeof document!=='undefined')document.addEventListener('click',async e=>{
  if(route!=='program')return
  const n=Number(id)-1,x=workshops[n]
  if(!x)return
+ if(act==='practiceData'&&x.data)downloadText('practice'+(n+1)+'.csv',x.data+'\n')
  if(act==='variantCheck'){
   const pass=Math.abs($('#variantAnswer').valueAsNumber-x.variant)<1e-7
   $('#variantResult').textContent=pass?'复算一致。'+x.rationale:'请检查改动后的参数和单位。'+x.issue

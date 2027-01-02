@@ -9,7 +9,7 @@ with site() as url,sync_playwright() as pw:
  t.goto(url+'#research',wait_until='networkidle',timeout=60000)
  t.click('a[href="#program"]')
  t.click('a[href="#program/r"]')
- for i in range(1,15):
+ for i in range(1,18):
   t.click('a[href="#program/'+str(i)+'"]')
   t.wait_for_selector('#variantAnswer')
   for lang in ['py','r','xl']:
@@ -19,13 +19,16 @@ with site() as url,sync_playwright() as pw:
    value=file.value.path().read_text()
    assert value.strip()==t.evaluate('([i,k])=>workshops[i-1][k].join("\\n").trim()',[i,lang])
    assert t.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(i,lang)
+  if i>=15:
+   with t.expect_download() as file:t.click('[data-action=practiceData]')
+   assert file.value.path().read_text().strip()==t.evaluate('n=>workshops[n].data',i-1)
   t.fill('#variantAnswer','99999');t.click('[data-action=variantCheck]')
   assert '检查' in t.inner_text('#variantResult')
   t.fill('#variantAnswer',str(t.evaluate('n=>workshops[n].variant',i-1)))
   t.click('[data-action=variantCheck]');assert '一致' in t.inner_text('#variantResult')
   t.click('a[href="#program/r"]')
  t.reload(wait_until='networkidle');t.wait_for_selector('a[href="#program/1"]')
- assert t.inner_text('main').count('已通过变式')==14
+ assert t.inner_text('main').count('已通过变式')==17
  for i in range(16,20):
   t.evaluate("i=>location.hash='item/unit6_'+i",i)
   t.click('main a[href="#program/'+str(i-5)+'"]')
@@ -45,5 +48,5 @@ with site() as url,sync_playwright() as pw:
  assert t.evaluate('dictionary.length>=100')
  t.click('[data-action=dismiss]')
  assert not errors,errors
- print('14 practice units, 42 downloads, persistence, terms and popup OK')
+ print('17 practice units, 51 downloads + 3 CSV, persistence, terms and popup OK')
  b.close()

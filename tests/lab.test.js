@@ -150,7 +150,7 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
 })
 test('编程实训数据完整性，默认 Python 输出核对',()=>{
  const exercises=require('../programming.js')
- a.equal(exercises.length,14)
+ a.equal(exercises.length,17)
  for(const x of exercises){
   a.ok(ctx.labs[x.lab]&&all.some(t=>t.id===x.lesson))
   a.equal(x.py.length,x.pyHelp.length)

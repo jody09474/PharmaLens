@@ -125,7 +125,7 @@ test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  a.throws(()=>d.summarizeOOP(2011,2010))
  for(let x of d.formulas){a.ok(ctx.labs[x.lab]);a.ok([...C.lessons,...all].some(v=>v.id===x.course),x.name)}
  a.equal(new Set(d.formulas.map(t=>t.id)).size,20)
- a.equal(d.closeReads.length,4)
+ a.equal(d.closeReads.length,9)
  const visited=new Set()
  for(const step of d.progression){
   const entries=d.milestone(step)
@@ -373,4 +373,17 @@ test('直接标化和人口权重反转',()=>{
  eq(z.ca,66);eq(z.cb,34);eq(z.sa,38);eq(z.sb,48)
  for(const x of [0,1])eq(M.standard(10,80,20,90,.8,.2,x).sa,x?80:10)
  a.throws(()=>M.standard(-1,80,20,90,.8,.2,.4));a.throws(()=>M.standard(0,80,20,90,.8,.2,1.1))
+})
+test('精读的来源、报告段落及五项原表复算',()=>{
+ const p=vm.runInNewContext(fs.readFileSync('papers.js','utf8')+'\n;closeReads',{document:{addEventListener(){}}})
+ a.equal(new Set(p.map(x=>x.pmid)).size,p.length)
+ for(const x of p){
+  a.ok(x.pmc||x.fullUrl?.startsWith('https://www.bmj.com/content/'))
+  a.ok(x.doi.startsWith('10.')&&x.authors&&x.scope&&x.sensitivity&&x.result&&x.figure&&x.drill.length===2&&x.talk.length===6&&x.qa.length>=2,x.pmid)
+  a.ok(ctx.labs[x.lab]&&[...C.lessons,...all].some(y=>y.id===x.lesson))
+ }
+ for(const [id,v,k] of [['42726482',168/305*100,2],['43056120',12.79-20.19,2],['42867867',100*(85/106-1),2],['32345662',9772/75880*100,4],['20228141',2174/3221*100,3]]){
+  const answer=p.find(x=>x.pmid===id).drill[1].replaceAll('−','-')
+  a.ok(answer.includes(v.toFixed(k)),id+' '+v)
+ }
 })

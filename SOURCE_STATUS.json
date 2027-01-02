@@ -1,8 +1,8 @@
 {
-  "asOf": "2027-01-02T12:37:35+08:00",
-  "itemCount": 515,
-  "enabled": 14,
-  "successful": 9,
+  "asOf": "2027-01-02T12:44:09+08:00",
+  "itemCount": 549,
+  "enabled": 11,
+  "successful": 11,
   "journals": 23,
   "sources": [
     {
@@ -11,12 +11,14 @@
       "url": "https://www.nhsa.gov.cn/col/col104/index.html",
       "kind": "政策",
       "enabled": true,
-      "attempt": "2027-01-02T10:47:52+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-01T21:05:08+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 45,
-      "error": "网络超时或连接失败"
+      "error": "",
+      "lastPublication": "2026-12-24",
+      "failures": 0
     },
     {
       "id": "explain",
@@ -24,12 +26,14 @@
       "url": "https://www.nhsa.gov.cn/col/col105/index.html",
       "kind": "政策",
       "enabled": true,
-      "attempt": "2027-01-02T10:47:52+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T10:47:52+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 45,
-      "error": ""
+      "error": "",
+      "lastPublication": "2026-12-21",
+      "failures": 0
     },
     {
       "id": "nhnews",
@@ -37,12 +41,14 @@
       "url": "https://www.nhsa.gov.cn/col/col14/index.html",
       "kind": "政策",
       "enabled": true,
-      "attempt": "2027-01-02T10:47:52+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T10:47:52+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 45,
-      "error": ""
+      "error": "",
+      "lastPublication": "2027-01-01",
+      "failures": 0
     },
     {
       "id": "nice",
@@ -50,19 +56,21 @@
       "url": "https://www.nice.org.uk/guidance/published",
       "kind": "政策",
       "enabled": true,
-      "attempt": "2027-01-02T10:47:52+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
       "error": "",
-      "success": "2027-01-02T10:47:52+08:00",
-      "received": 8
+      "success": "2027-01-02T12:44:09+08:00",
+      "received": 8,
+      "lastPublication": "2026-12-16",
+      "failures": 0
     },
     {
       "id": "fda",
       "name": "美国 FDA · 肿瘤与血液药品",
       "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications",
       "kind": "行业",
-      "enabled": true,
+      "enabled": false,
       "attempt": "2027-01-02T11:05:23+08:00",
       "new": 0,
       "revised": 0,
@@ -76,12 +84,14 @@
       "url": "https://clinicaltrials.gov/",
       "kind": "行业",
       "enabled": true,
-      "attempt": "2027-01-02T11:05:23+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T11:05:23+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 15,
-      "error": ""
+      "error": "",
+      "lastPublication": "2026-12-29",
+      "failures": 0
     },
     {
       "id": "dive",
@@ -89,12 +99,14 @@
       "url": "https://www.biopharmadive.com/feeds/news/",
       "kind": "行业",
       "enabled": true,
-      "attempt": "2027-01-02T11:05:23+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T11:05:23+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 10,
-      "error": ""
+      "error": "",
+      "lastPublication": "2026-12-23",
+      "failures": 0
     },
     {
       "id": "pm",
@@ -102,19 +114,21 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/",
       "kind": "论文",
       "enabled": true,
-      "attempt": "2027-01-02T11:37:13+08:00",
-      "new": 0,
-      "revised": 1,
-      "success": "2027-01-02T11:37:13+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
+      "new": 14,
+      "revised": 0,
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 95,
-      "error": ""
+      "error": "",
+      "lastPublication": "2027-11-26",
+      "failures": 0
     },
     {
       "id": "lilly",
       "name": "礼来 · 企业公告",
       "url": "https://investor.lilly.com/rss/news-releases.xml",
       "kind": "行业",
-      "enabled": true,
+      "enabled": false,
       "attempt": "2027-01-02T11:05:23+08:00",
       "new": 0,
       "revised": 0,
@@ -127,7 +141,7 @@
       "name": "渤健 · 企业公告",
       "url": "https://investors.biogen.com/rss/news-releases.xml",
       "kind": "行业",
-      "enabled": true,
+      "enabled": false,
       "attempt": "2027-01-02T11:05:23+08:00",
       "new": 0,
       "revised": 0,
@@ -140,7 +154,7 @@
       "name": "美国 FDA · 新闻公告",
       "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
       "kind": "行业",
-      "enabled": true,
+      "enabled": false,
       "attempt": "2027-01-02T11:05:23+08:00",
       "new": 0,
       "revised": 0,
@@ -154,12 +168,14 @@
       "url": "https://www.accessdata.fda.gov/scripts/cder/daf/",
       "kind": "行业",
       "enabled": true,
-      "attempt": "2027-01-02T11:05:23+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T11:05:23+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 18,
-      "error": ""
+      "error": "",
+      "lastPublication": "2026-12-22",
+      "failures": 0
     },
     {
       "id": "ema",
@@ -167,12 +183,14 @@
       "url": "https://www.ema.europa.eu/en/news.xml",
       "kind": "行业",
       "enabled": true,
-      "attempt": "2027-01-02T11:05:23+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T11:05:23+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 13,
-      "error": ""
+      "error": "",
+      "lastPublication": "2026-12-21",
+      "failures": 0
     },
     {
       "id": "epar",
@@ -180,11 +198,28 @@
       "url": "https://www.ema.europa.eu/en/new-human-medicine-new.xml",
       "kind": "行业",
       "enabled": true,
-      "attempt": "2027-01-02T11:05:23+08:00",
+      "attempt": "2027-01-02T12:44:09+08:00",
       "new": 0,
       "revised": 0,
-      "success": "2027-01-02T11:05:23+08:00",
+      "success": "2027-01-02T12:44:09+08:00",
       "received": 9,
+      "error": "",
+      "lastPublication": "2026-12-11",
+      "failures": 0
+    },
+    {
+      "id": "recall",
+      "name": "openFDA · 药品召回报告",
+      "url": "https://api.fda.gov/drug/enforcement.json?sort=report_date:desc&limit=20",
+      "kind": "行业",
+      "enabled": true,
+      "attempt": "2027-01-02T12:44:09+08:00",
+      "new": 20,
+      "revised": 0,
+      "lastPublication": "2026-12-16",
+      "failures": 0,
+      "success": "2027-01-02T12:44:09+08:00",
+      "received": 20,
       "error": ""
     }
   ]

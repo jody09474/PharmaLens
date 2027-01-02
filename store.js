@@ -130,7 +130,7 @@ async function replaceUser(file){
   await write('profile',next,!file);if(!file)hasPrevious=false;me=next;draw();toast(file?'已恢复备份':'已清除个人记录')
  }catch(e){toast(e instanceof SyntaxError?'无法解析备份，原记录未更改':e.message)}
 }
-const hosts=['www.ema.europa.eu','www.accessdata.fda.gov','investor.lilly.com','investors.biogen.com','www.nhsa.gov.cn','clinicaltrials.gov','www.fda.gov','pubmed.ncbi.nlm.nih.gov','www.nice.org.uk','www.biopharmadive.com']
+const hosts=['api.fda.gov','www.ema.europa.eu','www.accessdata.fda.gov','investor.lilly.com','investors.biogen.com','www.nhsa.gov.cn','clinicaltrials.gov','www.fda.gov','pubmed.ncbi.nlm.nih.gov','www.nice.org.uk','www.biopharmadive.com']
 function trusted(u){try{let x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password&&hosts.includes(x.host)}catch{return false}}
 function checkFeed(d){
  const timestamp=t=>typeof t==='string'&&Number.isFinite(Date.parse(t))

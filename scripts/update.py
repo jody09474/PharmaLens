@@ -26,14 +26,18 @@ TAGS={
 '综述':'review|meta.analysis','因果推断':'causal|emulat|difference.in.differences|propensity',
 '队列研究':'cohort','回归分析':'regression','随机试验':'randomi[sz]ed',
 }
-FIXED={'ema':['药品监管'],'epar':['药品监管','欧洲审评'],'usapp':['上市与适应症'],'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
+FIXED={'recall':['药品监管','药品召回'],'ema':['药品监管'],'epar':['药品监管','欧洲审评'],'usapp':['上市与适应症'],'nice':['国际 HTA'],'fda':['上市与适应症'],'ct':['临床试验']}
 def normalize(raw, source):
     code,kind,_,home,_=source
     row={k:' '.join(v.split()) if isinstance(v,str) else v for k,v in raw.items()}
     if any(not isinstance(v,(str,bool)) or len(str(v))>2200 for v in row.values()): raise ValueError('字段异常')
     url=urlsplit(row['url'])
     if url.scheme!='https' or url.netloc!=urlsplit(home).netloc or re.search(r'[\s<>"\\]',row['url']): raise ValueError('链接异常')
-    if code=='usapp':
+    if code=='recall':
+        if (not re.fullmatch(r'[A-Z0-9-]{4,32}',row['number']) or
+            row['url']!='https://api.fda.gov/drug/enforcement.json?search=recall_number:%22'+row['number']+'%22'):
+            raise ValueError('召回编号和原文不符')
+    elif code=='usapp':
         if not re.fullmatch(r'event=overview.process&ApplNo=[0-9]{6}',url.query) or not row['number'].endswith(url.query[-6:]):
             raise ValueError('申请号不匹配')
     else:

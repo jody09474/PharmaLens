@@ -12,5 +12,6 @@
  ["lilly","行业","礼来 · 企业公告","https://investor.lilly.com/rss/news-releases.xml",false],
  ["biogen","行业","渤健 · 企业公告","https://investors.biogen.com/rss/news-releases.xml",false],
  ["dive","行业","BioPharma Dive · 行业报道","https://www.biopharmadive.com/feeds/news/",true],
+ ["recall","行业","openFDA · 药品召回报告","https://api.fda.gov/drug/enforcement.json?sort=report_date:desc&limit=20",true],
  ["pm","论文","PubMed · 重点期刊","https://pubmed.ncbi.nlm.nih.gov/",true]
 ]

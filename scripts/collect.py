@@ -171,6 +171,7 @@ def pubmed(extra=()):
     return rows
 
 def fetch(code,url):
+    if code=='recall': return list(parse_recall(get(url)))
     if code=='pm': return pubmed()
     if code=='usapp': return sorted(parse_approvals(get(US_API)),key=lambda r:r['event'],reverse=True)[:18]
     body=get(CT if code=='ct' else url)
@@ -180,3 +181,21 @@ def fetch(code,url):
         return [x for x in parse_feed(body,code) if not re.search('human resources|personnel|dividend|to (participate|present) (in|at) .{0,60}conference',x['title'],re.I)]
     if code in ('fda','nice'): return list(parse_tables(body,url,code))[:24]
     return list(parse_nhsa(body,url,code))
+
+def parse_recall(body):
+    """One row per recall number. A single event may cover several distinct products."""
+    data = json.loads(body)
+    for r in data['results']:
+        number = r['recall_number']
+        if not re.fullmatch(r'[A-Z0-9-]{4,32}',number):
+            raise ValueError('召回编号格式变化')
+        def iso(k):
+            return datetime.strptime(r[k],'%Y%m%d').date().isoformat()
+        product=clean(r['product_description'])
+        if not product:
+            raise ValueError('产品描述为空')
+        yield dict(id='fdaRecall'+number,number=number,date=iso('report_date'),
+                   event=iso('recall_initiation_date'),updated=data['meta']['last_updated'],
+                   title=number+' · '+product[:230],sponsor=r['recalling_firm'],
+                   status=r['classification']+' · '+r['status'],detail=r['reason_for_recall'][:1200],
+                   url='https://api.fda.gov/drug/enforcement.json?search=recall_number:%22'+number+'%22')

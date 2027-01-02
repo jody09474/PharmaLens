@@ -200,6 +200,7 @@ function newsBody(x){
   const s=data.sources[x.source]
   return paras([['来源',s.name],['订阅发布日期',x.date],['资料类型',x.status],['最近成功采集',when(s.success)],['采集异常',s.error]])+ext(x.url,'查阅 EMA 原文')+section('阅读边界','Opinion 代表审评意见。欧盟集中程序的上市授权由欧盟委员会决定，须另核决定日期及适应症。不能把订阅发布日期当作获批、开售或医保支付时间。')
  }
+ if(x.source==='recall')return paras([['来源','openFDA · 药品召回报告'],['召回编号',x.number],['报告日',x.date],['召回启动日',x.event],['企业',x.sponsor],['级别与状态',x.status],['原文所列原因',x.detail],['数据库更新',x.updated],['采集异常',data.sources.recall.error]])+ext(x.url,'按召回编号查原始记录')+section('核查范围','同一事件可能有多个召回编号。请核对产品、批号、地区和最新状态。只用于研习，不据此自行停药或更改治疗。')
  if(x.source==='usapp')return paras([['依据','openFDA · Drugs@FDA 原始申请状态 AP'],['申请号',x.number],['批准日期',x.event],['申报方（当前数据库）',x.sponsor],['数据库更新',x.updated],['报道日期','数据库记录，无单独报道日']])+ext(x.url,'查阅 Drugs@FDA 申请档案')+section('记录边界','在最近变动的申请中筛出原始申请批准日期，未覆盖全部获批品种。这里的日期不能推断实际开售时间、适应症变更或目前在售状态。一个申请若含多个产品，仅列首个商品名。请以监管原始档案为准。')
  if(x.id==='nh18970')state=cnDay()>='2027-01-01'?'已废止 · 见新版通知及过渡条款':'将于 2027-01-01 废止'
  const stateInfo=data.sources[x.source]

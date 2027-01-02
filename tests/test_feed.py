@@ -93,3 +93,17 @@ class TestFeed(unittest.TestCase):
             self.assertNotIn('notes',r)
             ids.add(r['id'])
         self.assertTrue(set(d['today'])<=ids)
+
+class RecallFeed(unittest.TestCase):
+    def test_recall_numbers_are_distinct_and_recoverable(self):
+        from scripts.collect import parse_recall
+        src=next(s for s in SOURCES if s[0]=='recall')
+        r=dict(report_date='20260506',recall_initiation_date='20260304',recalling_firm='Example',
+               classification='Class II',status='Ongoing',product_description='Test item',reason_for_recall='Example')
+        data={'meta':{'last_updated':'2026-05-07'},'results':[dict(r,recall_number=n) for n in ['D-0001-2026','D-0002-2026']]}
+        x,y=[normalize(t,src) for t in parse_recall(json.dumps(data))]
+        self.assertEqual((x['date'],x['event']),('2026-05-06','2026-03-04'))
+        self.assertNotEqual(x['url'],y['url'])
+        self.assertFalse(set(keys(x))&set(keys(y)))
+        with self.assertRaises(ValueError):normalize(dict(x,url=y['url']),src)
+        with self.assertRaises(ValueError):normalize(dict(x,url=x['url']+'&limit=1'),src)

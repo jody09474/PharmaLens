@@ -108,6 +108,14 @@ function coding(){
 
 // English and Chinese aliases matching title/registry text only. Never infer research findings.
 const dailyConcepts=[
+ [/药品召回|recall of|drug recall/i,'1_19','上市后安全','定位召回编号、批号与适用辖区，不把报告日当作事件开始日。'],
+ [/directed acyclic graph|有向无环图/i,'8_11','调整路径','先画出暴露、结局和发生在治疗前的共同原因。'],
+ [/collider|碰撞偏倚/i,'8_12','样本选择','找出必须同时满足的入样条件和影响这些条件的因素。'],
+ [/active comparator|new.user design|活性对照/i,'8_14','治疗起点','核对两臂的洗脱期、处方日和结局观察起点。'],
+ [/person.years?|incidence rate|人年|发病密度/i,'6_20','在险时间','区分以人数和人时为分母的指标。'],
+ [/age.standard|age.adjusted|年龄标化/i,'6_21','人口构成','追溯各组是否共用同一标准人口。'],
+ [/cross.sectional|横断面/i,'6_22','抽样框','谁不可能进入这次调查？'],
+ [/risk of bias|偏倚风险/i,'10_8','证据边界','针对一个具体结局和时点评估缺失机制。'],
  [/logistic regression|odds ratios?|逻辑回归|优势比/i,'6_18','二分类结局','核对正事件的编码，再找基线风险，比较优势与概率。'],
  [/two.part model|health ?care (costs?|expenditures?)|medical (costs?|expenditures?)|两部模型|医疗费用|医疗支出/i,'6_19','费用模型','分别寻找零费用、人均费用和观察窗的定义。不能根据题名推定具体模型。'],
  [/ANCOVA|analysis of covariance|multiple linear regression|协方差分析|多元线性回归/i,'6_17','基线调整','识别组别与测量时点，检查是否用了干预后的变量。'],

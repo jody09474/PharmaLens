@@ -116,7 +116,7 @@ test('逐项独立复算旧课增加的19道计算题',()=>{
 })
 test('专业课首批及续批复算脚本均正常退出',()=>{
  const {execFileSync}=require('node:child_process')
- for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck','marketcheck','affairscheck','burdencheck','preferencescheck','transitionscheck','recordscheck','accesscheck','pathcheck','epid27check','causal27check','methodsBcheck','causalBcheck','methods27check'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
+ for(const name of ['econqa','foundation','foundation_next','statscheck','statsnext','treecheck','realcheck','readcheck','costcheck','drugscheck','pricescheck','inferencecheck','marketcheck','affairscheck','burdencheck','preferencescheck','transitionscheck','recordscheck','accesscheck','pathcheck','epid27check','causal27check','methodsBcheck','causalBcheck','epidBcheck','methodsCcheck','methods27check'])execFileSync(process.execPath,['tests/'+name+'.cjs'])
 })
 test('公开数据子集与独立复算、公式跳转、术语与路径',()=>{
  const script=['course','evidence','glossary','catalog','library','academy','planner','formulas','project','papers'].map(k=>fs.readFileSync(k+'.js','utf8')).join('\n')
@@ -393,4 +393,11 @@ test('精读的来源、报告段落及五项原表复算',()=>{
   const answer=p.find(x=>x.pmid===id).drill[1].replaceAll('−','-')
   a.ok(answer.includes(v.toFixed(k)),id+' '+v)
  }
+})
+test('政策实战核对组均值、安慰剂和逐一排除',()=>{
+ const {policyEstimate}=vm.runInNewContext(fs.readFileSync('project.js','utf8')+'\n;({policyEstimate})',{document:{addEventListener(){}}})
+ const base=policyEstimate()
+ eq(base.placebo,.5);eq(base.did,-27.5);eq(base.series[0][1],100);eq(base.series[1][2],66)
+ for(const [k,r] of Object.entries({A:-80/3,B:-30,C:-30,D:-70/3}))eq(policyEstimate(k).did,r)
+ a.throws(()=>policyEstimate('E'))
 })

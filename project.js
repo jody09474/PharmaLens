@@ -78,6 +78,7 @@ function summarizeOOP(from,to){
  return {values:v,mean:v.reduce((a,b)=>a+b)/n,median:(s[Math.floor((n-1)/2)]+s[Math.floor(n/2)])/2,diff:v[n-1]-v[0]}
 }
 function projectView(){
+ if(id==='did')return policyView()
  if(id==='replication')return darthView()
  if(id==='model')return markovStudy()
  const years=oopSeries.map((_,i)=>String(2010+i))
@@ -219,4 +220,86 @@ document.addEventListener('click',e=>{
    downloadText('model-scenario.csv',result.join('\n'))
   }catch(err){toast(err.message)}
  }
+})
+
+// Invented amounts for a balanced panel exercise. Never mix these with the published article.
+const didPanel=[
+ ['A',1,100,105,80],['A',0,60,65,70],
+ ['B',1,90,94,78],['B',0,50,54,58],
+ ['C',1,110,116,98],['C',0,70,76,78],
+ ['D',1,80,85,60],['D',0,40,43,58]
+]
+const didFiles={
+ 'plans.csv':'plan,treated,early,baseline,post\n'+didPanel.map(x=>x.join(',')).join('\n')+'\n',
+ 'policy.py':`"""Synthetic data only. Run python policy.py plans.csv"""
+from csv import DictReader
+from statistics import mean
+from math import isfinite
+from sys import argv
+
+pairs = {}
+with open(argv[1], encoding="utf-8-sig", newline="") as f:
+    for row in DictReader(f):
+        key = (row['plan'].strip(), int(row['treated']))
+        prices = [float(row[k]) for k in ('early','baseline','post')]
+        if key in pairs or not all(isfinite(v) and v>=0 for v in prices):
+            raise ValueError('Duplicate key or invalid payment')
+        pairs[key] = prices
+plans = list("ABCD")
+if set(pairs) != {(p,t) for p in plans for t in (0,1)}:
+    raise ValueError('Expected two products in each plan, A to D')
+
+for omit in ['-'] + plans:
+    keep = [p for p in plans if p!=omit]
+    def gap(i):
+        return mean(pairs[p,1][i]-pairs[p,0][i] for p in keep)
+    placebo = gap(1)-gap(0)
+    did = gap(2)-gap(1)
+    print(omit, round(placebo,4), round(did,4))
+`
+}
+function policyEstimate(omit='-'){
+ if(!['-','A','B','C','D'].includes(omit))throw Error('计划编号错误')
+ const series=[1,0].map(g=>{
+  const group=didPanel.filter(r=>r[0]!==omit&&r[1]===g)
+  return [2,3,4].map(i=>group.reduce((s,r)=>s+r[i],0)/group.length)
+ })
+ const [a,b]=series,diff=i=>a[i]-b[i]
+ return {series,placebo:diff(1)-diff(0),did:diff(2)-diff(1)}
+}
+function policyReport(omit){
+ const {series,placebo,did}=policyEstimate(omit),[a,b]=series,f=x=>x.toFixed(2)
+ return '<div class="inset"><strong>相对变化 '+f(did)+' 元</strong>　政策前安慰剂差 '+f(placebo)+' 元</div>'+
+ plot(series,['政策药','对照药'],'每月自付均值（元） · 前两期、基期、政策后')+
+ '<p>政策药 '+a.map(f).join(' → ')+'。对照药 '+b.map(f).join(' → ')+'。按未舍入值，('+f(a[2]-a[1])+') − ('+f(b[2]-b[1])+') ＝ '+f(did)+' 元。先求两段变化，再解释符号。</p>'
+}
+function policyView(){
+ return '<div class="narrow">'+title('医保政策实战',actionLink('research','科研训练'))+panel(`
+ <small>C 类 · 自编模拟面板 · 可自由复制、修改用于教学</small>
+ <h2>降价之后，每月自付少了多少？</h2>
+ <p>四项保险计划均覆盖两种药。一种纳入谈判，另一种未纳入。如果没有谈判，两者自付差是否会保持基期水平？以固定规格三十天用量为单位，估计政策药相对对照药的平均自付变化。各计划等权，未按参保人数加权。</p>
+ <h3>1　构造可比的分析表</h3>
+ <p>plans.csv 的一行代表一项计划 plan 下的一种药，treated 为 1 代表政策药、0 为对照药。early、baseline、post 分别是政策前第二年、前一年和生效年对应的月自付金额，单位为元。全部金额由教学设定生成，与链接论文数据无关。</p>
+ <div class="actions">${Object.keys(didFiles).map(k=>btn('didFile','下载 '+k,'','',k)).join('')}</div>
+ <details><summary>核对八行原始数据和清洗代码</summary><pre>${esc(didFiles['plans.csv'])}</pre><pre>${esc(didFiles['policy.py'])}</pre></details>
+ <p>保存两个文件到同一目录。在电脑终端执行 python policy.py plans.csv，无需安装第三方包。先检查计划和药物组的组合唯一、两种药齐全、三期金额非负且有限。将 D 的一行复制到末尾再运行，程序应以重复键报错。若真实资料缺少药品覆盖，先记录原因，不能把缺失自付额改成零。</p>
+ <h3>2　估计与反证</h3>
+ <p>在基期和生效年，用政策药指示变量、政策后指示变量及二者乘积解释金额，另含常数。四个格子的预测值等于格均值。两组各自做前后差，消去组别水平差。再相减，扣除共同变化，留下交互项系数。代码换个顺序，先在计划内取药品差，再跨期比较。平衡、等权时两种算法相同。</p>
+ <label>逐一删除计划，检查估计对样本的依赖<select id="didOmit"><option value="-">保留全部计划</option>${['A','B','C','D'].map(k=>'<option value="'+k+'">排除计划 '+k+'</option>').join('')}</select></label>
+ <div id="didReport" aria-live="polite">${policyReport('-')}</div>
+ <p>第一列是删除的计划，短横表示全样本。第二列将基期假装成政策实施年，第三列才是主要估计。逐项比较 Python 输出和图。若删除后对照组涨幅减小，政策药看起来还会节省这么多吗？</p>
+ <details><summary>手算、敏感性和结果段示范</summary>
+ <p>基期政策药 100，对照药 59.5，差 40.5 元。生效年分别 79 和 66，差 13 元，相对变化 −27.5 元。更早一年相差 40 元，因此政策前安慰剂差为 0.5 元。删除 D 后主要估计约 −23.33 元，D 的对照药涨了 15 元，放大了相对降幅。</p>
+ <p>可写为“模拟面板中，政策药三十天自付额较对照药相对减少 27.50 元。逐一排除计划后的估计介于 −30.00 与 −23.33 元之间。”这个范围只显示样本敏感性，不能当作置信区间。</p></details>
+ <h3>3　把假设交给读者检查</h3>
+ <p>因果解释要求没有政策时两组平均变化一致，且对照品种不受替代购买或同步改革冲击。一个政策前变化不足以确认平行趋势，四个计划也不足以支持常规聚类推断。下一步找更多政策前年份，按仿制药进入时间分层，再检查计划退出和受益人数加权是否改变结论。目录自付不能推出依从性。</p>
+ <p>在科研档案里记录估计对象、清洗排除和一个可能推翻结论的共同冲击。随后回到英文原表，检查展示的组间差与回归交互项能否完全对上。</p>
+ ${row('papers/43056120','原文精读 · Medicare 药价谈判','另一项真实研究，勿混用数值')+row('lab/15','修改四格均值')+row('research','写下设计和局限')}`)+'</div>'
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='didOmit')$('#didReport').innerHTML=policyReport(e.target.value)
+})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-action="didFile"]'),key=button?.dataset.value
+ if(button&&Object.hasOwn(didFiles,key))downloadText(key,didFiles[key])
 })

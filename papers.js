@@ -424,6 +424,7 @@ function guidedPapers(focus=id){
  const reveal=([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="inset">'+esc(a)+'</div></details>'
  return title('英文精读',actionLink('papers','全部精读','back'))+'<div class="narrow stack" id="diveReader" data-pmid="'+p.pmid+'">'+
   panel('<div class="meta"><span class="tag">'+esc(p.method)+'</span>'+esc(p.journal+' · '+p.date)+'</div><h2 class="gap">'+esc(p.title)+'</h2><p lang="en">'+esc(p.en)+'</p><small>'+esc(p.authors)+'</small><p>'+ext(full,p.fullUrl?'期刊全文':'PMC 全文')+' · '+ext('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid)+' · '+ext('https://doi.org/'+p.doi,'DOI '+p.doi)+'</p><p class="muted">核验于 '+esc(p.verified||'2026-12-29')+' · '+esc(p.scope)+' 教学解读未经专家审稿。</p><div class="inset">'+esc(p.question)+'</div><p>'+esc(p.idea)+'</p><div class="actions">'+btn('diveGo','直达汇报提纲','','clock','diveTalk')+btn('diveGo','写笔记','','study','diveNotes')+'</div>')+
+  (p.pmid==='43056120'?row('project/did','练习双重差分','自编面板 · 与原研究分开计算'):'')+
   part('沿着研究问题读方法',['人群与纳入条件',p.population],['暴露、干预及对照',p.compare],['结局与变量',p.outcome],['数据及参数来源',p.data])+
   part('为什么作者使用这个方法',['需要解决的困难',p.why],['分析结构',p.methodText])+
   panel('<h2>从图表复核结论</h2><p>'+esc(p.figure)+'</p><h3 class="gap">主要发现</h3><p>'+esc(p.result)+'</p><h3 class="gap">先独立作答，再展开核对</h3>'+reveal(p.drill))+

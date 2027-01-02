@@ -53,7 +53,7 @@ const fields=[
 function research(){
  const saved=Object.entries(me.work).sort(([,a],[,b])=>b.date.localeCompare(a.date))
  const header=title('科研训练中心',actionLink('paper/5','选题示范','bulb'))+
- tabsHTML([['research','我的选题'],['papers','英文精读'],['project','公开数据实战'],['project/model','建模实战'],['project/replication','论文表格复算'],['program','编程实训'],['research/code','编程与复现'],['paper/1','文献库'],['mine','收藏'],['mine/notes','笔记']],id?'research/'+id:'research')
+ tabsHTML([['research','我的选题'],['papers','英文精读'],['project','公开数据实战'],['project/did','医保政策 DID'],['project/model','建模实战'],['project/replication','论文表格复算'],['program','编程实训'],['research/code','编程与复现'],['paper/1','文献库'],['mine','收藏'],['mine/notes','笔记']],id?'research/'+id:'research')
  if(id==='code')return header+coding()
  const suggested=index.get(id)
  const w=me.work[id]

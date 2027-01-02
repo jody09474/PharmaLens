@@ -11,7 +11,7 @@ with site() as url,sync_playwright() as pw:
  p.goto(url+'dist/PharmaLens.html',wait_until='domcontentloaded')
  c.set_offline(True)
  p.wait_for_selector('.hero')
- assert p.evaluate('editions.length===128 && questions.length===1312 && workshops.length===17 && labs.length===60 && closeReads.length===9')
+ assert p.evaluate('editions.length===135 && questions.length===1382 && workshops.length===17 && labs.length===60 && closeReads.length===9')
  for n in range(1,11):
   lesson=p.evaluate("n=>editions.find(x=>x.m===n).id",n)
   p.evaluate('key=>location.hash="item/"+key',lesson)

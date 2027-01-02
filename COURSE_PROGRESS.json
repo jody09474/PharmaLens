@@ -2,8 +2,8 @@
  "summary": {
   "date": "2027-01-02",
   "planned": 320,
-  "released": 128,
-  "percent": 40,
+  "released": 135,
+  "percent": 42.19,
   "modules": [
    [
     "医学与药学基础",
@@ -32,7 +32,7 @@
    ],
    [
     "医学统计与流行病学",
-    23,
+    27,
     35
    ],
    [
@@ -52,18 +52,18 @@
    ],
    [
     "文献汇报、论文复现与科研选题",
-    11,
+    14,
     30
    ]
   ],
   "types": {
    "B": 87,
-   "S": 515,
-   "M": 245,
-   "N": 465
+   "S": 543,
+   "M": 259,
+   "N": 493
   },
-  "questions": 1312,
-  "hanzi": 293296,
+  "questions": 1382,
+  "hanzi": 308543,
   "dictionary": 120,
   "labs": 60
  },
@@ -4086,16 +4086,23 @@
    "catalogPre": [
     "unit6_23"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_23",
+    "unit6_18"
+   ],
+   "hanzi": 2176,
+   "questions": 10,
+   "references": 3,
+   "lab": 30,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 摘要对三条可比性原则及对照来源的说明",
+    "核读 Europe PMC 摘要的研究背景和模拟方法，未复跑模拟",
+    "核读 Europe PMC 摘要中的数据库、病例数、对照数和匹配因素，未获取个体资料"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_25",
@@ -4105,16 +4112,23 @@
    "catalogPre": [
     "unit6_24"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_24",
+    "unit6_5"
+   ],
+   "hanzi": 2121,
+   "questions": 10,
+   "references": 3,
+   "lab": 25,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 摘要有关序列和抛硬币类比的段落",
+    "核读 Europe PMC 摘要中的研究设计、资料来源及分析因素，未重新编码试验",
+    "核读 Europe PMC 摘要的纳入标准、随机策略、主要结局及一年测量值"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_26",
@@ -4124,16 +4138,23 @@
    "catalogPre": [
     "unit6_25"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_25",
+    "unit6_12"
+   ],
+   "hanzi": 2166,
+   "questions": 10,
+   "references": 3,
+   "lab": 21,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 摘要的纳入与比值比之比定义，未再作合并",
+    "核读 Europe PMC 摘要的试验人数、干预时期和量表范围",
+    "核读 Europe PMC 摘要中的各期安排、完成情况及平均症状分数"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_27",
@@ -4143,16 +4164,23 @@
    "catalogPre": [
     "unit6_26"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit6_26",
+    "unit6_4"
+   ],
+   "hanzi": 2073,
+   "questions": 10,
+   "references": 3,
+   "lab": 24,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "Europe PMC 核对书目信息，无摘要，正文四格表为独立推导",
+    "核读 Europe PMC 摘要的样本、结肠镜分组和两项检测指标",
+    "核对 Europe PMC 题录与版本，以下读表任务为教学设计，未逐条转录报告清单"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit6_28",
@@ -6698,16 +6726,22 @@
    "catalogPre": [
     "unit10_11"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_11"
+   ],
+   "hanzi": 2143,
+   "questions": 10,
+   "references": 3,
+   "lab": 19,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 正文研究目的、数据来源及表一，未复现加权分析",
+    "核读 Europe PMC 正文设计、队列、暴露及结局定义",
+    "核对官网按设计列出的清单，未将报告清单作为工期标准"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_13",
@@ -6717,16 +6751,22 @@
    "catalogPre": [
     "unit10_12"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_12"
+   ],
+   "hanzi": 2260,
+   "questions": 10,
+   "references": 3,
+   "lab": 56,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读中国政府网通知及办法第七、二十八、三十一、三十二条等，应用前应核对现行规定与机构流程",
+    "核读公布文本第六、二十八、二十九、七十三条等，未审查具体项目的合法性基础",
+    "核读 Europe PMC 正文 Study Design and Data Sources 与 Cohort，境外个案仅用于辨认程序差别"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_14",
@@ -6736,16 +6776,22 @@
    "catalogPre": [
     "unit10_13"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_13"
+   ],
+   "hanzi": 2308,
+   "questions": 10,
+   "references": 3,
+   "lab": 28,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 PMC 作者稿正文仓库指引、转移矩阵检查和第 5.1.1 节，未执行全文模型",
+    "核读官方电子书中状态、暂存区与忽略文件有关段落",
+    "核读在线手册 Description、Usage 及相关参数说明，实际复算应另记本机版本"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_15",

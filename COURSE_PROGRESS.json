@@ -1,9 +1,9 @@
 {
  "summary": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "planned": 320,
-  "released": 122,
-  "percent": 38.13,
+  "released": 128,
+  "percent": 40,
   "modules": [
    [
     "医学与药学基础",
@@ -42,7 +42,7 @@
    ],
    [
     "真实世界研究与因果推断",
-    15,
+    18,
     30
    ],
    [
@@ -52,19 +52,19 @@
    ],
    [
     "文献汇报、论文复现与科研选题",
-    8,
+    11,
     30
    ]
   ],
   "types": {
    "B": 87,
-   "S": 491,
-   "M": 233,
-   "N": 441
+   "S": 515,
+   "M": 245,
+   "N": 465
   },
-  "questions": 1252,
-  "hanzi": 279668,
-  "dictionary": 100,
+  "questions": 1312,
+  "hanzi": 293296,
+  "dictionary": 120,
   "labs": 60
  },
  "rows": [
@@ -3881,7 +3881,7 @@
     "unit6_15",
     "unit6_2"
    ],
-   "hanzi": 2064,
+   "hanzi": 2342,
    "questions": 10,
    "references": 3,
    "lab": 35,
@@ -3932,7 +3932,7 @@
     "unit6_17",
     "unit6_5"
    ],
-   "hanzi": 2015,
+   "hanzi": 2265,
    "questions": 10,
    "references": 4,
    "lab": 13,
@@ -5578,16 +5578,23 @@
    "catalogPre": [
     "unit8_15"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_15",
+    "unit6_20"
+   ],
+   "hanzi": 2230,
+   "questions": 10,
+   "references": 3,
+   "lab": 58,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 题录及摘要",
+    "核读 Europe PMC 摘要所列观察性研究和模拟结果",
+    "核读 Europe PMC 摘要，未复核联结记录"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_17",
@@ -5597,16 +5604,22 @@
    "catalogPre": [
     "unit8_16"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_16",
+    "unit6_18"
+   ],
+   "hanzi": 2126,
+   "questions": 10,
+   "references": 4,
+   "lab": 13,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 题录及摘要",
+    "核读 Europe PMC 摘要中的样本及终点，未获取病人资料"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_18",
@@ -5616,16 +5629,23 @@
    "catalogPre": [
     "unit8_17"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit8_17",
+    "unit6_12"
+   ],
+   "hanzi": 2117,
+   "questions": 10,
+   "references": 3,
+   "lab": 14,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 题录及摘要",
+    "核读 Europe PMC 摘要中的比较条件",
+    "核读 Europe PMC 题录及摘要，未重建配对"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit8_19",
@@ -6599,16 +6619,23 @@
    "catalogPre": [
     "unit10_8"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_8",
+    "unit1_7"
+   ],
+   "hanzi": 2267,
+   "questions": 10,
+   "references": 3,
+   "lab": 18,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读正文第 1、5、8 条等口头报告建议",
+    "核读正文第 2、6 条，具体分秒安排为自设练习",
+    "核读 Europe PMC 题录与原文摘要，未复核正文图表或个体数据"
+   ],
+   "updated": "2027-01-01",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_10",
@@ -6618,16 +6645,24 @@
    "catalogPre": [
     "unit10_9"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_9",
+    "unit5_17",
+    "unit6_15"
+   ],
+   "hanzi": 2287,
+   "questions": 10,
+   "references": 3,
+   "lab": 16,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读正文研究对象、结局、分析、结果、图 3 图注及局限，未重跑附录或作者程序",
+    "核读经济评价章节的净健康收益与情景分析说明，仅借鉴方法，不套用英国阈值",
+    "核读正文关于报告目的、视角和成本分类的说明"
+   ],
+   "updated": "2027-01-01",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_11",
@@ -6637,16 +6672,23 @@
    "catalogPre": [
     "unit10_10"
    ],
-   "links": [],
-   "hanzi": 0,
-   "questions": 0,
-   "references": 0,
-   "lab": null,
-   "status": "目录",
-   "math": "待编写",
-   "evidence": [],
-   "updated": null,
-   "todo": "编写正文及独立题，验证引用、计算和实验"
+   "links": [
+    "unit10_10",
+    "unit10_3"
+   ],
+   "hanzi": 2073,
+   "questions": 10,
+   "references": 3,
+   "lab": 15,
+   "status": "已入库",
+   "math": "已测关联实验，正文未独立双审",
+   "evidence": [
+    "核读 Europe PMC 正文方法和结果，未使用调查微观数据",
+    "核读 Europe PMC 正文方法、主表标题与讨论，未复核电子补充方法",
+    "核读 Europe PMC 摘要所述目的和清单范围，未逐条审核全文"
+   ],
+   "updated": "2027-01-02",
+   "todo": "未完成专家审稿"
   },
   {
    "id": "unit10_12",

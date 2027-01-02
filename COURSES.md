@@ -2,7 +2,7 @@
 
 此清单由 scripts/report.cjs 从实际正文、题库和公开资料生成。入库数不等于发布状态，正式发布记录另见 TEST_REPORT.md。
 
-共 122 / 320 节正式课（38.13%），正文 279,668 个汉字。相较 2.0 净增 111 节和 1165 道题，未收录目录项 198 节。
+共 128 / 320 节正式课（40%），正文 293,296 个汉字。相较 2.0 净增 117 节和 1225 道题，未收录目录项 192 节。
 
 | 模块 | 有正文 | 目标 | 完成率 | 配套题 |
 | --- | ---: | ---: | ---: | ---: |
@@ -13,13 +13,13 @@
 | 药物经济学 | 21 | 45 | 46.67% | 210 |
 | 医学统计与流行病学 | 23 | 35 | 65.71% | 230 |
 | 药物经济学建模 | 15 | 40 | 37.50% | 150 |
-| 真实世界研究与因果推断 | 15 | 30 | 50.00% | 150 |
+| 真实世界研究与因果推断 | 18 | 30 | 60.00% | 180 |
 | 医保政策与卫生技术评估 | 6 | 25 | 24.00% | 60 |
-| 文献汇报、论文复现与科研选题 | 8 | 30 | 26.67% | 80 |
+| 文献汇报、论文复现与科研选题 | 11 | 30 | 36.67% | 110 |
 
-长课 1220 题，短课 32 题，总计 1252 题。其中二选一 87 道，四选一 491 道，多选 233 道，数值与单位 441 道。另有 12 篇补习短讲，100 条术语，60 组实验，20 条公式，9 篇论文精读，14 个三软件实操。变式不重复计入正式题库。
+长课 1280 题，短课 32 题，总计 1312 题。其中二选一 87 道，四选一 515 道，多选 245 道，数值与单位 465 道。另有 22 篇补习短讲，120 条术语，60 组实验，20 条公式，9 篇论文精读，14 个三软件实操。变式不重复计入正式题库。
 
-引用共 466 条，按网址去重后 344 个。覆盖范围随条目标注，未经独立专家审稿。
+引用共 485 条，按网址去重后 360 个。覆盖范围随条目标注，未经独立专家审稿。
 
 ## 本次新增课程
 
@@ -88,9 +88,9 @@
 | 6.13 | [列联表与卡方检验](https://jody09474.github.io/PharmaLens/#item/unit6_13) | 2174 | 10 | 4 |
 | 6.14 | [非参数秩检验](https://jody09474.github.io/PharmaLens/#item/unit6_14) | 2149 | 10 | 4 |
 | 6.15 | [多重比较与亚组效应](https://jody09474.github.io/PharmaLens/#item/unit6_15) | 2249 | 10 | 4 |
-| 6.16 | [相关性和线性回归](https://jody09474.github.io/PharmaLens/#item/unit6_16) | 2064 | 10 | 3 |
+| 6.16 | [相关性和线性回归](https://jody09474.github.io/PharmaLens/#item/unit6_16) | 2342 | 10 | 3 |
 | 6.17 | [多元回归及残差诊断](https://jody09474.github.io/PharmaLens/#item/unit6_17) | 2076 | 10 | 3 |
-| 6.18 | [二分类结局与 Logistic 回归](https://jody09474.github.io/PharmaLens/#item/unit6_18) | 2015 | 10 | 4 |
+| 6.18 | [二分类结局与 Logistic 回归](https://jody09474.github.io/PharmaLens/#item/unit6_18) | 2265 | 10 | 4 |
 | 6.19 | [广义线性模型与偏态费用](https://jody09474.github.io/PharmaLens/#item/unit6_19) | 2144 | 10 | 4 |
 | 6.20 | [发病密度和患病率](https://jody09474.github.io/PharmaLens/#item/unit6_20) | 2194 | 10 | 3 |
 | 6.21 | [标准化率与人口结构](https://jody09474.github.io/PharmaLens/#item/unit6_21) | 2359 | 10 | 3 |
@@ -124,6 +124,9 @@
 | 8.12 | [碰撞偏倚和中介变量](https://jody09474.github.io/PharmaLens/#item/unit8_12) | 2255 | 10 | 3 |
 | 8.13 | [可交换性、一致性和正值性](https://jody09474.github.io/PharmaLens/#item/unit8_13) | 2460 | 10 | 4 |
 | 8.14 | [新使用者与活性对照设计](https://jody09474.github.io/PharmaLens/#item/unit8_14) | 2489 | 10 | 3 |
+| 8.16 | [不死时间偏倚与处理](https://jody09474.github.io/PharmaLens/#item/unit8_16) | 2230 | 10 | 3 |
+| 8.17 | [倾向评分估计](https://jody09474.github.io/PharmaLens/#item/unit8_17) | 2126 | 10 | 4 |
+| 8.18 | [最近邻匹配与卡钳](https://jody09474.github.io/PharmaLens/#item/unit8_18) | 2117 | 10 | 3 |
 | 9.1 | [医保目录结构与限定支付](https://jody09474.github.io/PharmaLens/#item/unit9_1) | 2380 | 10 | 3 |
 | 9.2 | [目录调整的申报流程](https://jody09474.github.io/PharmaLens/#item/unit9_2) | 2225 | 10 | 4 |
 | 9.3 | [医保谈判证据包](https://jody09474.github.io/PharmaLens/#item/unit9_3) | 2274 | 10 | 4 |
@@ -136,6 +139,9 @@
 | 10.6 | [证据提取表设计](https://jody09474.github.io/PharmaLens/#item/unit10_6) | 2222 | 10 | 3 |
 | 10.7 | [图表精读与单位还原](https://jody09474.github.io/PharmaLens/#item/unit10_7) | 2104 | 10 | 3 |
 | 10.8 | [偏倚风险与证据边界](https://jody09474.github.io/PharmaLens/#item/unit10_8) | 2505 | 10 | 4 |
+| 10.9 | [组会汇报的叙事顺序](https://jody09474.github.io/PharmaLens/#item/unit10_9) | 2267 | 10 | 3 |
+| 10.10 | [导师追问与应答演练](https://jody09474.github.io/PharmaLens/#item/unit10_10) | 2287 | 10 | 3 |
+| 10.11 | [研究缺口与创新性核查](https://jody09474.github.io/PharmaLens/#item/unit10_11) | 2073 | 10 | 3 |
 
 ## 2.0 保留并增补的长课
 
